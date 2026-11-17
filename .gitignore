@@ -1,0 +1,10 @@
+# Solo se publica la web. Todo lo demas (dossier, notas, web anterior, zips) se queda en local.
+/*
+!/index.html
+!/css/
+!/js/
+!/assets/
+!/.nojekyll
+!/.gitignore
+/css/banco.css
+/js/banco.js
