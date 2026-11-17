@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un sobre del Taller Croquetiña</title>
+<meta name="description" content="Rasga el sobre: dentro está la carta de Javier Meneses Perez y la entrada al Taller Croquetiña.">
+<meta name="theme-color" content="#0c0d16">
+<link rel="icon" href="../assets/tex/logo.png">
+<link rel="preload" href="../assets/fuentes/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/sobre.css">
+</head>
+<body>
+<main class="escena" id="escena">
+  <p class="marca">Taller Croquetiña</p>
+
+  <div class="mesa" id="mesa">
+    <!-- la carta espera dentro del sobre, boca abajo -->
+    <div class="carta" id="carta" aria-hidden="true">
+      <div class="carta-gira" id="cartaGira">
+        <div class="cara dorso">
+          <img src="../assets/tex/logo.png" alt="" class="dorso-logo">
+          <span class="dorso-texto">TALLER CROQUETIÑA</span>
+        </div>
+        <article class="cara frente" aria-label="Carta de Javier Meneses Perez">
+          <header class="frente-cab">
+            <h1>Javier Meneses Perez</h1>
+            <span class="numero">Nº 001</span>
+          </header>
+          <div class="arte">
+            <img src="../assets/tex/logo.png" alt="El logo del taller: un cubo-planeta en pixel art">
+          </div>
+          <p class="tipo">Taller Croquetiña · croquetinha</p>
+          <blockquote class="cita">«Si no entiendo algo, lo desmonto: así empecé.»</blockquote>
+          <ul class="lenguas" aria-label="Lenguajes">
+            <li>Lua</li><li>Python</li><li>Java</li><li>Kotlin</li><li>GLSL</li>
+          </ul>
+          <footer class="frente-pie">
+            <span>DAM · Marbella / Málaga</span>
+            <span>LaCroquetona</span>
+          </footer>
+          <div class="holo" aria-hidden="true"></div>
+          <div class="brillo" aria-hidden="true"></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- el sobre, en dos trozos: la tira de arriba se arranca -->
+    <div class="sobre" id="sobre">
+      <canvas class="trozo tapa" id="tapa" width="30" height="7" aria-hidden="true"></canvas>
+      <canvas class="trozo cuerpo" id="cuerpo" width="30" height="37" aria-hidden="true"></canvas>
+      <div class="corte" id="corte" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="pie" id="pie">
+    <p class="pista" id="pista">Desliza el dedo por la línea de puntos para rasgarlo</p>
+    <button class="boton secundario" id="abrir" type="button">Abrir el sobre</button>
+  </div>
+
+  <nav class="salidas" id="salidas" hidden aria-label="Seguir">
+    <a class="boton" href="../">Entrar al taller</a>
+    <a class="boton secundario" href="https://github.com/LaCroquetona" rel="noopener">GitHub</a>
+  </nav>
+</main>
+<canvas class="chispas" id="chispas" aria-hidden="true"></canvas>
+<script src="../js/sobre.js" defer></script>
+</body>
+</html>

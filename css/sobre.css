@@ -1,0 +1,226 @@
+/* La pagina de la tarjeta NFC: un sobre de One Last Pack que se rasga y
+   deja salir la carta de Javier. */
+@font-face {
+  font-family: 'Jost';
+  src: url('../assets/fuentes/jost-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 300 800; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../assets/fuentes/atkinson-hyperlegible-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Commit Mono'; src: url('../assets/fuentes/commit-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root {
+  /* Sweetie 16, la paleta de One Last Pack */
+  --negro: #1a1c2c; --morado: #5d275d; --rojo: #b13e53; --naranja: #ef7d57;
+  --amarillo: #ffcd75; --azulosc: #29366f; --azul: #3b5dc9; --celeste: #41a6f6;
+  --cian: #73eff7; --blanco: #f4f4f4; --gris: #566c86; --grisosc: #333c57;
+  --fondo: #0c0d16;
+  --w: min(64vw, 290px, calc(56svh * 30 / 44));
+  --sale: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background:
+    radial-gradient(ellipse at 50% 42%, #1b1e33 0%, var(--fondo) 62%) fixed,
+    var(--fondo);
+  color: var(--blanco);
+  font-family: Jost, 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.escena {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+}
+.marca {
+  margin: 0; justify-self: start;
+  font: 400 13px/1 'Commit Mono', monospace; letter-spacing: 0.08em;
+  color: var(--gris);
+}
+
+.mesa {
+  position: relative;
+  align-self: center;
+  width: var(--w);
+  aspect-ratio: 30 / 44;
+  perspective: 900px;
+}
+
+/* ---------------------------------------------------------------- sobre */
+.sobre {
+  position: absolute; inset: 0; z-index: 3;
+  touch-action: none;
+  cursor: grab;
+  animation: llega 700ms var(--sale) both;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+@keyframes llega {
+  from { transform: translateY(-28px) rotate(-4deg); opacity: 0; }
+}
+.trozo {
+  position: absolute; left: 0; width: 100%;
+  image-rendering: pixelated;
+  z-index: 3;
+}
+.tapa { top: 0; height: calc(100% * 7 / 44); transform-origin: 100% 100%; }
+.cuerpo { top: calc(100% * 7 / 44); height: calc(100% * 37 / 44); }
+/* la linea de corte que va apareciendo al deslizar */
+.corte {
+  position: absolute; left: 0; z-index: 4;
+  top: calc(100% * 7 / 44 - 1px);
+  height: 2px; width: 100%;
+  transform-origin: left; transform: scaleX(0);
+  background: var(--blanco);
+  box-shadow: 0 0 8px var(--amarillo), 0 0 2px #fff;
+}
+.sobre.tira { cursor: grabbing; }
+.sobre.avisa { animation: avisa 380ms var(--sale); }
+@keyframes avisa {
+  30% { transform: rotate(-2.5deg); }
+  65% { transform: rotate(1.5deg); }
+}
+
+/* ---------------------------------------------------------------- carta */
+.carta {
+  position: absolute;
+  left: 4%; top: 6%;
+  width: 92%;
+  aspect-ratio: 30 / 44;
+  z-index: 2;
+  container-type: inline-size;
+  perspective: 900px;
+  visibility: hidden;
+}
+.carta-gira {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(180deg);
+}
+.cara {
+  position: absolute; inset: 0;
+  border-radius: 4.5cqw;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.dorso {
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(45deg, rgba(239, 125, 87, 0.35) 0 2.2cqw, transparent 2.2cqw 8.8cqw),
+    var(--rojo);
+  border: 3.4cqw solid var(--morado);
+  display: grid; place-items: center; align-content: center; gap: 6cqw;
+}
+.dorso-logo { width: 62%; image-rendering: pixelated; filter: drop-shadow(0 0 0 var(--negro)); }
+.dorso-texto {
+  font: 400 5cqw/1 'Commit Mono', monospace; letter-spacing: 0.1em;
+  color: var(--amarillo); background: var(--negro); padding: 2cqw 3cqw;
+}
+
+.frente {
+  --mx: 50%; --my: 50%; --o: 0;
+  background: var(--negro);
+  border: 3.4cqw solid var(--amarillo);
+  box-shadow: inset 0 0 0 1cqw var(--naranja);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto auto;
+  gap: 2.6cqw;
+  padding: 3.4cqw;
+  color: var(--blanco);
+}
+.frente-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; }
+.frente h1 { margin: 0; font: 600 7cqw/1.05 Jost, sans-serif; letter-spacing: -0.01em; }
+.numero { font: 400 3.6cqw/1 'Commit Mono', monospace; color: var(--amarillo); white-space: nowrap; }
+.arte {
+  display: grid; place-items: center;
+  border: 0.9cqw solid var(--grisosc);
+  background:
+    radial-gradient(circle at 22% 30%, #fff 0 0.35cqw, transparent 0.5cqw),
+    radial-gradient(circle at 78% 18%, #fff 0 0.3cqw, transparent 0.45cqw),
+    radial-gradient(circle at 64% 80%, #fff 0 0.25cqw, transparent 0.4cqw),
+    radial-gradient(circle at 12% 76%, #fff 0 0.3cqw, transparent 0.45cqw),
+    radial-gradient(ellipse at 50% 60%, var(--azulosc), #0d0f1d 75%);
+  min-height: 0;
+}
+.arte img { width: 78%; image-rendering: pixelated; }
+.tipo {
+  margin: 0; padding: 1.4cqw 2.4cqw;
+  background: var(--rojo); color: var(--amarillo);
+  font: 500 4.2cqw/1.1 Jost, sans-serif;
+}
+.cita {
+  margin: 0;
+  font: italic 400 4.6cqw/1.3 'Atkinson Hyperlegible', Georgia, serif;
+  color: #e9e3d3;
+}
+.lenguas { display: flex; flex-wrap: wrap; gap: 1.4cqw; margin: 0; padding: 0; list-style: none; }
+.lenguas li {
+  font: 400 3.4cqw/1 'Commit Mono', monospace;
+  padding: 1cqw 1.8cqw; border: 0.6cqw solid var(--gris); color: var(--cian);
+}
+.frente-pie {
+  display: flex; justify-content: space-between; gap: 2cqw;
+  font: 400 3.2cqw/1 'Commit Mono', monospace; color: var(--gris);
+}
+
+/* holografico: un arcoiris que se desplaza con la inclinacion, y un brillo
+   donde da la luz. Mezcla en color-dodge para que solo se encienda lo claro. */
+.holo, .brillo { position: absolute; inset: 0; pointer-events: none; }
+.holo {
+  background:
+    repeating-linear-gradient(115deg,
+      #ff6b8b 0%, #ffcd75 6%, #a7f070 12%, #73eff7 18%, #c870e0 24%, #ff6b8b 30%);
+  background-size: 260% 260%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.1 + var(--o) * 0.32);
+  filter: saturate(1.2);
+}
+.brillo {
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 42%);
+  mix-blend-mode: overlay;
+  opacity: calc(0.35 + var(--o) * 0.5);
+}
+
+/* ---------------------------------------------------------------- pie */
+.pie, .salidas {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  min-height: 108px; justify-content: flex-end;
+}
+.pista { margin: 0; font-size: 15px; color: #b9bfd0; text-align: center; max-width: 30ch; }
+.salidas { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-end; }
+.salidas[hidden], .pie[hidden] { display: none; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px;
+  font: 600 16px/1 Jost, sans-serif; letter-spacing: 0.01em;
+  color: var(--negro); background: var(--amarillo);
+  border: 0; border-radius: 4px; text-decoration: none; cursor: pointer;
+  box-shadow: 0 3px 0 #b8863f;
+  transition: transform 160ms var(--sale), box-shadow 160ms var(--sale);
+}
+.boton:active { transform: translateY(2px) scale(0.98); box-shadow: 0 1px 0 #b8863f; }
+.boton.secundario { background: transparent; color: var(--blanco); box-shadow: inset 0 0 0 2px var(--grisosc); }
+.boton.secundario:active { box-shadow: inset 0 0 0 2px var(--gris); }
+.boton:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+@media (hover: hover) {
+  .boton:hover { transform: translateY(-1px); }
+  .boton.secundario:hover { box-shadow: inset 0 0 0 2px var(--gris); }
+}
+.salidas .boton { animation: aparece 320ms var(--sale) both; }
+.salidas .boton:nth-child(2) { animation-delay: 70ms; }
+@keyframes aparece { from { opacity: 0; transform: translateY(10px); } }
+
+.chispas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre, .salidas .boton { animation: none; }
+}
