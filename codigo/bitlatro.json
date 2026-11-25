@@ -1,0 +1,134 @@
+{
+ "id": "bitlatro",
+ "nombre": "Bitlatro",
+ "repo": "https://github.com/LaCroquetona/Bitlatro",
+ "commit": "8513ce3 2026-10-15",
+ "generado": "2026-11-25",
+ "zip": {
+  "ruta": "bitlatro.zip",
+  "bytes": 1048151,
+  "sha256": "2445ec81386d20ab2eaaf685e0d16247a41b650e504c59ac4139aa90a09a492e"
+ },
+ "archivos": [
+  {
+   "ruta": "docs/img/blind.png",
+   "bytes": 75469,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/deck.png",
+   "bytes": 145070,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/gameplay.gif",
+   "bytes": 588070,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/hand.png",
+   "bytes": 35151,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/jokers.png",
+   "bytes": 89617,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/logo.png",
+   "bytes": 21351,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/menu.png",
+   "bytes": 40308,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/sprites.png",
+   "bytes": 74622,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/TECHNICAL.es.md",
+   "bytes": 91264,
+   "tipo": "texto",
+   "lenguaje": "markdown",
+   "lineas": 1039
+  },
+  {
+   "ruta": "prototype/balaro.lua",
+   "bytes": 6634,
+   "tipo": "texto",
+   "lenguaje": "lua",
+   "lineas": 235
+  },
+  {
+   "ruta": "prototype/balaro.tic",
+   "bytes": 47651,
+   "tipo": "binario"
+  },
+  {
+   "ruta": "python/bitlatro.py",
+   "bytes": 139854,
+   "tipo": "texto",
+   "lenguaje": "python",
+   "lineas": 3833
+  },
+  {
+   "ruta": ".gitattributes",
+   "bytes": 51,
+   "tipo": "texto",
+   "lenguaje": "texto",
+   "lineas": 4
+  },
+  {
+   "ruta": ".gitignore",
+   "bytes": 24,
+   "tipo": "texto",
+   "lenguaje": "texto",
+   "lineas": 3
+  },
+  {
+   "ruta": "bitlatro.tic",
+   "bytes": 192970,
+   "tipo": "binario"
+  },
+  {
+   "ruta": "CHANGELOG.es.md",
+   "bytes": 8064,
+   "tipo": "texto",
+   "lenguaje": "markdown",
+   "lineas": 162
+  },
+  {
+   "ruta": "CHANGELOG.md",
+   "bytes": 7620,
+   "tipo": "texto",
+   "lenguaje": "markdown",
+   "lineas": 159
+  },
+  {
+   "ruta": "LICENSE",
+   "bytes": 1074,
+   "tipo": "texto",
+   "lenguaje": "texto",
+   "lineas": 21
+  },
+  {
+   "ruta": "README.es.md",
+   "bytes": 7682,
+   "tipo": "texto",
+   "lenguaje": "markdown",
+   "lineas": 157
+  },
+  {
+   "ruta": "README.md",
+   "bytes": 7164,
+   "tipo": "texto",
+   "lenguaje": "markdown",
+   "lineas": 150
+  }
+ ]
+}

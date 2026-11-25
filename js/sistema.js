@@ -1,9 +1,11 @@
 // Entrada: monta el sistema y el panel de informacion de cada cuerpo.
-// Rutas: #id enfoca un cuerpo, #id/leer abre su lectura completa.
+// Rutas: #id enfoca un cuerpo, #id/leer abre su lectura completa y
+// #id/codigo su explorador de codigo.
 import { Sistema } from './sistema/motor.js';
 import { SOL, CUERPOS } from './sistema/catalogo.js';
 import { cargar } from './contenido.js';
 import { abrirLectura, cerrarLectura, lecturaAbierta } from './lectura.js';
+import { abrirCodigo, cerrarCodigo, codigoAbierto } from './codigo.js';
 
 const lienzo = document.getElementById('lienzo');
 const capa = document.getElementById('cuerpos');
@@ -78,13 +80,21 @@ async function pintarPanel(def, padre) {
   for (const x of [m.tipo, m.tec, m.estado || def.estado]) if (x) meta.append(el('span', null, x));
   cuerpo.innerHTML = datos.resumen;
 
+  const acc = el('div', 'acciones');
   if (datos.secciones.length) {
-    const acc = el('div', 'acciones');
     const leer = el('button', 'boton boton--leer', 'Leer entero');
     leer.type = 'button';
     leer.addEventListener('click', () => leerEntero(def));
     acc.append(leer);
-    cuerpo.append(acc);
+  }
+  if (m.codigo) {
+    const ver = el('button', 'boton', 'Ver el código');
+    ver.type = 'button';
+    ver.addEventListener('click', () => verCodigo(def, m.codigo));
+    acc.append(ver);
+  }
+  if (acc.childNodes.length) cuerpo.append(acc);
+  if (datos.secciones.length) {
     const sec = el('nav', 'temas');
     sec.setAttribute('aria-label', 'Secciones de ' + def.nombre);
     const ul = el('ul');
@@ -126,6 +136,7 @@ function leerEntero(def, seccion = null) {
   sistema.dormir?.(true);
   abrirLectura(def, {
     seccion,
+    codigo: (d) => cargar(d.id).then((x) => x.meta.codigo && verCodigo(d, x.meta.codigo)),
     cerrar: () => {
       sistema.dormir?.(false);
       if (empujado) { empujado = false; history.back(); }
@@ -134,11 +145,38 @@ function leerEntero(def, seccion = null) {
   });
 }
 
+// el explorador se abre encima de lo que haya (el panel o la lectura)
+let empujadoCodigo = false;
+function verCodigo(def, id) {
+  const antes = location.hash;
+  history.pushState({ codigo: def.id }, '', `#${def.id}/codigo`);
+  empujadoCodigo = true;
+  sistema.dormir?.(true);
+  abrirCodigo(def, id, {
+    cerrar: () => {
+      if (!lecturaAbierta()) sistema.dormir?.(false);
+      if (empujadoCodigo) { empujadoCodigo = false; history.back(); }
+      else history.replaceState(null, '', antes || '#' + def.id);
+    },
+  });
+}
+
 addEventListener('popstate', () => {
   const [id, modo] = decodeURIComponent(location.hash.slice(1)).split('/');
-  if (lecturaAbierta() && modo !== 'leer') { empujado = false; cerrarLectura(); }
+  if (codigoAbierto() && modo !== 'codigo') { empujadoCodigo = false; cerrarCodigo(); }
+  if (lecturaAbierta() && modo !== 'leer' && modo !== 'codigo') { empujado = false; cerrarLectura(); }
   else if (modo === 'leer' && !lecturaAbierta() && porId(id)) leerEntero(porId(id));
+  if (modo === 'codigo' && !codigoAbierto() && porId(id)) abrirRuta(id);
 });
+
+// #id/codigo escrito a mano o desde un enlace: se abre sin apilar otra entrada
+function abrirRuta(id) {
+  cargar(id).then((x) => {
+    if (!x.meta.codigo) return;
+    history.replaceState(null, '', '#' + id);
+    verCodigo(porId(id), x.meta.codigo);
+  }).catch((err) => console.error(err));
+}
 
 // ---------------------------------------------------------- arranque
 let sistema;
@@ -173,7 +211,7 @@ function indicePlano() {
 }
 
 addEventListener('keydown', (e) => {
-  if (lecturaAbierta()) return;
+  if (lecturaAbierta() || codigoAbierto()) return;
   if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); sistema.volver(); }
   else if (!e.altKey && !e.ctrlKey && !e.metaKey && sistema.teclado?.(e)) e.preventDefault();
 });
@@ -195,6 +233,7 @@ if (hId && porId(hId)) {
   setTimeout(() => {
     sistema.enfocar(hId);
     if (hModo === 'leer') leerEntero(porId(hId));
+    if (hModo === 'codigo') abrirRuta(hId);
   }, 300);
 }
 

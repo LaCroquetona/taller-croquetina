@@ -1,0 +1,270 @@
+{
+ "id": "croquetium",
+ "nombre": "Croquetium-16",
+ "repo": "https://github.com/LaCroquetona/croquetium-16",
+ "commit": "c91de36 2026-11-24",
+ "generado": "2026-11-25",
+ "zip": {
+  "ruta": "croquetium.zip",
+  "bytes": 723953,
+  "sha256": "ef6aaca76c69940411394438e5b6f4fe1edb5077237e49445fd743c1ae09a6f9"
+ },
+ "archivos": [
+  {
+   "ruta": "circuitos/A_y_M.dig",
+   "bytes": 15327,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 197
+  },
+  {
+   "ruta": "circuitos/alu.dig",
+   "bytes": 54128,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 1317
+  },
+  {
+   "ruta": "circuitos/alu_nucleo.dig",
+   "bytes": 84242,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 1676
+  },
+  {
+   "ruta": "circuitos/B_y_N.dig",
+   "bytes": 9196,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 178
+  },
+  {
+   "ruta": "circuitos/camino.dig",
+   "bytes": 14753,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 370
+  },
+  {
+   "ruta": "circuitos/cpu.dig",
+   "bytes": 226922,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 6571
+  },
+  {
+   "ruta": "circuitos/decodificador.dig",
+   "bytes": 27342,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 527
+  },
+  {
+   "ruta": "circuitos/pila.dig",
+   "bytes": 10446,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 134
+  },
+  {
+   "ruta": "circuitos/programa.dig",
+   "bytes": 27451,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 444
+  },
+  {
+   "ruta": "circuitos/reloj.dig",
+   "bytes": 8336,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 257
+  },
+  {
+   "ruta": "circuitos/saltos.dig",
+   "bytes": 31277,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 487
+  },
+  {
+   "ruta": "circuitos/sistema.dig",
+   "bytes": 11564,
+   "tipo": "texto",
+   "lenguaje": "markup",
+   "lineas": 387
+  },
+  {
+   "ruta": "docs/img/A_y_M.png",
+   "bytes": 39574,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/alu.png",
+   "bytes": 63321,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/alu_nucleo.png",
+   "bytes": 58441,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/B_y_N.png",
+   "bytes": 29794,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/camino.png",
+   "bytes": 29195,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/cpu.png",
+   "bytes": 139404,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/decodificador.png",
+   "bytes": 63148,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/pila.png",
+   "bytes": 51085,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/programa.png",
+   "bytes": 79896,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/reloj.png",
+   "bytes": 34627,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/saltos.png",
+   "bytes": 66195,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "docs/img/sistema.png",
+   "bytes": 34770,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "programas/arranque.cro",
+   "bytes": 3787,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 288
+  },
+  {
+   "ruta": "programas/comparador_de_dos_numeros.cro",
+   "bytes": 109,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 25
+  },
+  {
+   "ruta": "programas/demo.cro",
+   "bytes": 240,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 11
+  },
+  {
+   "ruta": "programas/fibonacci.cro",
+   "bytes": 319,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 12
+  },
+  {
+   "ruta": "programas/hormiga_de_langton_optimizada.cro",
+   "bytes": 456,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 72
+  },
+  {
+   "ruta": "programas/hormiga_de_langton_sin_optimizar.cro",
+   "bytes": 633,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 114
+  },
+  {
+   "ruta": "programas/Multiplicacion_con_negativos.cro",
+   "bytes": 333,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 27
+  },
+  {
+   "ruta": "programas/numero_e.cro",
+   "bytes": 1502,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 79
+  },
+  {
+   "ruta": "programas/Rellena_M_en orden.cro",
+   "bytes": 75,
+   "tipo": "texto",
+   "lenguaje": "cro",
+   "lineas": 17
+  },
+  {
+   "ruta": ".gitignore",
+   "bytes": 19,
+   "tipo": "texto",
+   "lenguaje": "texto",
+   "lineas": 2
+  },
+  {
+   "ruta": "croquetium.py",
+   "bytes": 42782,
+   "tipo": "texto",
+   "lenguaje": "python",
+   "lineas": 1014
+  },
+  {
+   "ruta": "croquetium_ide.py",
+   "bytes": 99922,
+   "tipo": "texto",
+   "lenguaje": "python",
+   "lineas": 2246
+  },
+  {
+   "ruta": "fuente.txt",
+   "bytes": 24705,
+   "tipo": "texto",
+   "lenguaje": "texto",
+   "lineas": 2564
+  },
+  {
+   "ruta": "IDE Croquetium.bat",
+   "bytes": 155,
+   "tipo": "texto",
+   "lenguaje": "batch",
+   "lineas": 5
+  },
+  {
+   "ruta": "README.md",
+   "bytes": 21389,
+   "tipo": "texto",
+   "lenguaje": "markdown",
+   "lineas": 416
+  },
+  {
+   "ruta": "sistema.json",
+   "bytes": 4026,
+   "tipo": "texto",
+   "lenguaje": "json",
+   "lineas": 186
+  }
+ ]
+}

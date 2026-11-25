@@ -1,0 +1,71 @@
+{
+ "id": "croquetos",
+ "nombre": "CroquetOS",
+ "repo": null,
+ "commit": null,
+ "generado": "2026-11-25",
+ "zip": {
+  "ruta": "croquetos.zip",
+  "bytes": 22210708,
+  "sha256": "307b2ce1d39d876e22c8f517cc3e51e53c8eeaf478110f2ecb1fdb15e31e1bc4"
+ },
+ "archivos": [
+  {
+   "ruta": "img/icono.png",
+   "bytes": 622,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "img/logo.png",
+   "bytes": 576,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": "src/contenido.lua",
+   "bytes": 8786,
+   "tipo": "texto",
+   "lenguaje": "lua",
+   "lineas": 176
+  },
+  {
+   "ruta": "src/fuentes.lua",
+   "bytes": 7559,
+   "tipo": "texto",
+   "lenguaje": "lua",
+   "lineas": 213
+  },
+  {
+   "ruta": "src/iconos.lua",
+   "bytes": 2363,
+   "tipo": "texto",
+   "lenguaje": "lua",
+   "lineas": 88
+  },
+  {
+   "ruta": "src/paleta.lua",
+   "bytes": 667,
+   "tipo": "texto",
+   "lenguaje": "lua",
+   "lineas": 20
+  },
+  {
+   "ruta": "video/sobre_mi.ogv",
+   "bytes": 28612953,
+   "tipo": "solo-zip"
+  },
+  {
+   "ruta": "conf.lua",
+   "bytes": 456,
+   "tipo": "texto",
+   "lenguaje": "lua",
+   "lineas": 16
+  },
+  {
+   "ruta": "main.lua",
+   "bytes": 24056,
+   "tipo": "texto",
+   "lenguaje": "lua",
+   "lineas": 706
+  }
+ ]
+}

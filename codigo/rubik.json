@@ -1,0 +1,54 @@
+{
+ "id": "rubik",
+ "nombre": "Cubo de Rubik",
+ "repo": "https://github.com/LaCroquetona/cubo-rubik",
+ "commit": "94317e6 2026-11-25",
+ "generado": "2026-11-25",
+ "zip": {
+  "ruta": "rubik.zip",
+  "bytes": 18627,
+  "sha256": "fa757183477337580d070d2b31f2d08755da8a49da78c83cd0107b760ee7db69"
+ },
+ "archivos": [
+  {
+   "ruta": ".github/workflows/release.yml",
+   "bytes": 453,
+   "tipo": "texto",
+   "lenguaje": "yaml",
+   "lineas": 22
+  },
+  {
+   "ruta": "img/captura.png",
+   "bytes": 12053,
+   "tipo": "imagen"
+  },
+  {
+   "ruta": ".gitignore",
+   "bytes": 74,
+   "tipo": "texto",
+   "lenguaje": "texto",
+   "lineas": 8
+  },
+  {
+   "ruta": "Cubo de Rubik.bat",
+   "bytes": 147,
+   "tipo": "texto",
+   "lenguaje": "batch",
+   "lineas": 5
+  },
+  {
+   "ruta": "cubo_rubik.py",
+   "bytes": 23642,
+   "tipo": "texto",
+   "lenguaje": "python",
+   "lineas": 701
+  },
+  {
+   "ruta": "README.md",
+   "bytes": 1709,
+   "tipo": "texto",
+   "lenguaje": "markdown",
+   "lineas": 48
+  }
+ ]
+}

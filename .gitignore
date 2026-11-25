@@ -6,6 +6,8 @@
 !/assets/
 !/t/
 !/contenido/
+!/codigo/
+!/herramientas/
 !/.nojekyll
 !/.gitignore
 /css/banco.css

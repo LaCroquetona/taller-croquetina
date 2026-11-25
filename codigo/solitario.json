@@ -1,0 +1,56 @@
+{
+ "id": "solitario",
+ "nombre": "Solitario en terminal",
+ "repo": "https://github.com/LaCroquetona/solitario-terminal",
+ "commit": "547dd1c 2026-11-25",
+ "generado": "2026-11-25",
+ "zip": {
+  "ruta": "solitario.zip",
+  "bytes": 5114,
+  "sha256": "b494e7491b9016223e3610739266cd0c9e78c3500cb430b97d915565abef8514"
+ },
+ "archivos": [
+  {
+   "ruta": ".github/workflows/release.yml",
+   "bytes": 452,
+   "tipo": "texto",
+   "lenguaje": "yaml",
+   "lineas": 22
+  },
+  {
+   "ruta": "primera-version/solitario.py",
+   "bytes": 4051,
+   "tipo": "texto",
+   "lenguaje": "python",
+   "lineas": 106
+  },
+  {
+   "ruta": ".gitignore",
+   "bytes": 33,
+   "tipo": "texto",
+   "lenguaje": "texto",
+   "lineas": 4
+  },
+  {
+   "ruta": "README.md",
+   "bytes": 1571,
+   "tipo": "texto",
+   "lenguaje": "markdown",
+   "lineas": 37
+  },
+  {
+   "ruta": "Solitario.bat",
+   "bytes": 145,
+   "tipo": "texto",
+   "lenguaje": "batch",
+   "lineas": 5
+  },
+  {
+   "ruta": "solitario.py",
+   "bytes": 4998,
+   "tipo": "texto",
+   "lenguaje": "python",
+   "lineas": 164
+  }
+ ]
+}
