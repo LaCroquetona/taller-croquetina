@@ -53,6 +53,8 @@ PROYECTOS = {
         'exe': Path(RUTAS['croquetos']),
         # el video pesa 28 MB: va en el zip para que el proyecto funcione, pero no se publica suelto
         'solo_zip': ['video/sobre_mi.ogv'],
+        # frases que no se publican: se quitan de la copia, no del .exe
+        'quitar': {'src/contenido.lua': [(' Y QUE EL TDAH, MAS QUE UN PROBLEMA, ES MI MOTOR.', '')]},
     },
 }
 
@@ -106,6 +108,12 @@ def hacer(pid, cfg):
         archivos, commit = leer_git(cfg['git'])
     else:
         archivos, commit = leer_exe(cfg['exe'])
+    for ruta, cambios in cfg.get('quitar', {}).items():
+        texto = archivos[ruta].decode('utf-8')
+        for viejo, nuevo in cambios:
+            assert viejo in texto, f'{ruta}: no encuentro {viejo!r}'
+            texto = texto.replace(viejo, nuevo)
+        archivos[ruta] = texto.encode('utf-8')
     for destino, origen in cfg.get('extra', {}).items():
         archivos[destino] = Path(origen).read_bytes()
 

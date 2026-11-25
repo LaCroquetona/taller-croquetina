@@ -6,8 +6,8 @@
  "generado": "2026-11-25",
  "zip": {
   "ruta": "croquetos.zip",
-  "bytes": 22210708,
-  "sha256": "307b2ce1d39d876e22c8f517cc3e51e53c8eeaf478110f2ecb1fdb15e31e1bc4"
+  "bytes": 22210687,
+  "sha256": "f68f5d2c96e84373cfc76acff8c5361338278f7d01b2bbf0b53f17c305da0759"
  },
  "archivos": [
   {
@@ -22,7 +22,7 @@
   },
   {
    "ruta": "src/contenido.lua",
-   "bytes": 8786,
+   "bytes": 8737,
    "tipo": "texto",
    "lenguaje": "lua",
    "lineas": 176

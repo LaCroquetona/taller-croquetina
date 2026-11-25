@@ -232,11 +232,11 @@ La numeración es `0.X.Y`: el último número sube con cada versión de prueba y
 ### v0.1 a v0.5: el prototipo (19/10/2026)
 
 - v0.1.0, prototipo de apertura: cargar y rasgar el sobre, revelado de peor a mejor, 6 rarezas con brillo por shader, god pack, piedad, álbum de 40 cartas y sonidos generados por código.
-- v0.2.0, tienda, armario y cartas nuevas: sobres por huecos como los de Pokémon (7 cartas), dinero, armario con copias, rareza y álbum, vender repes, hover estilo Balatro, bichos de pixel generados y la fuente de 3×5.
-- v0.2.1, pantalla de firma: el logo aparece pixel a pixel al arrancar.
-- v0.3.0, mercado, móvil y fundas: euros con céntimos, mercado que avanza por días, noticias, móvil con tres apps, vender por ofertas y fundas.
-- v0.3.1, pantalla completa: escalado que llena cualquier pantalla con el pixel nítido.
-- v0.4.0, set 2 y escritorio: 70 cartas nuevas (hielo y metal), cartas con paisaje de fondo y una mesa de madera.
+- v0.2.0, tienda, armario y cartas nuevas: sobres por huecos como los de Pokémon (7 cartas: 3 comunes fijas, 2 infrecuentes que pueden subir a rara, 1 comodín y 1 rara o mejor), sin cartas repetidas dentro de un sobre. Dinero y tienda (se empieza con $1.000 y un sobre a $120), armario con tres vistas (copias, rareza y álbum de 3×3), vender repes sin tocar nunca la última copia, hover estilo Balatro, cartas con la paleta Sweetie 16 y un bicho de pixel generado para cada una, la fuente de 3×5, dorso y sobre redibujados y sonidos de interfaz.
+- v0.2.1, pantalla de firma: al arrancar, el logo aparece pixel a pixel y el nombre se escribe letra a letra. El logo en pixel art sale del sello, solo el cubo-planeta con su anillo y la luna, y la fuente gana una Ñ que se distingue de la N.
+- v0.3.0, mercado, móvil y fundas: todo pasa a euros con céntimos (sobre a 2,00 €, se empieza con 20,00 €). Mercado que avanza por días: vender muchas copias hunde el precio, cada elemento tiene su tendencia y las noticias mueven precios. El móvil con Mercado, Ventas y Noticias, vender publicando cartas y recibiendo ofertas, venta rápida a la mitad del valor, fundas, arrastrar cartas, menú principal y las herramientas de desarrollador (F1).
+- v0.3.1, pantalla completa con F11 o Alt+Enter: la imagen llena cualquier pantalla (también con el escalado de Windows al 125 % o 150 %) ampliando con pixel duro y ajustando suavizado al tamaño exacto, y sin bordes en pantallas que no son 16:9.
+- v0.4.0, set 2 y escritorio: 70 cartas nuevas con hielo y metal y un sobre de 10 cartas a 8,00 €, más difícil que el primero pero con cartas que valen más. Cartas con paisaje de fondo y el número en su set, una mesa de madera que se tiñe con las cartas buenas, el móvil que se saca y se guarda con rebote, vender sobres cerrados, fundas de pago y compradores que solo hacen una oferta por anuncio.
 - v0.5.0, ciclo de sets: sets que salen, se agotan y se reimprimen, 1ª edición, precio objetivo, chase y burbujas, cartas que se inclinan en 3D y acabado por rareza.
 - v0.5.1, arreglo de god packs que repetían carta.
 - v0.5.2, vender repes que no vendía las enfundadas.
@@ -285,7 +285,6 @@ La numeración es `0.X.Y`: el último número sube con cada versión de prueba y
 - La economía se mide, no se intuye. Sin los bots habría sacado un juego roto.
 - Las reglas simples aguantan más que las listas de excepciones.
 - Hay que probar en el aparato real: el móvil alargado me cambió media interfaz.
-- Lo que no se guarda se pierde: de las versiones v0.2 a v0.4 no conservo las builds.
 
 ## Lo siguiente
 
