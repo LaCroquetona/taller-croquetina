@@ -87,7 +87,7 @@ export class Sistema {
     this.puntero = new THREE.Vector2();
     this.eventos();
     this.medir();
-    addEventListener('resize', () => this.medir());
+    new ResizeObserver(() => this.medir()).observe(lienzo);
 
     this.poseGeneral(this.camara.position, this.control.target);
     this.control.update();
@@ -444,9 +444,11 @@ export class Sistema {
 
   medir() {
     const w = this.lienzo.clientWidth, h = this.lienzo.clientHeight;
+    // con el lienzo a 0 (pestaña oculta, aun sin maquetar) WebGL se queja en cada fotograma
+    if (!w || !h) { this.w = 0; this.h = 0; return; }
     this.renderer.setSize(w, h, false);
     this.composer.setSize(w, h);
-    this.bloom.resolution.set(w / (this.movil ? 3 : 2), h / (this.movil ? 3 : 2));
+    this.bloom.resolution.set(Math.max(1, Math.floor(w / (this.movil ? 3 : 2))), Math.max(1, Math.floor(h / (this.movil ? 3 : 2))));
     this.camara.aspect = w / h;
     this.camara.updateProjectionMatrix();
     this.w = w; this.h = h;
@@ -514,6 +516,7 @@ export class Sistema {
     this.pasoCamara(dt);
     this.pasoSombra();
     this.pasoEtiquetas();
+    if (!this.w) { this.medir(); return; }
     this.composer.render();
     this.vigilarRitmo();
   }

@@ -21,6 +21,7 @@ const H = (texto) => ({ hueco: texto });
 
 export const SOL = {
   id: 'sobre-mi', nombre: 'Javier Meneses Perez', modelo: () => sol.crear(),
+  enlaces: [['javier05menesesperez@gmail.com', 'mailto:javier05menesesperez@gmail.com'], ['GitHub · LaCroquetona', 'https://github.com/LaCroquetona']],
   estado: 'Sobre mí', tipo: 'El taller', tec: 'Lua · Python · Java · Kotlin · SQL · C/C++ · GLSL',
   info: {
     entrada: 'Hago juegos, un ordenador de 16 bits con chips TTL, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo. Este sistema es el taller: cada cuerpo es un proyecto y su tamaño, lo grande que es.',
@@ -30,12 +31,12 @@ export const SOL = {
       { t: 'Con qué trabajo', p: ['LÖVE, TIC-80 PRO, Android Studio, Logisim, Digital y Deeds, Godot (probado), Notion, GitHub, luacheck, impresora 3D, ESP32, Arduino y Raspberry Pi.'] },
       { t: 'Qué me interesa', p: ['Empresas de invención y hardware, de programación y de videojuegos.'] },
       { t: 'El sello', p: ['Un grabado alquímico: el planeta-cubo isométrico con su anillo, la luna y el satélite, y el lema ARS LONGA · VITA BREVIS. El sol de este sistema es ese cubo, con los colores del logo pixel.'] },
-      { t: 'Contacto', p: [H('email público'), H('enlaces de Instagram'), 'GitHub: LaCroquetona'] },
     ],
   },
 };
 
-export const CUERPOS = [
+// oculto: true deja el cuerpo fuera de la web sin borrar su modelo
+const TODOS = [
   {
     id: 'olp', mira: true, nombre: 'One Last Pack', modelo: () => olp.crear(),
     orbita: { a: 22.6, e: 0.03, i: 0.02, nodo: 0.4, peri: 0.3 },
@@ -305,7 +306,7 @@ export const CUERPOS = [
     },
   },
   {
-    id: 'pentominos', mira: true, nombre: 'Pentóminos', modelo: () => pentominos.crear(),
+    id: 'pentominos', mira: true, oculto: true, nombre: 'Pentóminos', modelo: () => pentominos.crear(),
     orbita: { a: 106.4, e: 0.03, i: 0.04, nodo: 2.0, peri: 1.0, fase: 3.6 },
     estado: 'Hecho', tipo: 'Puzle de madera', tec: 'Madera', tam: 'S',
     info: {
@@ -344,7 +345,7 @@ export const CUERPOS = [
     },
   },
   {
-    id: 'coleccion', mira: true, nombre: 'Colección One Piece', modelo: () => cofre.crear(),
+    id: 'coleccion', mira: true, oculto: true, nombre: 'Colección One Piece', modelo: () => cofre.crear(),
     orbita: { a: 135.4, e: 0.05, i: -0.08, nodo: 1.7, peri: 0.5 },
     estado: 'Personal', tipo: 'Colección', tec: '—', tam: 'XS',
     info: { entrada: 'El cofre de la colección.', secciones: [{ p: [H('qué hay en la colección, desde cuándo y fotos')] }] },
@@ -365,7 +366,7 @@ export const CUERPOS = [
     },
   },
   {
-    id: 'gafas', mira: true, nombre: 'Las Gafas', modelo: () => cometas.crearGafas(), cometa: true,
+    id: 'gafas', mira: true, oculto: true, nombre: 'Las Gafas', modelo: () => cometas.crearGafas(), cometa: true,
     orbita: { a: 88.1, e: 0.66, i: -0.3, nodo: 3.8, peri: 0.7, fase: 4.9 },
     estado: 'En curso', tipo: 'Fotos', tec: '—', tam: '—',
     info: {
@@ -384,6 +385,8 @@ export const CUERPOS = [
     },
   },
 ];
+
+export const CUERPOS = TODOS.filter((c) => !c.oculto);
 
 // figuras para el panel de los pentominos (y los tetrominos)
 export const PENTOMINOS = {
