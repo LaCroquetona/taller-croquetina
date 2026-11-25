@@ -213,7 +213,7 @@ export class Sistema {
     });
   }
 
-  // importa el modulo del modelo la primera vez que hace falta y lo cambia por el hueco vacio
+  // el modulo del modelo se pide una sola vez; mientras, el cuerpo es un grupo vacio
   cargarModelo(rec) {
     rec.cargando ??= Promise.resolve(rec.def.modelo()).then(async (inst) => {
       this.prepararModelo(inst);

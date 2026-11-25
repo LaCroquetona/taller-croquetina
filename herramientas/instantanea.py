@@ -20,18 +20,19 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / 'codigo'
-CASA = Path.home()
-ESCRITORIO = CASA / 'OneDrive' / 'Desktop'
+# las carpetas de cada proyecto en mi PC van en un archivo local que no se publica:
+# herramientas/rutas.local.json  ->  {"bitlatro": "...", "croquetium": "...", "croquetos": ".../CroquetOS.exe"}
+RUTAS = json.loads((Path(__file__).parent / 'rutas.local.json').read_text(encoding='utf-8'))
 
 PROYECTOS = {
     'bitlatro': {
         'nombre': 'Bitlatro',
-        'git': CASA / 'Claude' / 'Projects' / 'Bitlatro',
+        'git': Path(RUTAS['bitlatro']),
         'repo': 'https://github.com/LaCroquetona/Bitlatro',
     },
     'croquetium': {
         'nombre': 'Croquetium-16',
-        'git': ESCRITORIO / 'IDE croquetium-16',
+        'git': Path(RUTAS['croquetium']),
         'repo': 'https://github.com/LaCroquetona/croquetium-16',
     },
     'rubik': {
@@ -49,7 +50,7 @@ PROYECTOS = {
     'croquetos': {
         'nombre': 'CroquetOS',
         # LOVE pega el juego (un zip) al final del .exe
-        'exe': ESCRITORIO / 'CroquetOS-Windows' / 'CroquetOS' / 'CroquetOS.exe',
+        'exe': Path(RUTAS['croquetos']),
         # el video pesa 28 MB: va en el zip para que el proyecto funcione, pero no se publica suelto
         'solo_zip': ['video/sobre_mi.ogv'],
     },

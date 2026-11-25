@@ -1,6 +1,7 @@
 # Solo se publica la web. Todo lo demas (dossier, notas, web anterior, zips) se queda en local.
 /*
 !/index.html
+!/proyectos.html
 !/css/
 !/js/
 !/assets/
@@ -12,3 +13,4 @@
 !/.gitignore
 /css/banco.css
 /js/banco.js
+/herramientas/rutas.local.json

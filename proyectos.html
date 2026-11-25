@@ -1,0 +1,1917 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos · Taller Croquetiña · Javier Meneses Perez</title>
+<meta name="description" content="Todos los proyectos de Javier Meneses Perez en una página: One Last Pack, Bitlatro, Croquetium-16 y el resto, con cómo funciona cada uno por dentro.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="assets/tex/logo.png">
+<link rel="preload" href="assets/fuentes/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sistema.css">
+</head>
+<body class="pagina">
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
+<header class="pagina__cab">
+  <p class="marca"><img src="assets/tex/logo.png" alt="" width="40" height="24"><span>Taller Croquetiña</span></p>
+  <nav aria-label="Vistas"><a href="index.html">Ver el sistema en 3D</a></nav>
+</header>
+<main class="pagina__cuerpo">
+  <section class="pagina__intro" aria-labelledby="quien">
+    <h1 id="quien">Javier Meneses Perez</h1>
+    <p class="meta"><span>Sobre mí</span><span>Lua · Python · Java · Kotlin · SQL · C/C++ · GLSL</span><span>Estudiante de DAM</span></p>
+    <div class="prosa"><p>Soy Javier Meneses Perez y estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga. Hago juegos, un ordenador de 16 bits con chips de lógica, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo. Este sistema solar es mi taller: cada planeta es un proyecto y su tamaño es lo grande que es.</p>
+<dl class="datos"><dt>Estudios</dt><dd>DAM en MEDAC Málaga</dd><dt>Desde</dt><dd>Marbella / Málaga</dd><dt>Alias</dt><dd>LaCroquetona (GitHub y Steam) · Croquetiña · firma &quot;croquetinha&quot;</dd><dt>Contacto</dt><dd><a href="mailto:javier05menesesperez@gmail.com">javier05menesesperez@gmail.com</a></dd><dt>Código</dt><dd>github.com/LaCroquetona</dd></dl></div>
+    <p class="enlaces"><a href="mailto:javier05menesesperez@gmail.com">javier05menesesperez@gmail.com</a><a href="https://github.com/LaCroquetona" rel="noopener">GitHub · LaCroquetona</a></p>
+    <details class="entero"><summary>Más sobre mí</summary><div class="prosa"><h3 id="sobre-lo-que-digo-yo">Lo que digo yo</h3><ul>
+<li>Elijo los problemas difíciles y aprendo resolviéndolos.</li>
+<li>Si no entiendo algo, lo desmonto: así empecé.</li>
+<li>Quiero que se me conozca por los proyectos que termino.</li>
+</ul>
+<h3 id="sobre-tecnologias">Tecnologías</h3><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Dónde lo uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lua y LÖVE</td>
+<td>One Last Pack (~23.000 líneas) y CroquetOS</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Bitlatro (TIC-80), el ensamblador, emulador e IDE de Croquetium-16, el cubo de Rubik, el solitario</td>
+</tr>
+<tr>
+<td>GLSL</td>
+<td>el shader que inclina y hace brillar las cartas de One Last Pack</td>
+</tr>
+<tr>
+<td>Java, Kotlin y SQL</td>
+<td>DAM</td>
+</tr>
+<tr>
+<td>C y C++</td>
+<td>la base</td>
+</tr>
+<tr>
+<td>Electrónica digital</td>
+<td>Croquetium-16: lógica 74HC, EEPROM y SRAM, simulado en Digital, Logisim y Deeds</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>ESP32, Arduino, Raspberry Pi, impresora 3D</td>
+</tr>
+<tr>
+<td>Herramientas</td>
+<td>Git y GitHub (con Actions), luacheck, TIC-80 PRO, Android Studio, Notion; Godot, probado</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>esta web: HTML, CSS y JavaScript sin framework, con Three.js para el 3D</td>
+</tr>
+</tbody></table>
+<h3 id="sobre-como-trabajo">Cómo trabajo</h3><p>Me gusta enseñar los proyectos con su proceso: cómo han ido cambiando, qué problemas me he encontrado y cómo los he resuelto. Por eso cada página de esta web cuenta cómo funciona el proyecto por dentro y no solo qué es.</p>
+<p>Me gusta hacer las cosas yo mismo desde cero: así entiendo cómo funcionan mis proyectos. Y cuando algo se puede medir, lo mido: la economía de One Last Pack la ajustan bots que juegan 240 días, Bitlatro tiene un arnés que compara versiones fotograma a fotograma y la CPU de Croquetium-16 se prueba ciclo a ciclo contra su emulador.</p>
+<h3 id="sobre-lo-que-me-interesa">Lo que me interesa</h3><p>Empresas donde se invente y se construya: hardware, programación y videojuegos.</p>
+<h3 id="sobre-fuera-de-la-pantalla">Fuera de la pantalla</h3><p>Astronomía (tres telescopios y una foto de Andrómeda que me costó varios días de capturas), los cubos de Rubik (a ciegas, a una mano, Square-1, Ghost, 6×6) y la escalada.</p>
+<h3 id="sobre-el-sello">El sello</h3><p>Un grabado alquímico: el planeta-cubo isométrico con su anillo, la luna y el satélite, y el lema ARS LONGA · VITA BREVIS. El sol de este sistema es ese cubo, con los colores del logo en pixel art.</p>
+</div></details>
+  </section>
+  <nav class="pagina__indice" id="proyectos" aria-label="Proyectos" tabindex="-1">
+    <h2>Proyectos</h2>
+    <ol><li><a href="#olp">One Last Pack</a> <span>En marcha · v0.11.3</span></li><li><a href="#bitlatro">Bitlatro</a> <span>Publicado · v0.5.1</span></li><li><a href="#croquetium">Croquetium-16</a> <span>CPU completa en simulación · siguiente: chips 74HC</span></li><li><a href="#croquetos">CroquetOS</a> <span>Terminado · v1.0</span></li><li><a href="#cronolife">Cronolife</a> <span>En marcha · era Fundacional</span></li><li><a href="#mp3">Reproductor MP3</a> <span>En marcha · v1</span></li><li><a href="#colony">Colony-Craft</a> <span>En diseño · fase 0</span></li><li><a href="#argos">ARGOS λ</a> <span>En diseño</span></li><li><a href="#rubik">Cubo de Rubik</a> <span>Programa terminado (v1.0) · resolvedor en marcha</span></li><li><a href="#origenes">Orígenes</a> <span>Historia</span></li><li><a href="#alfil">ALFIL TCG</a> <span>En diseño · parado</span></li><li><a href="#zhaghirov">Zh'aghirov</a> <span>Retirado (más o menos)</span></li><li><a href="#solitario">Solitario en terminal</a> <span>Terminado · v1.0</span></li></ol>
+  </nav>
+  
+<article class="proyecto" id="olp" aria-labelledby="t-olp">
+  <h2 id="t-olp">One Last Pack</h2>
+  <p class="meta"><span>Juego comercial</span><span>Lua · LÖVE 11.5</span><span>En marcha · v0.11.3</span></p>
+  <div class="prosa"><p>Un simulador de abrir sobres de un TCG que me he inventado. Estás en tu cuarto con una mesa, un móvil y un trípode: compras sobres, cajas y ETB, los abres en directo con un chat que reacciona a todo lo que te sale, completas la colección y vendes en un mercado que sube y se hunde. Es mi proyecto más grande y el que quiero sacar en Steam.</p>
+<dl class="datos"><dt>Motor</dt><dd>LÖVE 11.5 (Lua 5.1 / LuaJIT)</dd><dt>Lienzo</dt><dd>640×360 en pixel art · paleta Sweetie 16 · fuente propia de 3×5</dd><dt>Plataformas</dt><dd>Windows (zip con .exe) · Android (APK, en horizontal) · .love</dd><dt>Código</dt><dd><del>23.000 líneas en src/ y main.lua · 45 archivos en src/ · 22 tablas de datos (</del>2.600 líneas)</dd><dt>Versiones</dt><dd>35 en el CHANGELOG, de v0.1.0 (19/10/2026) a v0.11.3 (21/11/2026)</dd><dt>Repositorio</dt><dd>165 commits · luacheck en cada push · builds en Releases desde la v0.9.3</dd><dt>Objetivo</dt><dd>demo en Steam para el Next Fest de febrero de 2027 · precio previsto 5,55 €</dd><dt>Arte y música</dt><dd>míos (tema de la intro incluido)</dd></dl></div>
+  
+  <details class="entero">
+    <summary>Leer entero (18 secciones)</summary>
+    <div class="prosa"><h3 id="olp-el-bucle">El bucle</h3><p>Compras sobres en la TIENDA, los abres en la MESA (a ser posible en directo), las cartas van al ARMARIO y al álbum, vendes las repetidas desde el MÓVIL y vuelves a por más sobres, cajas y mejoras hasta completar los sets. Cada vuelta del bucle es un día del juego: con la tecla D (o el botón PASAR DÍA) el día avanza, el mercado se mueve, llega stock nuevo a la tienda y salen noticias.</p>
+<p>La idea de diseño que lo sostiene todo: abrir un sobre tiene que sentirse bien aunque no ganes nada. Por eso la primera versión ya tenía la animación, el sonido y el temblor bien hechos aunque las cartas fueran cuadrados de colores. Si abrir cuadrados enganchaba, el juego funcionaba.</p>
+<h3 id="olp-las-cuatro-pantallas">Las cuatro pantallas</h3><p>Se cambia entre ellas con TAB o con la barra de arriba. En móviles muy alargados (19,5:9 o más) la barra pasa a ser una columna de botones grandes a la izquierda, en el hueco que sobra a los lados del 16:9.</p>
+<h4 id="olp-tienda">Tienda</h4><p>Una estantería en 3D con ganchos. Arriba cuelgan los sobres y el blíster de cada set, en medio los tins y las ETB y abajo las cajas. Hay una pestaña por set (los que aún no han salido se ven en gris con su día) y otra MIX con fundas, top loaders y la funda de temporada. Cada producto tiene una ficha con lo que lleva, lo que vale cerrado y qué puede salir en cada hueco del sobre, con una barra de colores y el porcentaje de cada rareza.</p>
+<p>La tienda no tiene sobres infinitos: cada día recibe un stock por set (6 sobres sueltos en el lanzamiento, 12 después y 15 en la reimpresión, más blísters, tins, ETB y cajas según las mejoras). Si se acaba, queda el mercado de segunda mano del móvil.</p>
+<h4 id="olp-mesa">Mesa</h4><p>El centro del juego. Tiene un tapete, una balda con las cajas cerradas apiladas por set, un tablero de ganchos con los sobres, los blísters, las fundas y los tops colgados, dos cajitas con las fundas y tops con diseño, y a la derecha el móvil en su trípode para hacer directo.</p>
+<p>Coges un sobre del gancho, lo arrastras al tapete y lo mantienes pulsado para rasgarlo. Todo lo que se arrastra (sobres, cajas, fundas, cartas) cuelga del punto por donde lo coges, con física de péndulo, y se asienta poco a poco al soltarlo.</p>
+<h4 id="olp-armario">Armario</h4><p>Tres cosas en una pantalla:</p>
+<ul>
+<li>Las copias de cada carta, en montones que se abren en abanico, con una bandeja para elegir copias sueltas y venderlas, publicarlas o enfundarlas.</li>
+<li>La estantería de álbumes: uno por set y edición, el álbum ESPECIALES (colabs y placas del canal) y hasta 12 carpetas propias.</li>
+<li>El armario de SELLADO: 3 estantes de 4 huecos para guardar sobres, blísters, tins, ETB y cajas cerradas. Lo de un hueco se arrastra a otro y ORDENAR lo recoloca por set o por tipo. Si se llena, sale otro armario.</li>
+</ul>
+<p>También está el FUNDARIO, con los diseños de fundas y tops conseguidos y los que faltan.</p>
+<h4 id="olp-movil">Móvil</h4><p>El móvil del juego, con sus apps: CARTERA (valor de la colección y su gráfica), MERCADO, VENTAS, NOTICIAS, CALENDARIO, ENCARGOS, MEJORAS y LOGROS. Se saca desde abajo con un rebote y se arrastra para hacer scroll. Coger el móvil en directo corta la emisión, porque el móvil es el que graba.</p>
+<h3 id="olp-las-cartas">Las cartas</h3><p>Cada carta lleva un bicho de pixel generado por código, un fondo con la trama de su elemento y un acabado según su rareza. Hay 8 sets:</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Elemento</th>
+<th>Sobre</th>
+<th>Cartas</th>
+<th>Por sobre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td>(el primero)</td>
+<td>2 €</td>
+<td>80</td>
+<td>7</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Tierra</td>
+<td>5 €</td>
+<td>60</td>
+<td>8</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Viento</td>
+<td>3 €</td>
+<td>70</td>
+<td>7</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Hielo y metal</td>
+<td>8 €</td>
+<td>70</td>
+<td>10</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Veneno</td>
+<td>6 €</td>
+<td>60</td>
+<td>8</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Astral</td>
+<td>12 €</td>
+<td>50</td>
+<td>8</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Luz</td>
+<td>9 €</td>
+<td>80</td>
+<td>10</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Dragón</td>
+<td>15 €</td>
+<td>50</td>
+<td>8</td>
+</tr>
+</tbody></table>
+<p>El orden de la tabla es el de la v0.11.0, que los reordenó para que la subida de precio fuera más suave al principio.</p>
+<p>Seis rarezas: común, infrecuente, rara, holo, full art y secreta. Cada una tiene su acabado: reflejo en la rara, foil a rayas en la holo, purpurina en la full art y oro con estrellas en la secreta. En las holo o mejores el bicho respira y parpadea. Además hay dos cartas chase por set (las que todo el mundo busca), god packs (sobres donde todo es holo o mejor) y un sistema de piedad.</p>
+<p>Luego están las cartas de fuera de set, que no cuentan para el 100 % del álbum pero sí para el MASTER SET:</p>
+<ul>
+<li>ALT: el mismo bicho con el dibujo de lado a lado y marco dorado. Tienen ALT todas las holo y full art y todas las secretas. Una ALT nunca sale más de 1 de cada 5 veces que sale su carta.</li>
+<li>SILVER y GOLDEN: placas de metal grabadas con el bicho en relieve. Cada secreta tiene su SILVER y la chase, su GOLDEN. La GOLDEN sale más o menos 1 de cada 2.200 sobres del S1.</li>
+</ul>
+<p>Cada set pasa por un ciclo: anuncio, 1ª edición (16-20 días), agotado, reventa y reimpresiones. Las cartas de la 1ª edición llevan un sello dorado y tienen su propio precio. Al principio sale un set cada 10 días y luego más espaciados, hasta 20.</p>
+<h3 id="olp-abrir">Abrir</h3><p>Mantener para cargar el sobre y rasgarlo. Si trae algo bueno, el sobre brilla con el aura del color del premio antes de abrirse. Las cartas se revelan de peor a mejor: las normales pasan solas y las buenas tiemblan con latidos antes de girarse. Al girar sale el precio de la carta contando desde cero, y cuanto más vale, más se nota: un número gris si no llega a 0,50 €, monedas y tic-tac hasta 30 € y, por encima, lluvia de monedas, destello y sacudida.</p>
+<p>Una SILVER o una GOLDEN tienen su propia apertura: la pantalla se oscurece, los latidos se aceleran y al girarla hay destello, explosión doble y cámara lenta. La cámara lenta no es un efecto aparte: la mesa recibe un <code>dt</code> escalado y todo lo que hay en ella va más despacio a la vez.</p>
+<p>Una carta nueva sale con su cartel de ¡NUEVA!, confeti y &quot;+1 A TU COLECCIÓN&quot;. Si es una de tus cartas buscadas (hasta 5, se marcan con una estrella), sale ¡LA QUE BUSCABAS!</p>
+<h3 id="olp-productos-sellados">Productos sellados</h3><p>Sobre suelto, blíster de 2, tin (5 sobres y 10 tops), ETB (9 sobres y 10 fundas) y caja de 36 sobres. Cada producto es una línea de <code>datos/productos.lua</code>: la tienda, la mesa, el armario y el mercado leen de esa tabla, así que añadir uno es añadir una línea.</p>
+<p>Cada uno tiene su animación. El blíster se arrastra al tapete y se abre; la ETB y el tin tiemblan, se abren y sus sobres salen volando en abanico a la esquina. La caja de 36 se queda abierta como un expositor de tienda: la tapa se queda de pie detrás como cartel y los sobres salen de cara en tres columnas de 12, que se gastan de delante a atrás. Cada sobre pequeño es el sobre de verdad en miniatura.</p>
+<p>Todos traen su promo. La ETB y la caja, además, un sobrecito promo que se puede abrir o guardar cerrado como producto sellado.</p>
+<h3 id="olp-fundas-y-top-loaders">Fundas y top loaders</h3><p>Las cartas se protegen como en la vida real: funda y, encima, top loader. La funda básica es transparente; las de diseño (43) y los tops con diseño (17) salen del pack del set, de la ETB, de las fundas de temporada del MIX o de premios. Se arrastran a una carta o se suelta la carta encima de su cajita. Son solo de estilo: no cambian el precio. Un top sin funda se puede poner, pero el juego avisa de que la carta se puede rayar.</p>
+<p>INSPECCIONAR enseña cualquier carta en grande: se inclina y brilla al pasar el ratón, se balancea, se mueve al arrastrarla y vuelve con un rebote, y se acerca con la rueda o pellizcando (de x3 a x6). Se gira con clic derecho, F o doble toque, y las flechas cambian de copia.</p>
+<h3 id="olp-el-directo">El directo</h3><p>En la mesa le pones nombre al canal y das a EMPEZAR DIRECTO. Al principio no te ve nadie. Con más seguidores hay más espectadores y el chat reacciona a cada carta, se impacienta si no abres, pregunta lo típico y habla con la jerga de los chats de aquí, en español o en inglés. Hay unas 800 frases en <code>datos/chat.lua</code> y no se repite ninguna de las últimas 60. Cuando sale algo gordo el chat se pone a copiar lo mismo en cadena, suben emojis (todos dibujados para el juego) y caen propinas.</p>
+<p>Hay dos tipos de directo:</p>
+<ul>
+<li>Apertura: abres lo tuyo, ganas seguidores y propinas, y el chat te hace peticiones (&quot;¡ABRE UN S2!&quot;) que pagan si las cumples en 2 minutos.</li>
+<li>Venta de sobres: como los directos de internet, el chat te compra sobres o productos enteros que tú abres en cámara. Cada comprador tiene su hueco en PEDIDOS con un post-it (&quot;S1 2/3&quot;). Al completarse, su taco se mete en un sobre acolchado y sale volando con lo cobrado.</li>
+</ul>
+<p>En directo las cartas se quedan en zonas pintadas en el tapete: TU TACO para lo normal (con un contador que coge 1 px de grosor cada 4 cartas) y HITS para las holo y lo de encima, ordenado por rareza.</p>
+<p>Abrir muy deprisa no rinde más: pasados 4 sobres por minuto, cada sobre trae menos propinas y seguidores. Lo viral (secreta, chase, god pack) cuenta entero.</p>
+<h3 id="olp-twitch-de-verdad">Twitch de verdad</h3><p>El juego puede leer el chat de tu canal de Twitch por IRC, en un hilo aparte, sin iniciar sesión y solo en lectura. Se reconecta solo. En modo MEZCLADO tu chat sale junto al del juego; en SOLO TWITCH el del juego se calla. Los emotes de tu canal sacan un emoji según su nombre (y si no dice nada, uno fijo: el mismo emote siempre da el mismo), y salen los subs, los regalos y los raids.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>!comprar 3</code></td>
+<td>En la venta, pide 3 sobres (<code>!comprar etb</code>, <code>!comprar bl</code>, <code>!comprar tin</code>, <code>!comprar caja</code>). Como mucho 3 compras del chat a la vez y una por persona.</td>
+</tr>
+<tr>
+<td><code>!soplar</code></td>
+<td>Cuanta más gente sopla, más tiembla el sobre antes de abrirlo.</td>
+</tr>
+<tr>
+<td><code>!pausa</code> / <code>!seguir</code></td>
+<td>Solo tú y tus mods: paran y vuelven a poner las ventas.</td>
+</tr>
+</tbody></table>
+<h3 id="olp-el-mercado">El mercado</h3><p>El mercado es lo que más veces he reescrito. Ahora mismo cada carta persigue cada día un precio objetivo que sale de su valor, de la fase de su set, de las noticias y de las burbujas. Los movimientos se calculan en logaritmos, así que una subida del 10 % y una bajada del 10 % pesan igual sea cual sea el precio.</p>
+<p>Tiene memoria:</p>
+<ul>
+<li>Rachas: cada carta y cada set van una temporada subiendo, bajando o quietos. Lo que sube no vuelve solo a la media.</li>
+<li>Noticias: un vídeo viral, un torneo, copias falsas o un rumor de reimpresión dan un golpe al precio que se va deshaciendo, pero un 30 % se queda para siempre.</li>
+<li>Burbujas en las chase: suben durante una o dos semanas, se venden muchísimo y pinchan.</li>
+<li>Vintage: la 1ª edición agotada sube cada vez más despacio pero sin techo (unas x2 a los 100 días, x5 a los 600).</li>
+<li>Tirada: cada set imprime al menos 2.000 sobres de 1ª edición y lo que compras tú nunca pasa de entre un 5 % y un 15 % de la tirada. Si compras más, se imprimen más. No se puede acaparar un set.</li>
+<li>Crashes: a veces aparece un almacén lleno de sobres de un set agotado y su 1ª edición se hunde.</li>
+<li>Torneo nacional: se anuncia con días de antelación y el mazo ganador dispara tres cartas de un set.</li>
+</ul>
+<p>El mercado no reacciona a cada cosa que haces tú. Encima de los precios hay vendedores de segunda mano con nombre, estrellas y precio en campana alrededor del valor (de vez en cuando un chollo o alguien carísimo), compradores que te hacen ofertas por lo que publicas y colabs de broma (ONE LAST PACK X una marca inventada) que se venden 2-4 días a precio oficial y luego solo en reventa.</p>
+<h3 id="olp-mejoras">Mejoras</h3><p>Desde la v0.11.2 las mejoras son un árbol en la app MEJORAS, con cinco ramas: SUERTE, VENTA, DIRECTO, TIENDA y MESA. Algunas piden antes una mejora de otra rama y se ven punteadas. Hay de todo: tirar dos veces el hueco de rara, una carta extra, imán de god packs, rebajas de comisión, más anuncios, más compradores en la venta, cámara HD, micro, aro de luz, más stock en la tienda, abrir más rápido (MANOS RÁPIDAS) o rechazar compradores en la venta (LISTA NEGRA).</p>
+<p>Las mejoras de suerte están medidas abriendo 20.000 sobres de cada set: con las tres al máximo, un sobre trae como mucho lo que cuesta. Ayudan, pero no regalan dinero.</p>
+<h3 id="olp-coleccion-y-progreso">Colección y progreso</h3><ul>
+<li>Álbum por set, en 1ª edición y reimpresión, con las páginas de FUERA DE SET, MASTER SET y PROMOS. Al completar el MASTER SET la página lleva marco dorado y el lomo del álbum se vuelve dorado.</li>
+<li>Premios en sobres al llegar al 25, 50, 75, 90 y 100 % de un set.</li>
+<li>Encargos: gente que te paga por abrir sobres concretos, enfundar cartas o sacar cartas de una rareza en un plazo.</li>
+<li>Promos de cada set (preventa, blíster, tin, ETB, caja y torneo) y placas del canal que One Last Pack te manda por correo al llegar a 100, 500, 1.000, 5.000 y 10.000 seguidores.</li>
+<li>3 partidas a la vez y 20 logros.</li>
+<li>Desbloqueos por hitos: al empezar solo hay sobres, la mesa y el directo. Lo demás sale jugando, cada cosa con un aviso.</li>
+<li>Una mascota (una croqueta con traje negro y corbata roja) explica cada pantalla la primera vez. El tutorial se puede apagar.</li>
+</ul>
+<h3 id="olp-como-esta-programado">Cómo está programado</h3><h4 id="olp-datos-separados-de-la-logica">Datos separados de la lógica</h4><p>Cartas, sobres, sets, productos, mercado, chat, mejoras y casi todo lo que se ajusta se declaran como tablas en <code>datos/</code>, sin lógica. Tocar la economía es tocar números, no código. Todo el dinero va en céntimos enteros para no arrastrar errores de coma flotante.</p>
+<p><code>datos/cartas.lua</code> tiene una línea por carta. Las variantes de fuera de set no se escriben a mano: se generan al final del archivo copiando la carta original con id + 1000 o + 2000 y su misma semilla, así la ALT sale con el mismo bicho.</p>
+<h4 id="olp-pantallas-y-bucle">Pantallas y bucle</h4><p>Las pantallas son una máquina de estados en <code>main.lua</code>. <code>nav.ir</code> cambia de escena con callbacks (por ejemplo, guardar el estado del móvil antes de salir). El <code>dt</code> se limita a 1/20 de segundo para que un alt-tab o un tirón no haga saltar todo, y la cámara lenta se hace pasando un <code>dt</code> escalado a la mesa.</p>
+<h4 id="olp-dibujo">Dibujo</h4><p>El juego se pinta a 640×360 y se escala con pixel duro. Lo que llevas en la mano se pinta encima a la resolución real de la pantalla para que no salgan escalones al girarlo (<code>encima.lua</code>). Todo lo que está en 3D (estanterías, baldas, ganchos, cajas, álbumes) usa la misma perspectiva que la caja, definida en <code>muebles.lua</code>, para que no haya dos perspectivas distintas en la misma pantalla.</p>
+<p>Las cartas usan un shader GLSL dentro de <code>carta.lua</code>: el vertex shader las inclina en 3D con perspectiva y el fragment shader les da el brillo según la rareza.</p>
+<h4 id="olp-bichos-procedurales">Bichos procedurales</h4><p><code>bicho.lua</code> genera cada bicho a partir de una semilla con un RNG propio. Primero decide la densidad, lo estrecho, lo redondo y dónde cae el centro de masa (cabezón o panzudo), rellena media rejilla y la refleja para que sea simétrica, como los space invaders. Dos pasadas de suavizado rellenan huecos y quitan píxeles sueltos. Luego añade cuernos, patas, ojos (a veces uno solo) y panza. Hay una versión con los ojos cerrados para que parpadee.</p>
+<h4 id="olp-fisica-de-la-mesa">Física de la mesa</h4><p>Lo que arrastras cuelga del punto donde lo coges, con un muelle amortiguado. El par depende de la velocidad del dedo y de dónde lo cogiste, así que lo pesado (una caja) se mece menos que una carta.</p>
+<h4 id="olp-guardado">Guardado</h4><p>La partida se serializa a texto Lua con las claves ordenadas, así el archivo sale siempre igual si no cambia nada y se puede comparar con git. Se guarda como mucho una vez por segundo y siempre al salir. Cada copia de cada carta se guarda por separado desde la v0.6.0, y hay funciones de migración para convertir partidas de versiones anteriores.</p>
+<h4 id="olp-organizacion">Organización</h4><pre class="bloque"><code>main.lua        escenas, entradas, barra de arriba y riel lateral
+conf.lua        ventana y versión de LÖVE
+datos/          tablas sin lógica: cartas, sets, sobres, mercado, mejoras, chat...
+src/            lógica y pantallas (mesa, apertura, tienda, armario, móvil...)
+sprites/        logo y mascota
+musica/         tema de la intro
+herramientas/   arnés, bots, simulador de mercado y APK</code></pre><h3 id="olp-herramientas">Herramientas</h3><p>No forman parte del juego, pero sin ellas no habría podido medir nada.</p>
+<ul>
+<li>Arnés de pruebas: arranca el juego en una pantalla virtual, pulsa botones por su id, arrastra, comprueba la lógica y saca capturas, también con el formato de un móvil alargado. Va con semilla y reloj fijos a 60 fps, así que dos pasadas dan las mismas capturas. Para ir rápido solo pinta 1 de cada 4 fotogramas.</li>
+<li>Bots de economía: juegan 240 días con 12 estrategias (desde no hacer nada hasta revender en directos, el ludópata, el especulador o el novato) y dicen cuánto dinero, patrimonio y seguidores tienen. Mi referencia: un buen jugador tiene para unas 2 cajas el día 20 y un novato no se arruina.</li>
+<li>Simulador de mercado: 600 días sin jugar, con los precios a CSV para dibujar las gráficas y ver si las burbujas y los crashes quedan bien.</li>
+<li>Simulador de ALT: abre 100.000 sobres por set y comprueba que ninguna ALT pasa de 1 de cada 5 copias.</li>
+<li>Reportes de bugs: el juego guarda un reporte con la partida, la versión, el dispositivo y las últimas 200 acciones. Un script lo abre, saca la partida y la carga en el arnés.</li>
+<li>APK: un script mete el juego en una APK base de love-android, pone la versión, la alinea y la firma.</li>
+<li>En cada push, GitHub pasa <code>luacheck</code> al código.</li>
+</ul>
+<h3 id="olp-la-economia">La economía</h3><p>La regla principal: un sobre vale de media como mucho el 80 % de lo que cuesta (el S1, el 90 %). Abrir pierde dinero de media, como en la vida real. Se gana con el cómo: directos, propinas, ventas, guardar 1ª ediciones y acertar rachas.</p>
+<p>Probé el camino contrario, con sobres que daban un 120-130 %, y un bot llegaba a 184.000 €. Ahí decidí qué juego era: un simulador, no un incremental.</p>
+<p>Otras decisiones:</p>
+<ul>
+<li>Las probabilidades se enseñan en %, no en &quot;1 de cada X&quot; (salvo el god pack).</li>
+<li>La cartera no te dice cuándo vender.</li>
+<li>No hay reloj en tiempo real: el día pasa cuando tú quieres.</li>
+<li>Ningún producto sellado da más del 105 % de lo que cuesta.</li>
+<li>Validado con una simulación de 400.000 sobres por set y con los bots.</li>
+</ul>
+<h3 id="olp-todas-las-versiones">Todas las versiones</h3><p>La numeración es <code>0.X.Y</code>: el último número sube con cada versión de prueba y el del medio cuando termino una fase entera. El juego se queda por debajo de 1.0 hasta que esté completo. Casi todo el principio salió el mismo día.</p>
+<h4 id="olp-v0-1-a-v0-5-el-prototipo-19-10-2026">v0.1 a v0.5: el prototipo (19/10/2026)</h4><ul>
+<li>v0.1.0, prototipo de apertura: cargar y rasgar el sobre, revelado de peor a mejor, 6 rarezas con brillo por shader, god pack, piedad, álbum de 40 cartas y sonidos generados por código.</li>
+<li>v0.2.0, tienda, armario y cartas nuevas: sobres por huecos como los de Pokémon (7 cartas), dinero, armario con copias, rareza y álbum, vender repes, hover estilo Balatro, bichos de pixel generados y la fuente de 3×5.</li>
+<li>v0.2.1, pantalla de firma: el logo aparece pixel a pixel al arrancar.</li>
+<li>v0.3.0, mercado, móvil y fundas: euros con céntimos, mercado que avanza por días, noticias, móvil con tres apps, vender por ofertas y fundas.</li>
+<li>v0.3.1, pantalla completa: escalado que llena cualquier pantalla con el pixel nítido.</li>
+<li>v0.4.0, set 2 y escritorio: 70 cartas nuevas (hielo y metal), cartas con paisaje de fondo y una mesa de madera.</li>
+<li>v0.5.0, ciclo de sets: sets que salen, se agotan y se reimprimen, 1ª edición, precio objetivo, chase y burbujas, cartas que se inclinan en 3D y acabado por rareza.</li>
+<li>v0.5.1, arreglo de god packs que repetían carta.</li>
+<li>v0.5.2, vender repes que no vendía las enfundadas.</li>
+<li>v0.5.3, precio al revelar y cartel de carta nueva.</li>
+</ul>
+<h4 id="olp-v0-6-a-v0-8-las-fases-20-22-10-2026">v0.6 a v0.8: las fases (20-22/10/2026)</h4><ul>
+<li>v0.6.0 (fase 1), copias una a una: cada copia se guarda por separado, bandeja de copias y venta en lote con opciones.</li>
+<li>v0.7.0 (fase 2), mercado con memoria: rachas, huella de las noticias, sets de moda, precio propio de la 1ª edición, vintage, tirada y crashes.</li>
+<li>v0.7.1, premios por completar, el día de salida compensa y picos más largos.</li>
+<li>v0.7.2 (fase 3), la mesa y los directos: los sobres se abren en la mesa, las cartas quedan sueltas, fundas a mano, cajas de 18 y el primer directo con chat.</li>
+<li>v0.7.3, peticiones del chat, encargos, mejoras de suerte, cajas selladas, top loaders y péndulo en las cartas.</li>
+<li>v0.7.4, vendedores de segunda mano, 17 logros, torneo nacional y emojis en el chat.</li>
+<li>v0.8.0 (fase 4), pantallas alargadas de móvil, texto más grande en Android, 4 sets nuevos y dorso nuevo.</li>
+<li>v0.8.1, móvil rediseñado, app MEJORAS con tres pestañas y tutorial guiado.</li>
+<li>v0.8.2, paso del día con fundido, venta de sobres en directo y mejoras reajustadas midiendo 20.000 sobres por set.</li>
+</ul>
+<h4 id="olp-v0-9-el-roadmap-25-28-10-2026">v0.9: el roadmap (25-28/10/2026)</h4><ul>
+<li>v0.9.0, desbloqueos por hitos, botones grandes en móviles alargados, umbrales de propinas y espectadores, y bots nuevos.</li>
+<li>v0.9.1, guardar un sobre sin abrir, reportar bugs con la partida, pantalla de error propia y música.</li>
+<li>v0.9.2, la mascota que explica cada pantalla y las cartas buscadas.</li>
+<li>v0.9.3, encargos nuevos, MANOS RÁPIDAS, LISTA NEGRA y las cajas que llegan al abrir 30 sobres.</li>
+<li>v0.9.4, rediseño 3D: tienda, mesa y álbumes con una sola perspectiva.</li>
+<li>v0.9.5, cartas de fuera de set (ALT, SILVER y GOLDEN), MASTER SET y la regla del 80 %.</li>
+</ul>
+<h4 id="olp-v0-10-productos-fundas-y-twitch-1-10-11-2026">v0.10: productos, fundas y Twitch (1-10/11/2026)</h4><ul>
+<li>v0.10.0, productos sellados (blíster, tin, ETB), tienda por set y armario de sellado de 3×4.</li>
+<li>v0.10.1, el chat de Twitch por IRC, cadenas en el chat, venta de varios sobres y precio propio de cada producto.</li>
+<li>v0.10.2, 3 partidas, fundas y tops con diseño, mesa en 4 filas, INSPECCIONAR y chat en español con su jerga.</li>
+<li>v0.10.3, inicio nuevo, carpetas propias, promos de cada set, colabs, placas del canal y todas las cartas un 7 % más baratas.</li>
+<li>v0.10.4, caja de 36 como una de verdad, caja expositor y los comandos de Twitch.</li>
+<li>v0.10.5, ALT en todas las holo y full art (y nunca más de 1 de cada 5), productos enteros en la venta y colabs con stock.</li>
+</ul>
+<h4 id="olp-v0-11-calendario-directo-y-arbol-11-21-11-2026">v0.11: calendario, directo y árbol (11-21/11/2026)</h4><ul>
+<li>v0.11.0, sets reordenados por precio, calendario nuevo y colabs que solo duran unos días.</li>
+<li>v0.11.1, en directo las cartas se quedan en la mesa: TU TACO, HITS y PEDIDOS.</li>
+<li>v0.11.2, las mejoras pasan a ser un árbol de cinco ramas.</li>
+<li>v0.11.3, repaso a fondo: INSPECCIONAR cobra vida, tins de todos los sets, sobre acolchado nuevo y muchos arreglos de la venta en directo.</li>
+</ul>
+<h3 id="olp-lo-que-aprendi">Lo que aprendí</h3><ul>
+<li>La sensación primero. Si abrir no engancha, lo demás da igual.</li>
+<li>La economía se mide, no se intuye. Sin los bots habría sacado un juego roto.</li>
+<li>Las reglas simples aguantan más que las listas de excepciones.</li>
+<li>Hay que probar en el aparato real: el móvil alargado me cambió media interfaz.</li>
+<li>Lo que no se guarda se pierde: de las versiones v0.2 a v0.4 no conservo las builds.</li>
+</ul>
+<h3 id="olp-lo-siguiente">Lo siguiente</h3><p>La demo de Steam, con el S1 y el S2 y corte en el día 30. Después: gradeo tipo PSA, daño y misprints, falsificaciones de vendedores, evoluciones, jugar con las cartas y una versión para TIC-80.</p>
+<h3 id="olp-descargas">Descargas</h3><p><span class="hueco">Hueco: dónde se alojan las builds (zip de Windows y APK) para enlazarlas aquí</span></p>
+<p>El código no se enseña: es un juego comercial.</p>
+<h3 id="olp-en-orbita">En órbita</h3><section class="luna" id="olp-mercado"><h4>Mercado</h4><p>El mercado tiene memoria: cada carta persigue un precio objetivo y todo se calcula en logaritmos.</p>
+<ul>
+<li>Rachas, noticias, burbujas y crashes.</li>
+<li>Las primeras ediciones se vuelven vintage.</li>
+<li>Un torneo nacional mueve los precios.</li>
+<li>El mercado no reacciona a cada acción tuya.</li>
+<li>Hay un simulador que corre 600 días de mercado y lo saca a CSV.</li>
+</ul>
+<p>La gráfica de la pantalla es una ilustración del comportamiento, no datos del juego.</p>
+</section><section class="luna" id="olp-bichos"><h4>Bichos procedurales</h4><p>Cada carta lleva un bicho simétrico, como los space invaders, sacado de una semilla.</p>
+<ul>
+<li>El RNG propio elige densidad, estrechez, redondez y dónde cae el centro de masa (cabezón o panzudo).</li>
+<li>Dos pasadas de suavizado rellenan huecos y quitan píxeles sueltos.</li>
+<li>Luego salen cuernos, patas, ojos (a veces uno solo) y panza.</li>
+<li>Hay una versión con los ojos cerrados para que parpadee.</li>
+</ul>
+<p>La pantalla usa bicho.lua portado a JavaScript. Usa otro generador de números, así que la misma semilla no da el mismo bicho que en el juego.</p>
+</section><section class="luna" id="olp-carta"><h4>Shader de carta</h4><p>Las cartas se inclinan en 3D con un shader GLSL dentro de carta.lua.</p>
+<ul>
+<li>El vertex shader inclina la carta con perspectiva.</li>
+<li>El fragment shader le da el brillo según la rareza.</li>
+<li>En INSPECCIONAR la carta se ve en grande y se gira.</li>
+</ul>
+</section><section class="luna" id="olp-arnes"><h4>Arnés de pruebas</h4><p>Un arnés que juega solo en una pantalla virtual.</p>
+<ul>
+<li>Pulsa botones, comprueba la lógica y saca capturas, también en formato de móvil alargado.</li>
+<li>Corre con reloj y semilla fijos, así cada prueba sale igual.</li>
+<li>Junto a él: un lector de reportes de bugs y un script que firma la APK.</li>
+</ul>
+</section><section class="luna" id="olp-bots"><h4>Bots de economía</h4><p>Bots que juegan 240 días con varias estrategias para medir la economía.</p>
+<ul>
+<li>Así se descartó el camino incremental: un bot llegaba a 184.000 €.</li>
+<li>La regla del 80 % se validó con 400.000 sobres por set.</li>
+</ul>
+</section></div>
+  </details>
+</article>
+
+<article class="proyecto" id="bitlatro" aria-labelledby="t-bitlatro">
+  <h2 id="t-bitlatro">Bitlatro</h2>
+  <p class="meta"><span>Juego (fan)</span><span>Python · TIC-80 PRO</span><span>Publicado · v0.5.1</span></p>
+  <div class="prosa"><p>Una versión compacta y fiel de Balatro para la consola fantasía TIC-80, escrita en Python. Es un roguelike de póker: formas una mano, la juegas por fichas × multiplicador, encadenas jokers con sinergias, subes de nivel tus manos con planetas y superas ciegas cada vez más duras. Todo en una pantalla de 240×136 con 16 colores. Es un proyecto fan sin ánimo de lucro.</p>
+<dl class="datos"><dt>Código</dt><dd>un solo script, python/bitlatro.py: 3.833 líneas, ~140 KB, 25 secciones comentadas con índice</dd><dt>Intérprete</dt><dd>pocketpy (el Python que lleva TIC-80)</dd><dt>Documentación</dt><dd>1.039 líneas de documentación técnica, función por función</dd><dt>Licencia</dt><dd>MIT · README y CHANGELOG en español e inglés</dd><dt>Arte y música</dt><dd>todo mío, con fuente de píxeles propia</dd><dt>Versiones</dt><dd>13, de v0.0.0 (junio de 2025) a v0.5.1 (15/10/2026)</dd></dl></div>
+  <p class="enlaces"><a href="https://github.com/LaCroquetona/Bitlatro" rel="noopener">Repositorio en GitHub</a><a href="codigo/bitlatro.zip" download>Descargar el código (.zip, 1024 KB)</a><a href="index.html#bitlatro/codigo">Explorar el código</a></p>
+  <details class="entero">
+    <summary>Leer entero (7 secciones)</summary>
+    <div class="prosa"><h3 id="bitlatro-que-tiene">Qué tiene</h3><ul>
+<li>8 barajas, cada una con su regla: descarte extra, mano extra, economía sin intereses, 10 $ más al empezar, un hueco de joker más a cambio de una mano, baraja de dos palos, solo del 1 al 10 y rangos aleatorios.</li>
+<li>93 jokers, todos del juego real: 75 fieles y 18 con un efecto provisional. Hay de mult plano y ×mult, por palo, por rango, por tipo de mano, retriggers, jokers que escalan, bonus por cartas en mano, de economía y de destrucción (Gros Michel se convierte en Cavendish).</li>
+<li>12 manos de póker, con las secretas Repóker, Full de color y Color de cinco, cada una con su nivel y sus 12 planetas.</li>
+<li>8 mejoras de carta (Bonus, Mult, Wild, Glass, Steel, Stone, Gold y Lucky), ediciones foil y holo, y 4 sellos.</li>
+<li>Tienda con rerolls, rerolls gratis y sobres normal, jumbo y mega.</li>
+<li>Ciegas pequeña, grande y jefe, antes que escalan más allá de los 8 base y cash out con intereses.</li>
+<li>Arrastrar y soltar cartas y jokers, tooltips con la descripción de cada joker y planeta, y un visor del mazo con estadísticas en vivo.</li>
+</ul>
+<h3 id="bitlatro-como-funciona-por-dentro">Cómo funciona por dentro</h3><h4 id="bitlatro-un-bucle-a-60-fps-y-una-maquina-de-estados">Un bucle a 60 fps y una máquina de estados</h4><p>TIC-80 llama a la función <code>TIC()</code> 60 veces por segundo y ahí se dibuja y se procesa todo. No hay hilos ni temporizadores: todo el tiempo se mide en fotogramas. El estado de la partida vive en un diccionario global, <code>gs</code>, y <code>gs[&quot;gm&quot;]</code> dice qué pantalla toca: menú, juego, visor del mazo, tienda, selección de ciega o game over.</p>
+<p>Cada pantalla dibuja y procesa en la misma pasada: pinta el botón y justo después mira si se ha pulsado. Para que un clic no se dispare 60 veces por segundo, guardo si el ratón estaba pulsado en el fotograma anterior y solo cuenta el flanco (pulsado ahora y no antes). Los tooltips y lo que se está arrastrando no se pintan donde se detectan: las pantallas solo apuntan qué hay que enseñar y <code>TIC()</code> lo pinta al final, así siempre queda por encima de todo.</p>
+<h4 id="bitlatro-jokers-por-familias">Jokers por familias</h4><p>Programar 93 jokers uno a uno era inviable. Casi todos siguen unos pocos patrones, así que cada patrón es una familia (<code>F_*</code>) y cada joker se declara en la tabla <code>JDEFS</code> como nombre, familia y parámetros:</p>
+<pre class="bloque"><code class="language-python">(&quot;Joker&quot;, F_FMUL, 4)                 # +4 mult siempre
+(&quot;Greedy Joker&quot;, F_SMUL, 3, 3)       # +3 mult por cada diamante
+(&quot;Scholar&quot;, F_RCM, 20, 4, (1,))      # por cada As: +20 fichas y +4 mult
+(&quot;Baron&quot;, F_HELD_R, 1.5, (13,), 1)   # x1.5 mult por cada Rey que se queda en la mano</code></pre><p>Toda la lógica está en funciones que miran la familia. Un joker nuevo que encaje en una familia es una línea; uno con un comportamiento nuevo es una familia nueva. Hay unas 50 familias, desde las simples (+mult fijo) hasta las raras: jokers que acumulan un valor entre manos según una condición, que decaen al descartar y se destruyen solos, que salvan la partida una vez, que convierten las figuras en oro o que se comen las mejoras de las cartas.</p>
+<p>Lo que aporta un joker sale de una única función, <code>joker_aporte</code>, que devuelve una lista de (tipo, valor). La usan el cálculo, las partículas y el tooltip. Antes el efecto y la partícula se calculaban por separado y a veces no coincidían.</p>
+<h4 id="bitlatro-el-motor-de-puntuacion-por-cola-de-eventos">El motor de puntuación por cola de eventos</h4><p>En Balatro la puntuación no aparece de golpe: cada carta bota y suma sus fichas, luego actúa cada joker y los contadores suben uno a uno. Para hacerlo sin parar el bucle, al pulsar jugar la puntuación entera se descompone en una lista de eventos, cada uno con su duración en fotogramas, y se reproducen de uno en uno:</p>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Qué es</th>
+<th>Fotogramas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>E_RISE</code></td>
+<td>las cartas jugadas suben</td>
+<td>35</td>
+</tr>
+<tr>
+<td><code>E_CSCORE</code></td>
+<td>una carta suma sus fichas</td>
+<td>50</td>
+</tr>
+<tr>
+<td><code>E_OSCORE</code></td>
+<td>un joker actúa por esa carta</td>
+<td>42</td>
+</tr>
+<tr>
+<td><code>E_HELD</code></td>
+<td>una carta que se queda en la mano actúa (Steel ×1.5, Baron...)</td>
+<td>42</td>
+</tr>
+<tr>
+<td><code>E_IND</code></td>
+<td>un joker independiente actúa</td>
+<td>45</td>
+</tr>
+<tr>
+<td><code>E_FINAL</code></td>
+<td>cierre</td>
+<td>80</td>
+</tr>
+</tbody></table>
+<p>El orden es el de Balatro: cartas jugadas (con sus retriggers, que repiten el bloque de la carta), luego cartas en la mano y luego jokers independientes, de izquierda a derecha. Ese orden importa: en una prueba con mult 2, un Rey de acero en la mano y Joker + Baron + Shoot the Moon, el orden bueno da ×30,25 y el que tenía antes daba ×39,75.</p>
+<p>Cada evento aplica su efecto una sola vez, en su primer fotograma. Cuando se acaba la cola, <code>finalize_score()</code> suma fichas × mult a la ronda, rompe las cartas Glass que tocaba, recalcula el tamaño de mano y decide si has ganado, si sigues o si es game over.</p>
+<h4 id="bitlatro-detectar-manos">Detectar manos</h4><p><code>detectar_mano</code> devuelve solo el índice de la mano y las cartas que puntúan; las fichas y el mult salen después con <code>hand_score</code>, que mira el nivel actual de esa mano. Así subir de nivel con un planeta no toca el detector. Las 12 manos se comprueban por prioridad, de Color de cinco a Carta alta, y el análisis común (cuántas hay de cada valor, si es color contando las Wild, si es escalera con A-2-3-4-5 y 10-J-Q-K-A) se hace una sola vez.</p>
+<h4 id="bitlatro-particulas-y-temblores">Partículas y temblores</h4><p>Los números que flotan al puntuar (&quot;+8&quot;, &quot;x3&quot;, &quot;$1&quot;) nacen justo encima de la carta o del joker que los produce, con la misma fórmula de reparto que se usa para dibujarlos. Cada golpe pone un temporizador de temblor en su contador (fichas, mult o dinero) que se amortigua con una onda.</p>
+<h3 id="bitlatro-historia">Historia</h3><p>Empezó en junio de 2025 como &quot;Balaro&quot;, una prueba en Lua con una mano de 8 cartas que se manejaba con el teclado y solo detectaba manos de póker. Sigue guardada en el repositorio, en <code>prototype/</code>.</p>
+<p>En abril de 2026 empecé de cero en Python. En mayo llegó el motor de puntuación por cola de eventos con los primeros 24 jokers, luego las partículas, los jokers que escalan y los tooltips. En junio, la partida completa (ciegas, cash out, tienda, sobres y game over) y los planetas con los niveles de mano.</p>
+<p>Hasta la v0.4.1 usaba la versión gratuita de TIC-80, donde todo el código tiene que caber en un banco de 64 KB. Mandaba el espacio: nombres cortos, sangría de 1 espacio, sin comentarios. La v0.5.0 (8/10/2026) es la primera con TIC-80 PRO, sin ese límite, y la reescribí entera para que se pudiera leer, con comentarios y un índice.</p>
+<p>Con esa reescritura hice una auditoría contra la wiki de Balatro: de los 123 jokers que había, 30 me los había inventado yo y los quité. Quedaron 93 reales.</p>
+<p>Por el camino hubo dos ports a Lua (junio y julio de 2026) que acabé descartando. El historial anterior a octubre de 2026 lo reconstruí a partir de copias guardadas: varias versiones habían perdido su número o compartían el mismo, así que las ordené por su contenido y las renumeré.</p>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Fecha</th>
+<th>Lo principal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v0.0.0</td>
+<td>jun 2025</td>
+<td>Prueba en Lua: mano de 8 cartas y detección de manos</td>
+</tr>
+<tr>
+<td>v0.0.1</td>
+<td>dic 2025</td>
+<td>Retoques del prototipo</td>
+</tr>
+<tr>
+<td>v0.1.0</td>
+<td>abr 2026</td>
+<td>De cero en Python: menú de barajas, mano y visor del mazo</td>
+</tr>
+<tr>
+<td>v0.1.1</td>
+<td>may 2026</td>
+<td>Arreglos</td>
+</tr>
+<tr>
+<td>v0.2.0</td>
+<td>may 2026</td>
+<td>Motor de puntuación por cola de eventos y 24 jokers</td>
+</tr>
+<tr>
+<td>v0.2.1</td>
+<td>may 2026</td>
+<td>Partículas, temblor y 29 jokers</td>
+</tr>
+<tr>
+<td>v0.2.2</td>
+<td>may 2026</td>
+<td>57 jokers (con los que escalan) y tooltips</td>
+</tr>
+<tr>
+<td>v0.2.3</td>
+<td>may 2026</td>
+<td>HUD rehecho, dinero y tamaño de mano</td>
+</tr>
+<tr>
+<td>v0.3.0</td>
+<td>jun 2026</td>
+<td>Partida completa: ciegas, cash out, tienda, sobres y game over</td>
+</tr>
+<tr>
+<td>v0.4.0</td>
+<td>jun 2026</td>
+<td>Planetas, niveles de mano, 12 manos y vender jokers</td>
+</tr>
+<tr>
+<td>v0.4.1</td>
+<td>jun 2026</td>
+<td>Mejoras de carta en la puntuación y 123 jokers</td>
+</tr>
+<tr>
+<td>v0.5.0</td>
+<td>oct 2026</td>
+<td>Reescritura con TIC-80 PRO: código legible y solo jokers reales (93)</td>
+</tr>
+<tr>
+<td>v0.5.1</td>
+<td>oct 2026</td>
+<td>Descripciones de jokers y planetas, código más limpio y arreglos</td>
+</tr>
+</tbody></table>
+<h3 id="bitlatro-ojo-de-dios">Ojo de Dios</h3><p>Mi arnés de pruebas para Bitlatro. Ejecuta el juego fuera de TIC-80 imitando su API, y un bot juega cientos de partidas con semilla fija guardando una huella de cada fotograma: las llamadas de dibujo y el estado. Con eso compara dos versiones fotograma a fotograma, así que si una reescritura cambia algo que no debía, salta. Corre en los pocketpy reales de TIC-80 1.1 y 1.3, mide la cobertura y hace pruebas de mutación.</p>
+<h3 id="bitlatro-autoria">Autoría</h3><p>Las primeras versiones del código y su estructura las escribí yo, y a partir de ahí usé IA (Claude) como asistente de programación para ampliarlo, revisarlo y documentarlo. Todo el pixel art y la música son míos.</p>
+<p>Bitlatro está inspirado en Balatro, de LocalThunk (publicado por Playstack), y no tiene relación con ellos. La licencia MIT cubre solo el código y los recursos propios del proyecto.</p>
+<h3 id="bitlatro-como-jugarlo">Cómo jugarlo</h3><p>Hace falta TIC-80 con soporte de Python. Se descarga <code>bitlatro.tic</code> del repositorio y se arrastra a la ventana de TIC-80, o se escribe <code>load bitlatro.tic</code> y <code>run</code> en su consola. El cartucho lleva el código, los sprites, el mapa y la música.</p>
+<h3 id="bitlatro-lo-siguiente">Lo siguiente</h3><p>Efectos fieles para los 18 jokers provisionales, ciegas jefe, vales, cartas de tarot y espectrales, saltar ciegas, un fondo animado como el de Balatro, guardar la partida y componer la música que falta.</p>
+<h3 id="bitlatro-en-orbita">En órbita</h3><section class="luna" id="bit-puntos"><h4>Motor de puntuación</h4><p>Al jugar una mano, la puntuación se descompone en una cola de eventos que se reproducen uno a uno a 60 fps.</p>
+<ul>
+<li>Eventos E_RISE, E_CSCORE, E_OSCORE, E_HELD, E_IND y E_FINAL, cada uno con su duración en fotogramas.</li>
+<li>Orden fiel a Balatro: cartas jugadas (con retriggers), cartas en mano (Steel ×1.5, Baron…) y jokers independientes.</li>
+</ul>
+<p>Los números de la pantalla son un ejemplo para enseñar el orden.</p>
+</section><section class="luna" id="bit-ojo"><h4>Ojo de Dios</h4><p>Mi arnés de pruebas para Bitlatro: ejecuta el juego fuera de TIC-80 imitando su API.</p>
+<ul>
+<li>Un bot juega cientos de partidas con semilla fija y guarda una huella de cada fotograma: llamadas de dibujo y estado.</li>
+<li>Compara dos versiones fotograma a fotograma.</li>
+<li>Corre en los pocketpy reales de TIC-80 1.1 y 1.3.</li>
+<li>Mide cobertura y hace pruebas de mutación.</li>
+</ul>
+</section></div>
+  </details>
+</article>
+
+<article class="proyecto" id="croquetium" aria-labelledby="t-croquetium">
+  <h2 id="t-croquetium">Croquetium-16</h2>
+  <p class="meta"><span>Hardware · ordenador de 16 bits</span><span>Lógica 74HC · Digital · Python</span><span>CPU completa en simulación · siguiente: chips 74HC</span></p>
+  <div class="prosa"><p>Un ordenador de 16 bits diseñado desde cero para montarlo con chips de lógica 74HC, sin microprocesador. Mezcla el ordenador de 8 bits en protoboard de Ben Eater y el ordenador Hack del curso Nand2Tetris. La meta es una máquina completa (CPU, vídeo VGA, teclado, una línea de comandos y un BASIC propio) que funcione en hardware real, como una consola de fantasía al estilo de PICO-8 o TIC-80 pero con chips de verdad.</p>
+<p>Lo empecé en 4º de la ESO, sobre 2017, después de ver los vídeos de Ben Eater. La pregunta de la que sale todo: si alguien en los años 50 pudo construir su ordenador, yo también puedo entender cómo funciona uno.</p>
+<dl class="datos"><dt>Ancho</dt><dd>16 bits de datos, direcciones e instrucciones</dd><dt>Control</dt><dd>cableado, sin microcódigo: una instrucción por ciclo de reloj</dd><dt>Instrucciones</dt><dd>números de 15 bits, 32 operaciones de ALU × 32 destinos × 8 saltos, y 14 de sistema</dd><dt>Memoria</dt><dd>dos RAM de datos de 64K × 16 (M y N), ROM de programa y RAM de programas</dd><dt>Velocidad</dt><dd>~1 MHz estimado sobre el papel, al nivel de un Apple II o un C64</dd><dt>Herramientas</dt><dd>ensamblador y emulador (1.014 líneas de Python) e IDE (2.246 líneas, Tkinter)</dd><dt>Circuitos</dt><dd>la CPU entera en Digital, 12 bloques, con tests ciclo a ciclo contra el emulador</dd><dt>Estado</dt><dd>fase 1 (CPU simulada) terminada · fase 2 (chips 74HC) en marcha</dd></dl></div>
+  <p class="enlaces"><a href="https://github.com/LaCroquetona/croquetium-16" rel="noopener">Repositorio en GitHub</a><a href="codigo/croquetium.zip" download>Descargar el código (.zip, 707 KB)</a><a href="index.html#croquetium/codigo">Explorar el código</a></p>
+  <details class="entero">
+    <summary>Leer entero (18 secciones)</summary>
+    <div class="prosa"><h3 id="croquetium-que-tiene-que-hacer">Qué tiene que hacer</h3><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU</td>
+<td>ejecutar programas propios, una instrucción por ciclo</td>
+</tr>
+<tr>
+<td>Entrada</td>
+<td>un teclado</td>
+</tr>
+<tr>
+<td>Vídeo</td>
+<td>salida VGA para gráficos sencillos: píxeles, snake, pong</td>
+</tr>
+<tr>
+<td>Sistema</td>
+<td>una línea de comandos mínima en la ROM</td>
+</tr>
+<tr>
+<td>Lenguaje</td>
+<td>CROQUETIUM BASIC para escribir programas por teclado, como en un ordenador de los 80</td>
+</tr>
+</tbody></table>
+<h3 id="croquetium-como-lo-diseno">Cómo lo diseño</h3><p>Cinco reglas que me puse y que explican casi todas las decisiones de abajo:</p>
+<ul>
+<li>Todo con chips: lógica 74HC, EEPROM y SRAM. Como mucho, un microcontrolador pequeño para un periférico (la tarjeta SD).</li>
+<li>Control cableado: nada de microcódigo. Los bits de la instrucción van directos al hardware y cada instrucción tarda un ciclo.</li>
+<li>Simular antes de montar: primero el emulador en Python, luego el circuito en Digital comparado ciclo a ciclo con el emulador, luego los chips 74HC dentro de Digital y al final la protoboard.</li>
+<li>De la estructura hacia arriba: antes de añadir algo al lenguaje o al IDE, decido cómo se hace en hardware. Así no diseño cosas imposibles o demasiado caras.</li>
+<li>Por módulos: cada bloque con su función y su archivo, como los módulos del ordenador de Ben Eater.</li>
+</ul>
+<h3 id="croquetium-registros-y-memoria">Registros y memoria</h3><table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Tamaño</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A</code></td>
+<td>16 bits</td>
+<td>dato y dirección de la RAM M. Los números solo entran por A</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>16 bits</td>
+<td>dato y dirección de la RAM N (y de la RAM de programas al grabar)</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>16 bits</td>
+<td>solo el destino de los saltos</td>
+</tr>
+<tr>
+<td><code>PC</code></td>
+<td>16 bits</td>
+<td>contador de programa (un 74HC163): suma 1 o carga el C de antes si salta</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>16 × 17 bits</td>
+<td>pila de 16 vueltas para las funciones, con el banco de cada una</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>64K × 16</td>
+<td>RAM M, en la dirección que marca A</td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td>64K × 16</td>
+<td>RAM N, en la dirección que marca B</td>
+</tr>
+<tr>
+<td>carry</td>
+<td>1 bit</td>
+<td>lo que sobró de la última operación de la ALU</td>
+</tr>
+<tr>
+<td>rotar, encadenar</td>
+<td>1 bit cada uno</td>
+<td>modos de la ALU</td>
+</tr>
+<tr>
+<td>banco</td>
+<td>1 bit</td>
+<td>de dónde salen las instrucciones: ROM o RAM de programas</td>
+</tr>
+<tr>
+<td><code>TECLA</code></td>
+<td>16 bits</td>
+<td>la última tecla pulsada (0 si no hay)</td>
+</tr>
+</tbody></table>
+<p>Tener dos RAM de datos separadas, cada una con su puntero, deja hacer en una sola instrucción cosas que en Hack cuestan varias: operar con un dato de M y otro de N, o copiar de una a otra moviendo los dos punteros a la vez. No hay registro de dirección aparte: A y B son los punteros.</p>
+<p>No hay registro de flags. Z, N y P salen solos del resultado de la misma instrucción, como en Hack, y el salto mira esos.</p>
+<h3 id="croquetium-formato-de-instruccion">Formato de instrucción</h3><p>Cada instrucción ocupa 16 bits y hay tres tipos:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>15</th>
+<th>14</th>
+<th>13</th>
+<th>12-8</th>
+<th>7-3</th>
+<th>2-0</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Número</td>
+<td>1</td>
+<td>n</td>
+<td>n</td>
+<td>nnnnn</td>
+<td>nnnnn</td>
+<td>nnn</td>
+<td><code>@20</code></td>
+</tr>
+<tr>
+<td>ALU</td>
+<td>0</td>
+<td>X</td>
+<td>Y</td>
+<td>OOOOO</td>
+<td>DDDDD</td>
+<td>JJJ</td>
+<td><code>M-1 =&gt; AM &gt;0</code></td>
+</tr>
+<tr>
+<td>Sistema</td>
+<td>0</td>
+<td>s</td>
+<td>s</td>
+<td>sssss</td>
+<td>00000</td>
+<td>000</td>
+<td><code>PARA</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li>Bit 15 a 1: los otros 15 bits son un número (de 0 a 32767) que entra en A. Los campos de destino y salto se bloquean con un mux para que los bits del número no escriban ni salten.</li>
+<li>X elige la primera entrada de la ALU (A o M) e Y la segunda (B o N). A y M nunca entran juntos, B y N tampoco.</li>
+<li>OOOOO es la operación de la ALU (32).</li>
+<li>DDDDD dice dónde se guarda el resultado. Cada bit es un sitio (A, B, C, M, N) y se pueden encender varios a la vez: <code>M+1 =&gt; ABCMN</code> escribe en los cinco en el mismo ciclo.</li>
+<li>JJJ es la condición de salto: cada bit es un flag (P, Z, N) y se salta si alguno de los pedidos está encendido. Con los 8 valores salen nunca, <code>&gt;0</code>, <code>=0</code>, <code>&gt;=0</code>, <code>&lt;0</code>, <code>!=0</code>, <code>&lt;=0</code> y siempre.</li>
+</ul>
+<p>Así se desmonta una instrucción: <code>M-1 =&gt; AM &gt;0</code> es <code>0 1 0 10001 01001 001</code>, en hexadecimal <code>5149</code>. Bit 15 a 0 porque es una operación; X a 1 porque usa M; operación 10001 porque <code>x-1</code> es la 0x11; destino 01001 porque escribe en M (D3) y en A (D0); salto 001 porque es <code>&gt;0</code>.</p>
+<p>El primer formato, de marzo de 2026, dejaba el bit 15 libre sin saber para qué. En noviembre lo usé para los números: así un <code>@20</code> es una sola instrucción y no hace falta una instrucción aparte para cargar constantes.</p>
+<h3 id="croquetium-la-alu">La ALU</h3><p>16 bits y 32 operaciones. Funciona como la de Hack (cada entrada se puede poner a 0 y negar, luego se suman o se hace AND y el resultado se puede negar), con dos cosas más: cada entrada se puede doblar antes de operar y el resultado se puede dividir entre 2 a la salida.</p>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SX</code> / <code>SY</code></td>
+<td>dobla x / y (desplaza a la izquierda)</td>
+</tr>
+<tr>
+<td><code>ZX</code> / <code>ZY</code></td>
+<td>pone x / y a 0</td>
+</tr>
+<tr>
+<td><code>NX</code> / <code>NY</code></td>
+<td>niega x / y bit a bit</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>1: x + y · 0: x &amp; y</td>
+</tr>
+<tr>
+<td><code>NO</code></td>
+<td>niega el resultado</td>
+</tr>
+<tr>
+<td><code>/2</code></td>
+<td>divide el resultado entre 2</td>
+</tr>
+</tbody></table>
+<p>Una ROM de 32 × 8 traduce los 5 bits de la operación a las 8 señales. Cambiar una operación es regrabar la ROM. La novena señal, <code>/2</code>, no sale de la ROM: una puerta detecta las cuatro operaciones que dividen (O3 = 1, O4 = 0, O0 = 0), así no hace falta un segundo chip.</p>
+<p>Doblar no necesita sumador: es cablear cada bit una posición a la izquierda y poner un 74HC157 para elegir si se dobla o no. Dividir es lo mismo hacia la derecha, con cuatro 74HC157 a la salida. Suma unos 20 ns y no añade ciclo.</p>
+<table>
+<thead>
+<tr>
+<th>Op</th>
+<th>Operación</th>
+<th>Op</th>
+<th>Operación</th>
+<th>Op</th>
+<th>Operación</th>
+<th>Op</th>
+<th>Operación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00</td>
+<td><code>0</code></td>
+<td>08</td>
+<td><code>x/2</code></td>
+<td>10</td>
+<td><code>y+1</code></td>
+<td>18</td>
+<td><code>2x-y</code></td>
+</tr>
+<tr>
+<td>01</td>
+<td><code>1</code></td>
+<td>09</td>
+<td><code>!y</code></td>
+<td>11</td>
+<td><code>x-1</code></td>
+<td>19</td>
+<td><code>x-2y</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>-1</code></td>
+<td>0A</td>
+<td><code>y/2</code></td>
+<td>12</td>
+<td><code>y-1</code></td>
+<td>1A</td>
+<td><code>2x-2y</code></td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>x</code></td>
+<td>0B</td>
+<td><code>-x</code></td>
+<td>13</td>
+<td><code>x+y</code></td>
+<td>1B</td>
+<td><code>y-x</code></td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>2x</code></td>
+<td>0C</td>
+<td><code>(x+y)/2</code></td>
+<td>14</td>
+<td><code>2x+y</code></td>
+<td>1C</td>
+<td><code>y-2x</code></td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>y</code></td>
+<td>0D</td>
+<td><code>-y</code></td>
+<td>15</td>
+<td><code>x+2y</code></td>
+<td>1D</td>
+<td><code>2y-x</code></td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>2y</code></td>
+<td>0E</td>
+<td><code>(x-y)/2</code></td>
+<td>16</td>
+<td><code>2x+2y</code></td>
+<td>1E</td>
+<td><code>x&amp;y</code></td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>!x</code></td>
+<td>0F</td>
+<td><code>x+1</code></td>
+<td>17</td>
+<td><code>x-y</code></td>
+<td>1F</td>
+<td>`x</td>
+</tr>
+</tbody></table>
+<p>Las cuatro de dividir sustituyen a operaciones poco útiles de la tabla original (<code>!2x</code>, <code>!2y</code>, <code>-2x</code> y <code>-2y</code>). Por arriba les entra el bit 17 del sumador, así que <code>(x+y)/2</code> da la media bien aunque la suma se pase de 16 bits. Lo que no hacen es dividir negativos: tratan los números como de 0 a 65535, y -4/2 da 32766.</p>
+<p>Un 33 % de las combinaciones de X e Y son duplicados (operaciones que no usan una de las entradas, como <code>x+1</code>), así que quedan libres para el futuro. Mi estimación a ojo para la ALU en chips es de 40 a 50: una 28C256 de ROM, 74HC157 para doblar, 74HC08 para poner a 0 (un AND con la señal negada, en vez de un mux), 74HC86 para negar (un XOR, en vez de NOT más mux), cuatro 74HC283 de sumador y cuatro 74HC157 para dividir.</p>
+<p><img src="codigo/croquetium/docs/img/alu.png" alt="La ALU en Digital" title="La ALU en Digital: ROM, núcleo y biestables de carry y modos" loading="lazy" decoding="async"></p>
+<h3 id="croquetium-carry-y-modos">Carry y modos</h3><p>El carry es un biestable de 1 bit con lo que sobra de la última operación de ALU: el bit que se lleva una suma, el préstamo de una resta, el bit 15 que se cae al doblar o el bit 0 que se cae al dividir. No lo miran los saltos de JJJ: se mira en la instrucción siguiente con <code>SI CARRY</code> o <code>SI NO CARRY</code>. Con él se hacen números de varias palabras, se miran bits sueltos y se rota.</p>
+<p>Dos modos, cada uno con su instrucción para encenderlo y otra para apagarlo (así siempre se sabe en qué estado queda):</p>
+<ul>
+<li>Rotar: al doblar o dividir, el bit que se cae entra por el otro lado en el mismo ciclo.</li>
+<li>Encadenar: el sumador suma también el carry. Sirve para hacer la misma operación en la mitad de abajo y en la de arriba de un número de 32 bits.</li>
+</ul>
+<p>No hay modo con signo: en complemento a 2 se suma igual con o sin signo. Los números con coma y los tipos serán cosa del software.</p>
+<p>Al probarlo encontré dos cosas que no me gustan y que están sin decidir. En <code>x+1</code> y <code>x-1</code> el carry sale al revés (vale 0 cuando se pasa), porque la ALU las hace con negaciones, como Hack. Y cualquier operación de ALU pisa el carry, también las que solo mueven un dato (<code>A =&gt; C</code>), así que hay que preparar C antes de la operación que da el carry. La opción que tengo apuntada es que el carry solo cambie en las operaciones que suman o desplazan: en hardware es una OR en el enable del biestable.</p>
+<h3 id="croquetium-instrucciones-de-sistema">Instrucciones de sistema</h3><p>Una instrucción de ALU que no guarda en ningún sitio (D = 00000) y no salta (J = 000) no hace nada. Hay 128 así, una por cada combinación de <code>X Y OOOOO</code>, y las aproveché como instrucciones de sistema. Un 74HC688 compara D y J con 0 (con el bit 15 en su enable) y, si coinciden, el código va a una ROM de sistema donde cada bit de salida es un cable que enciende un circuito. Combinar cables que ya existen es regrabar la ROM; algo nuevo necesita un circuito nuevo en una salida libre.</p>
+<table>
+<thead>
+<tr>
+<th>Se escribe</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NOP</code></td>
+<td>nada (es <code>0x0000</code>)</td>
+</tr>
+<tr>
+<td><code>PARA</code></td>
+<td>para la máquina, como el HLT de Ben Eater</td>
+</tr>
+<tr>
+<td><code>VUELVE</code></td>
+<td>llama a una función: salta a C en la ROM y apila la vuelta en R</td>
+</tr>
+<tr>
+<td><code>LANZA</code></td>
+<td>salta a C dentro de la RAM de programas y apila la vuelta</td>
+</tr>
+<tr>
+<td><code>RETORNA</code></td>
+<td>desapila R y vuelve allí, en su banco</td>
+</tr>
+<tr>
+<td><code>GRABA</code></td>
+<td>copia M[A] en la RAM de programas, en la dirección B (solo desde la ROM)</td>
+</tr>
+<tr>
+<td><code>PC+1 =&gt; C</code></td>
+<td>guarda en C la dirección de la línea siguiente (inicio de un bucle)</td>
+</tr>
+<tr>
+<td><code>TECLA =&gt; A</code></td>
+<td>lee la tecla pulsada y la borra</td>
+</tr>
+<tr>
+<td><code>SI CARRY</code> / <code>SI NO CARRY</code></td>
+<td>salta a C según el carry</td>
+</tr>
+<tr>
+<td><code>ROTAR</code> / <code>NO ROTAR</code></td>
+<td>modo rotar</td>
+</tr>
+<tr>
+<td><code>ENCADENAR</code> / <code>NO ENCADENAR</code></td>
+<td>modo encadenar</td>
+</tr>
+<tr>
+<td><code>R =&gt; A</code></td>
+<td>desapila R y deja la vuelta en A</td>
+</tr>
+</tbody></table>
+<p>Todas están definidas en un solo archivo, <code>sistema.json</code>, que leen el ensamblador, el emulador y el IDE. Así una instrucción nueva no hay que escribirla en tres sitios.</p>
+<h3 id="croquetium-la-pila-r-y-las-funciones">La pila R y las funciones</h3><p>R es una pila de 16 vueltas por hardware: una memoria de 16 palabras de 17 bits (la dirección de vuelta y el banco) y un contador arriba/abajo (un 74HC193) que apunta a la cima. Con eso una función puede llamar a otra sin hacer nada a mano:</p>
+<pre class="bloque"><code>@CUADRUPLICAR
+A =&gt; C
+VUELVE          // llama a CUADRUPLICAR
+PARA
+
+(CUADRUPLICAR)
+@DOBLAR
+A =&gt; C
+VUELVE
+@DOBLAR
+A =&gt; C
+VUELVE
+RETORNA
+
+(DOBLAR)
+@x
+2M =&gt; M
+RETORNA</code></pre><p>Con 17 llamadas seguidas se pisa la vuelta más vieja. El emulador lo cuenta y el IDE avisa; el circuito no. Para pasar de 16 niveles, <code>R =&gt; A</code> saca la vuelta para guardarla en memoria.</p>
+<h3 id="croquetium-la-ram-de-programas">La RAM de programas</h3><p>Además de la ROM hay una RAM de programas para cargar código mientras la máquina funciona. Un bit de banco elige de dónde salen las instrucciones. <code>GRABA</code> copia palabras a esa RAM, pero solo si se está ejecutando desde la ROM: un programa no puede reescribirse a sí mismo mientras corre (la idea W^X de los sistemas de ahora). Reset vuelve al banco de la ROM sin borrar la RAM de programas, así que hace de tecla BREAK.</p>
+<h3 id="croquetium-un-ciclo-de-reloj">Un ciclo de reloj</h3><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Bloque</th>
+<th>Qué pasa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>PROGRAMA</td>
+<td>el PC direcciona la ROM (o la RAM de programas) y sale la instrucción</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SISTEMA</td>
+<td>mira si es de sistema y saca sus cables de la ROM de sistema</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DECODIFICADOR</td>
+<td>corta la instrucción en campos y arma la palabra de control</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A y M / B y N</td>
+<td>X e Y eligen las entradas de la ALU</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ALU</td>
+<td>la ROM traduce la operación y la ALU calcula</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SALTOS</td>
+<td>saca Z, N y P del resultado y decide si salta</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A y M / B y N</td>
+<td>mitad baja del reloj: se escriben M y N con la dirección de la A y la B de antes</td>
+</tr>
+<tr>
+<td>8</td>
+<td>todos</td>
+<td>flanco de subida: cargan A, B, C, carry, modos, pila y PC</td>
+</tr>
+</tbody></table>
+<p>Algunas decisiones de tiempo con su porqué:</p>
+<ul>
+<li>La RAM se escribe en la mitad baja del reloj porque ahí la dirección y el dato ya están estables.</li>
+<li>El salto va al C de antes: el PC carga la salida de C antes del flanco. Si la misma instrucción escribe C y salta, salta al valor viejo. Es una trampa, pero me ahorra un ciclo.</li>
+<li><code>M+1 =&gt; AM</code> escribe M en la dirección de la A de antes, no en la nueva, porque las dos escrituras van en el mismo ciclo.</li>
+<li><code>PARA</code> no corta el reloj directamente. Se guarda en un biestable en el flanco de bajada y el reloj solo se para si ese biestable y <code>PARA</code> siguen a 1. En la simulación, un pico de <code>PARA</code> mientras cambiaba la instrucción colaba un flanco de más y la máquina se paraba un ciclo antes.</li>
+</ul>
+<p>El reloj es como el de Ben Eater: automático o paso a paso con un botón, y en protoboard serán tres 555 y unas puertas.</p>
+<h4 id="croquetium-velocidad">Velocidad</h4><p>Sin medir: son cuentas sobre el papel. La ruta crítica probable, todo en serie en un ciclo, es la ROM de programa (<del>150 ns), la ROM de la ALU (</del>150 ns), los caminos de entrada, el sumador, la negación y el /2 (<del>150-200 ns), y los flags, la lógica de salto y el PC (</del>50-100 ns). Sale un ciclo de 600 ns a 1 µs: unos 1 MHz. Para ir más rápido hay tres caminos apuntados: ROMs de ~70 ns, sacar la ROM de la ALU del camino grabando las 8 señales ya traducidas en una ROM de programa más ancha, o ejecutar desde una SRAM rápida.</p>
+<h3 id="croquetium-la-palabra-de-control">La palabra de control</h3><p>Son los cables que le dicen a cada bloque qué hacer en este ciclo: cargar A, escribir en M, qué operación hace la ALU. En el ordenador de Ben Eater la saca una EEPROM de microcódigo en cada paso; en Croquetium sale directamente de la instrucción, en el mismo ciclo. Son 34 bits:</p>
+<table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Señal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><code>esALU</code>: es una operación de ALU de verdad (deja guardar el carry)</td>
+</tr>
+<tr>
+<td>1-16</td>
+<td>los 16 cables de sistema</td>
+</tr>
+<tr>
+<td>17-18</td>
+<td><code>selA</code>: qué entra en A (la cima de R, el número, la tecla o el resultado de la ALU)</td>
+</tr>
+<tr>
+<td>19-23</td>
+<td>escribir A, C, M, B y N</td>
+</tr>
+<tr>
+<td>24-26</td>
+<td>la condición de salto</td>
+</tr>
+<tr>
+<td>27-31</td>
+<td>la operación de la ALU</td>
+</tr>
+<tr>
+<td>32-33</td>
+<td>las entradas X e Y</td>
+</tr>
+</tbody></table>
+<p>El programador nunca la escribe. Sirve para que cada bloque sea simple (solo mira sus bits) y para poder ponerle LEDs y ver en cada ciclo qué ha decidido la CPU.</p>
+<h3 id="croquetium-la-pantalla">La pantalla</h3><p>Blanco y negro, mapeada en la mitad alta de la RAM N, igual que la pantalla de Hack está dentro de su RAM. Cada palabra son 16 píxeles en horizontal. Hay dos modos: 640×480 (40 palabras por fila, 19.200 palabras) y 320×240 (20 palabras por fila, 4.800 palabras). El píxel (x, y) está en <code>N[0x8000 + y × palabras por fila + x / 16]</code>, en el bit <code>15 - x % 16</code>.</p>
+<p>¿Por qué en N y en la mitad alta? Porque el puntero de N es B, y los <code>@</code> no lo machacan como hacen con A. Y en el hardware el bit 15 de B podrá elegir entre la RAM normal y la de vídeo, así que la pantalla puede ser un chip aparte sin tocar el resto de N.</p>
+<p>Para escribir texto en 320×240 hay una fuente de 8×8 con 256 caracteres (40 columnas y 30 filas), dibujada a mano en <code>fuente.txt</code> con <code>#</code> y <code>.</code>. Del 0x20 al 0x7E es ASCII; el resto son cajas, marcos, iconos del sistema, símbolos de mates y la croqueta del logo, que también gira para el &quot;cargando&quot;. Una palabra de pantalla lleva dos letras, una de la fuente izquierda y otra de la derecha, juntas con <code>M|N =&gt; N</code>. El programa <code>arranque.cro</code> pinta la pantalla de arranque con el logo y la croqueta girando.</p>
+<h3 id="croquetium-el-ensamblador-cro">El ensamblador .cro</h3><p>Cada línea es una instrucción y se lee en el orden en que pasa: calcula, guarda, salta.</p>
+<pre class="bloque"><code>OPERACIÓN =&gt; DESTINO CONDICIÓN</code></pre><table>
+<thead>
+<tr>
+<th>Se escribe</th>
+<th>Hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@20</code></td>
+<td>A = 20 (también <code>@0x14</code> o <code>@0b10100</code>)</td>
+</tr>
+<tr>
+<td><code>@vidas</code></td>
+<td>A = la dirección de la variable vidas (el ensamblador las reparte desde la 16)</td>
+</tr>
+<tr>
+<td><code>@BUCLE</code> / <code>(BUCLE)</code></td>
+<td>A = la dirección de esa línea / marca la línea</td>
+</tr>
+<tr>
+<td><code>M+B =&gt; M</code></td>
+<td>calcula M+B y lo guarda en M</td>
+</tr>
+<tr>
+<td><code>M-1 =&gt; AM &gt;0</code></td>
+<td>calcula M-1, lo guarda en A y en M, y salta a C si es mayor que 0</td>
+</tr>
+<tr>
+<td><code>M-B &lt;=0</code></td>
+<td>calcula y salta sin guardar</td>
+</tr>
+<tr>
+<td><code>jmp</code></td>
+<td>salta a C siempre</td>
+</tr>
+</tbody></table>
+<p>El ensamblador distingue variables y etiquetas mirando si el nombre aparece en algún sitio como <code>(NOMBRE)</code>. Por costumbre, variables en minúscula y etiquetas en mayúscula. Una trampa conocida: una etiqueta mal escrita (<code>@BUCEL</code>) no da error, se convierte en una variable nueva y el salto acaba en la casilla 16.</p>
+<p>Este es el bucle más barato que se puede escribir: <code>PC+1 =&gt; C</code> apunta C a la línea de abajo y el bucle entero es una instrucción por vuelta.</p>
+<pre class="bloque"><code>@10
+PC+1 =&gt; C       // C apunta a la línea de abajo
+A-1 =&gt; A &gt;0     // de 10 a 0, una instrucción por vuelta</code></pre><p>Y este suma una lista que acaba en 0, a 3 ciclos por elemento:</p>
+<pre class="bloque"><code>@0
+A =&gt; B
+@100            // la lista empieza en M[100]
+PC+1 =&gt; C
+M+B =&gt; B        // suma el elemento
+A+1 =&gt; A        // siguiente
+M !=0           // si no es 0, otra vuelta</code></pre><p>Tengo un recetario con lo básico probado en el emulador: if, if/else, while, repetir N veces, multiplicar, copiar listas de M a N, la media de dos números, sumar 32 bits con <code>SI NO CARRY</code>, contar los bits a 1, funciones que llaman a otras, esperar una tecla y cargar un programa en la RAM de programas para lanzarlo. En el repositorio hay programas más largos: Fibonacci, 200 decimales del número e con el algoritmo spigot, la hormiga de Langton (una versión normal y otra optimizada) y la pantalla de arranque.</p>
+<h3 id="croquetium-el-ide-y-el-emulador">El IDE y el emulador</h3><p><code>croquetium.py</code> es el ensamblador y el emulador, y además genera la datasheet y las ROMs. Ensambla un <code>.cro</code>, deja un <code>.bin</code> y un <code>.hex</code> (en el formato que leen Logisim y Digital) y lo ejecuta. Con <code>--traza</code> enseña cada ciclo.</p>
+<p><code>croquetium_ide.py</code> es el IDE de escritorio, en Tkinter:</p>
+<ul>
+<li>Editor con la dirección y el hexadecimal de cada línea, puntos de parada y paso a paso.</li>
+<li>Velocidad de 1 a 250.000 instrucciones por segundo, y 1 MHz, la de la máquina real. Si el PC no llega, enseña la velocidad que consigue de verdad.</li>
+<li>Los registros, las luces de carry, rotar y encadenar, el banco, la pila R y la instrucción siguiente desmontada en campos.</li>
+<li>Las RAM M y N enteras, siguiendo a A o B o fijas, y una vista tablero con los bits como rejilla.</li>
+<li>La pantalla en 640×480 o 320×240 mientras corre el programa, diciendo el píxel, la casilla de N y el bit al pasar el ratón.</li>
+<li>Un editor de la fuente píxel a píxel y una pestaña de diseño para dibujar pantallas de texto de 40×30 con cajas y líneas que se unen solas, como los editores de PICO-8 o TIC-80, que luego se convierten en un <code>.cro</code> que las pinta.</li>
+<li>Las ROMs desensambladas, las instrucciones de sistema editables y la datasheet con todas las tablas.</li>
+</ul>
+<h3 id="croquetium-la-cpu-en-digital">La CPU en Digital</h3><p>La CPU entera está dibujada en Digital, un simulador de lógica gratuito, bloque a bloque y con cables de verdad: solo el reloj y el reset van por túnel, como en una protoboard. La palabra de control va por arriba como un bus y cada bloque coge sus bits; el resultado de la ALU baja por el centro y lo que vuelve hacia atrás pasa por abajo.</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PROGRAMA</td>
+<td>PC, ROM de programa, RAM de programas y banco</td>
+</tr>
+<tr>
+<td>SISTEMA</td>
+<td>detecta las instrucciones de sistema y saca sus 16 cables</td>
+</tr>
+<tr>
+<td>DECODIFICADOR</td>
+<td>corta los campos y arma la palabra de control</td>
+</tr>
+<tr>
+<td>ALU</td>
+<td>ROM de la ALU, núcleo de 16 bits y biestables de carry, rotar y encadenar</td>
+</tr>
+<tr>
+<td>PILA R</td>
+<td>la pila de 16 vueltas</td>
+</tr>
+<tr>
+<td>A y M / B y N</td>
+<td>los registros, sus RAM y los mux de entrada a la ALU</td>
+</tr>
+<tr>
+<td>SALTOS</td>
+<td>flags, lógica de salto y registro C</td>
+</tr>
+<tr>
+<td>RELOJ</td>
+<td>automático o paso a paso, con parada</td>
+</tr>
+</tbody></table>
+<p><img src="codigo/croquetium/docs/img/cpu.png" alt="La CPU completa en Digital" title="La CPU completa en Digital" loading="lazy" decoding="async"></p>
+<p>Cada bloque lleva sus tests, sacados del emulador. Los de la CPU completa cargan los programas de prueba y comparan A, B, C y PC en cada ciclo con el emulador, hasta 5.000 ciclos. Todos en verde. Todavía no miran directamente M, N, la pila ni el carry, solo lo que llega a los registros; ampliarlos es una de las tareas de la fase 2.</p>
+<p>Hay dos diferencias aceptadas entre el emulador y el circuito: <code>TECLA =&gt; A</code> borra la tecla en el emulador y no en el circuito, y <code>RETORNA</code> con la pila vacía da 0 en el emulador y basura en el circuito. Las acepto porque los programas se escriben y se prueban siempre en el IDE.</p>
+<h3 id="croquetium-historia">Historia</h3><ul>
+<li>2017, 4º de la ESO: veo el ordenador de 8 bits de Ben Eater y empiezo a pensar el mío. Sigo con Nand2Tetris.</li>
+<li>Marzo de 2025: la primera ALU de 16 bits en Digital (exportada a VHDL), en Logisim y en Deeds.</li>
+<li>18 de marzo de 2026: empiezo a documentarlo en Notion y cierro el formato de instrucción: registros A, B, C, M, N y PC, las 32 operaciones, los 32 destinos y los 8 saltos. Quito los flags de carry y overflow. La idea entonces era un doble bus par/impar para los periféricos.</li>
+<li>18 de noviembre de 2026: vuelvo al proyecto. El bit 15 pasa a ser el de los números, PC y C se separan, los flags se quedan sin registro, y salen el primer ensamblador, el emulador y el IDE.</li>
+<li>19 de noviembre: los 128 huecos sin efecto pasan a ser instrucciones de sistema, llegan la RAM de programas y la sintaxis nueva (<code>OPERACIÓN =&gt; DESTINO CONDICIÓN</code>). Quito el bus par/impar porque gastaba la mitad de los ciclos.</li>
+<li>21 de noviembre: la carpeta del IDE pasa a ser un repositorio y se sube a GitHub. Preparo un temario para aprender a programarlo: patrones básicos, bucles con datos, bits, funciones y pantalla.</li>
+<li>22 de noviembre: el /2 a la salida de la ALU, el carry con sus modos y la pila R de 16 vueltas. Primeros circuitos en Digital.</li>
+<li>23 de noviembre: la CPU entera en Digital, con los tests ciclo a ciclo contra el emulador en verde.</li>
+</ul>
+<h3 id="croquetium-lo-que-falta">Lo que falta</h3><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Qué</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>CPU simulada: arquitectura, ensamblador, emulador, IDE y CPU en Digital con tests</td>
+<td>hecha</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pasar los bloques a chips 74HC (empezando por la ALU), contar chips, ruta crítica con los datasheets, tests de M, N y carry</td>
+<td>siguiente</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Comprar los chips y montar la CPU mínima en protoboard, por módulos; más adelante, una PCB propia</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Entrada y salida: <code>ENTRADA =&gt; A</code>, <code>A =&gt; SALIDA</code>, <code>A =&gt; CTRL</code>, <code>ESPERA</code>, un teclado físico y el mapa de memoria</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Vídeo: la señal VGA de 640×480 a 60 Hz y cómo comparten la CPU y el vídeo la RAM de pantalla</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Línea de comandos en la ROM, el intérprete de BASIC y almacenamiento en una tarjeta SD</td>
+<td></td>
+</tr>
+</tbody></table>
+<h4 id="croquetium-croquetium-basic">CROQUETIUM BASIC</h4><p>Está sin diseñar a propósito: va al final, cuando haya CPU en chips, teclado y vídeo. Lo que busco es un BASIC de los 80 interpretado desde la ROM, con acceso directo a la memoria y a la pantalla para hacer juegos sencillos. Tengo apuntadas algunas ideas: variables con una palabra delante que dice su tipo, números con coma de dos palabras con la coma donde se quiera y bloques de memoria que empiezan con un número que dice qué son (una lista, un sprite, una matriz de puntos, un programa). Para los nombres barajo Rebozado para el ensamblador, Bechamel para el BASIC y Freidora para el IDE.</p>
+<h3 id="croquetium-de-donde-sale-cada-idea">De dónde sale cada idea</h3><table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Qué tomo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ben Eater, ordenador de 8 bits</td>
+<td>montaje por módulos con chips 74xx, reloj con 555, la instrucción HLT y la palabra de control</td>
+</tr>
+<tr>
+<td>Hack (Nand2Tetris)</td>
+<td>la ALU con sus señales, A como puntero a M, saltos sin registro de flags, pantalla mapeada en memoria</td>
+</tr>
+<tr>
+<td>JAM-1, de James Sharman</td>
+<td>una CPU TTL más grande, como referencia</td>
+</tr>
+<tr>
+<td>Gigatron</td>
+<td>VGA hecho con chips TTL</td>
+</tr>
+<tr>
+<td>Commodore 64 y Apple II</td>
+<td>la velocidad objetivo, el BASIC por teclado y el vídeo que comparte la RAM</td>
+</tr>
+<tr>
+<td>NES, PICO-8 y TIC-80</td>
+<td>tiles, paleta limitada, consola de fantasía</td>
+</tr>
+</tbody></table>
+<p>El libro de consulta es <em>Introduction to Digital Systems Design</em> (Donzellini y otros, Springer, 2019).</p>
+<h3 id="croquetium-en-orbita">En órbita</h3><section class="luna" id="cq-alu"><h4>ALU de 32 operaciones</h4><p>La ALU de Croquetium-16: 16 bits y 32 operaciones. Una ROM traduce los 5 bits de la operación a 8 señales de control (SX, ZX, NX, SY, ZY, NY, F y NO) y una puerta aparte detecta las cuatro operaciones que dividen el resultado entre 2.</p>
+<ul>
+<li>Doblar una entrada no necesita sumador: es cablear cada bit una posición a la izquierda y un 74HC157 para elegir si se dobla.</li>
+<li>Dividir entre 2 es lo mismo hacia la derecha, a la salida, con cuatro 74HC157.</li>
+<li>Estimación: de 40 a 50 chips para la ALU entera.</li>
+</ul>
+<p>Las luces de la pantalla de este modelo cambian de operación al azar para enseñar las señales. La tabla completa está en la página de Croquetium-16.</p>
+</section></div>
+  </details>
+</article>
+
+<article class="proyecto" id="croquetos" aria-labelledby="t-croquetos">
+  <h2 id="t-croquetos">CroquetOS</h2>
+  <p class="meta"><span>Presentación interactiva</span><span>Lua · LÖVE 11</span><span>Terminado · v1.0</span></p>
+  <div class="prosa"><p>Mi presentación de marca personal para una práctica de DAM, hecha como un sistema operativo de escritorio en vez de con diapositivas: el escritorio que tendría el Croquetium-16. Arranca como un ordenador de verdad, enseña su propio código mientras &quot;carga&quot; y deja un escritorio con iconos y ventanas. Cada archivo es una parte de la presentación.</p>
+<dl class="datos"><dt>Código</dt><dd>1.219 líneas de Lua: main.lua (706), contenido.lua, fuentes.lua, iconos.lua y paleta.lua</dd><dt>Motor</dt><dd>LÖVE, el mismo que One Last Pack</dd><dt>Pantalla</dt><dd>virtual de 640 de ancho, escalada sin suavizar; el alto (de 320 a 480) se adapta a la proporción de la pantalla</dd><dt>Imágenes</dt><dd>solo el logo y el icono de la ventana; los iconos se pintan con rectángulos</dd><dt>Entrega</dt><dd>un CroquetOS.exe con el juego dentro</dd></dl></div>
+  <p class="enlaces"><a href="codigo/croquetos.zip" download>Descargar el código (.zip, 21,2 MB)</a><a href="index.html#croquetos/codigo">Explorar el código</a></p>
+  <details class="entero">
+    <summary>Leer entero (2 secciones)</summary>
+    <div class="prosa"><h3 id="croquetos-como-se-usa">Cómo se usa</h3><p>Al arrancar sale una BIOS, luego el código del propio sistema subiendo por la pantalla cada vez más rápido con una barra de porcentaje, y al final el logo con &quot;PULSA UNA TECLA&quot;. Después, el escritorio:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LEEME.TXT</td>
+<td>quién soy y por qué esto no son diapositivas</td>
+</tr>
+<tr>
+<td>SOBRE_MI.VID</td>
+<td>el vídeo de presentación, reproducido dentro de una ventana</td>
+</tr>
+<tr>
+<td>MAS_ALLA.DOC</td>
+<td>lo que comunico, lo que dejo en los demás y lo que no enseño</td>
+</tr>
+<tr>
+<td>PROPUESTA.EXE</td>
+<td>mi propuesta de valor</td>
+</tr>
+<tr>
+<td>VALORES.CFG</td>
+<td>mis valores</td>
+</tr>
+<tr>
+<td>AUDIENCIA.DOC</td>
+<td>a quién le hablo</td>
+</tr>
+<tr>
+<td>HISTORIA.TXT</td>
+<td>de dónde vengo</td>
+</tr>
+<tr>
+<td>RED.NET</td>
+<td>dónde encontrarme</td>
+</tr>
+<tr>
+<td>PROYECTOS/</td>
+<td>una carpeta con Croquetium-16, Bitlatro, los cubos, el solitario, Perspectiva.py, el papel y las estrellas</td>
+</tr>
+<tr>
+<td>TERMINAL</td>
+<td>una línea de comandos</td>
+</tr>
+</tbody></table>
+<p>Las flechas pasan de una parte a la siguiente (abren su ventana y cierran las demás), así se puede presentar en orden. Las ventanas se abren con doble clic, se arrastran por la barra de título y se cierran. Al final, APAGAR enseña la pantalla de despedida.</p>
+<h3 id="croquetos-como-esta-hecho">Cómo está hecho</h3><h4 id="croquetos-pantalla-virtual">Pantalla virtual</h4><p>Todo se pinta en un lienzo de 640 píxeles de ancho que luego se escala con filtro <code>nearest</code>, sin suavizar, para que el pixel se vea duro. El alto no es fijo: se calcula según la proporción de la pantalla, así en un monitor 16:10 o en un proyector raro no quedan bandas negras. El ratón se convierte de coordenadas de pantalla a coordenadas del lienzo para saber qué se toca.</p>
+<h4 id="croquetos-contenido-separado-del-codigo">Contenido separado del código</h4><p>Todo el texto está en <code>contenido.lua</code> como datos: cada parte es una tabla con su nombre de archivo, su icono y una lista de bloques (<code>{&quot;t&quot;, título}</code>, <code>{&quot;h&quot;, subtítulo}</code>, <code>{&quot;p&quot;, párrafo}</code>, <code>{&quot;l&quot;, lista}</code>, <code>{&quot;sep&quot;}</code>). La ventana no sabe qué parte está pintando: recorre los bloques y los coloca con su salto de línea. Cambiar la presentación es tocar ese archivo.</p>
+<h4 id="croquetos-ventanas">Ventanas</h4><p>Las ventanas viven en una lista y la última es la de arriba. Al tocar una, pasa al final de la lista. Cada una tiene su scroll con la rueda y su tipo: documento, carpeta, vídeo o terminal. El vídeo es un <code>.ogv</code> que LÖVE reproduce dentro de la ventana y se pausa al cerrarla.</p>
+<h4 id="croquetos-la-terminal">La terminal</h4><p>Acepta <code>AYUDA</code>, <code>LS</code> (lista los archivos y la carpeta de proyectos), <code>ABRE X</code>, <code>QUIEN</code>, <code>SIGUIENTE</code>, <code>LIMPIA</code> y <code>APAGAR</code>. Busca el archivo por nombre o por id, guarda como mucho 200 líneas y, si no conoce la orden, lo dice.</p>
+<h4 id="croquetos-el-arranque-lee-su-propio-codigo">El arranque lee su propio código</h4><p>La animación de carga no es un texto inventado: <code>cargarCodigo()</code> lee con <code>love.filesystem.read</code> los <code>.lua</code> del propio programa y los enseña subiendo por la pantalla con una dirección en hexadecimal delante de cada línea. Lo que se ve cargar es CroquetOS de verdad.</p>
+<h4 id="croquetos-fuente-e-iconos-propios">Fuente e iconos propios</h4><p>La fuente es de 3×5 píxeles, dibujada en el propio código con <code>#</code> y <code>.</code>, como la de Bitlatro. Solo tiene mayúsculas: las minúsculas y las tildes usan la mayúscula, y la Ñ tiene su propio dibujo. Los iconos (carpeta, documento, programa, vídeo, red, terminal) son de 24×24 y se pintan con rectángulos de colores, sin imágenes. La paleta son nueve colores sacados del logo, más vivos: azul para el escritorio, crema para las ventanas, naranja croqueta para las barras de título y verde para lo activo.</p>
+</div>
+  </details>
+</article>
+
+<article class="proyecto" id="cronolife" aria-labelledby="t-cronolife">
+  <h2 id="t-cronolife">Cronolife</h2>
+  <p class="meta"><span>Simulación narrativa</span><span>Spaceflight Simulator 1.6 · Notion</span><span>En marcha · era Fundacional</span></p>
+  <div class="prosa"><p>Una agencia espacial privada que me he inventado, jugada en Spaceflight Simulator 1.6 y documentada entera en Notion como si fuera real: vehículos con su ficha técnica, misiones con su informe, ensayos de laboratorio con su protocolo y un programa de satélites con sus hitos. En la historia, Crono Life se funda en 2005 en Canarias, es la primera agencia que sale al espacio después del Apolo y su mandato es encontrar un segundo hogar para la humanidad: la órbita, la Luna y Marte.</p>
+<dl class="datos"><dt>Simulador</dt><dd>Spaceflight Simulator 1.6 en modo Realista, escala 1:1, atmósferas ×3,33</dd><dt>Documentación</dt><dd>Notion, con bases de datos de flota, misiones, ensayos, módulos y programas</dd><dt>Era actual</dt><dd>Fundacional (pruebas suborbitales)</dd><dt>Programa activo</dt><dd>OrbiNet, una red de satélites de comunicaciones propia</dd><dt>Vuelos</dt><dd>CRO-001 (fallo) y CRO-002 (éxito)</dd><dt>Ensayos</dt><dd>CASE-001 (éxito), CASE-002 (parcial), CASE-003 (anulado)</dd><dt>Mods</dt><dd>Electricity, More Parts, Utility Pack, Procedural Parts y un texture pack propio con los logos</dd></dl></div>
+  
+  <details class="entero">
+    <summary>Leer entero (7 secciones)</summary>
+    <div class="prosa"><h3 id="cronolife-las-reglas">Las reglas</h3><ul>
+<li>Las misiones (CRO-001, CRO-002...) son la historia. Los ensayos (TEST-001, CASE-001...) son la única fuente de datos numéricos, y se hacen en un mundo aparte que hace de laboratorio. Los datos de una misión nunca se copian a la ficha de un vehículo.</li>
+<li>Permadeath para los astronautas: si muere uno, hacen falta 10 vuelos con éxito antes de admitir a otro.</li>
+<li>Las misiones sin tripulación se pueden repetir.</li>
+<li>Se pueden editar piezas, pero sin trampas. Y no hay economía.</li>
+<li>El sistema solar es el de serie; los paquetes de planetas solo a partir de la era Interplanetaria.</li>
+</ul>
+<h3 id="cronolife-las-eras">Las eras</h3><table>
+<thead>
+<tr>
+<th>Era</th>
+<th>Se desbloquea con</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fundacional</td>
+<td>pruebas suborbitales</td>
+<td>en curso</td>
+</tr>
+<tr>
+<td>Orbital</td>
+<td>el primer objeto en órbita estable</td>
+<td></td>
+</tr>
+<tr>
+<td>Tripulada</td>
+<td>el primer humano en órbita</td>
+<td></td>
+</tr>
+<tr>
+<td>Lunar</td>
+<td>el primer aterrizaje en la Luna</td>
+<td></td>
+</tr>
+<tr>
+<td>Interplanetaria</td>
+<td>la primera sonda más allá de la Luna</td>
+<td></td>
+</tr>
+<tr>
+<td>Colonial</td>
+<td>la primera base permanente fuera de la Tierra</td>
+<td></td>
+</tr>
+<tr>
+<td>Profunda</td>
+<td>misiones tripuladas a otros planetas</td>
+<td></td>
+</tr>
+</tbody></table>
+<h3 id="cronolife-medir-el-v-el-protocolo-test-001">Medir el Δv: el protocolo TEST-001</h3><p>Para saber cuánto Δv tiene de verdad un vehículo, lo pongo en una órbita circular alrededor del Sol a unos 100.000 km, lejos de cualquier planeta, y lo enciendo en prograde hasta agotar el combustible. Tan lejos, el encendido es casi instantáneo comparado con lo que tarda la órbita. El Δv sale de la energía orbital antes y después:</p>
+<p><code>Δv = √(vᵢ² + 2ΔE) − vᵢ</code>, con <code>E = −μ / 2a</code></p>
+<p>Y lo compruebo con la ecuación de Tsiolkovsky. En el CASE-001, Tempus-1.0 pasa de 532 t a 66,72 t: <code>ln(532 / 66,72) = 2,076</code>, que con 7.923 m/s da un impulso específico de unos 389 s, coherente con un motor químico real. El hecho de que la hidracina siguiera intacta me confirmó que el motor principal no la usa: es solo para el RCS.</p>
+<p>El CASE-002, con Obilan-1.0, salió parcial. El vehículo no es simétrico (el tanque de hidracina va a un lado), así que giraba durante el encendido y el RCS se gastó el 74 % de la hidracina corrigiéndolo. Ese propelente cuenta en la masa perdida pero no empuja hacia delante, así que Tsiolkovsky ya no cuadra y el dato (8.693 m/s) queda como cota inferior. De ahí salieron dos lecciones que ahora están en el protocolo: un vehículo asimétrico no sirve para medir, y los motores pequeños en espejo se sobrecalientan entre ellos al acelerar el tiempo ×3 (un fallo del simulador).</p>
+<h3 id="cronolife-las-misiones">Las misiones</h3><h4 id="cronolife-cro-001-fallo">CRO-001: fallo</h4><p>El objetivo era medir hasta dónde llega la señal de la antena de Canarias. Tempus-1.0 cortó a 105 km y 3.300 m/s, Obilan-1.0 subió el apogeo hasta 161 km, y la sonda Test-Connect-1.0 se destruyó al reentrar a 4.400 m/s. Dos fallos: los laterales no tenían escudo térmico y la sonda giraba sin control porque no tenía con qué orientarse. No se pudo medir nada de la señal.</p>
+<h4 id="cronolife-cro-002-exito">CRO-002: éxito</h4><p>Con la Test-Connect-2.0: blindaje lateral, dos RCS ocultos y menos combustible. Esta vez con un perfil más inclinado, que sacrifica altura (apogeo de 118 km) a cambio de distancia. Tempus-1.0 volvió a cortar a 3.300 m/s, lo que confirma que su velocidad de corte es estable. La sonda sobrevivió a la reentrada a 3.800 m/s, abrió el paracaídas a 1 km y amerizó a unos 1.000 km de Canarias. La señal se mantuvo todo el vuelo salvo durante la reentrada, por el plasma, que es lo esperado. Conclusión: la ventana de Canarias llega a 1.000 km como mínimo.</p>
+<h3 id="cronolife-orbinet">OrbiNet</h3><p>La red de comunicaciones propia de la agencia, para no depender de ningún país. Solo hay una antena de control, en Canarias, así que cada satélite se controla por ventanas: se lanza, se estabiliza, se pierde la señal al salir del alcance y se recupera en la siguiente pasada. Cada satélite más en la red reduce el tiempo a ciegas.</p>
+<table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Altura</th>
+<th>Satélite</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Orbital Zero</td>
+<td>120 km</td>
+<td>Pulsor-1.0</td>
+<td>prototipo</td>
+</tr>
+<tr>
+<td>Primer Orbital</td>
+<td>por fijar</td>
+<td>Pulsor-2.0</td>
+<td>concepto</td>
+</tr>
+<tr>
+<td>Segundo Orbital</td>
+<td>por fijar</td>
+<td>Polaris-1.0</td>
+<td>concepto</td>
+</tr>
+<tr>
+<td>Tercero y cuarto</td>
+<td>por fijar</td>
+<td></td>
+<td>puente hasta la Luna</td>
+</tr>
+</tbody></table>
+<h3 id="cronolife-la-flota">La flota</h3><p>Los vehículos se versionan como el software: <code>Nombre-Linaje.Versión[-Variante]</code>. Un rediseño grande es un linaje nuevo (Pulsor-2.0), una mejora que no rompe nada es una versión (Obilan-1.1) y una bifurcación con otro propósito lleva un sufijo (Obilan-1.0-LR). En Notion cada vehículo apunta al que deriva, así se puede seguir su árbol.</p>
+<table>
+<thead>
+<tr>
+<th>Vehículo</th>
+<th>Tipo</th>
+<th>Estado</th>
+<th>Datos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tempus-1.0</td>
+<td>cohete</td>
+<td>operativo</td>
+<td>532 t, Δv de 7.923 m/s, 301 s de encendido</td>
+</tr>
+<tr>
+<td>Obilan-1.0</td>
+<td>orbitador</td>
+<td>operativo</td>
+<td>71 t, Δv de 8.693 m/s (cota inferior), 838 s de encendido</td>
+</tr>
+<tr>
+<td>Obilan-1.1</td>
+<td>orbitador</td>
+<td>concepto</td>
+<td>el tanque de hidracina centrado</td>
+</tr>
+<tr>
+<td>Test-Connect-1.0</td>
+<td>sonda</td>
+<td>retirada</td>
+<td>destruida en CRO-001</td>
+</tr>
+<tr>
+<td>Test-Connect-2.0</td>
+<td>sonda</td>
+<td>operativa</td>
+<td>sobrevive a 3.800 m/s</td>
+</tr>
+<tr>
+<td>Pulsor-1.0, Pulsor-2.0, Polaris-1.0</td>
+<td>satélites</td>
+<td>prototipo y conceptos</td>
+<td>OrbiNet</td>
+</tr>
+</tbody></table>
+<p>Las antenas también tienen nombre formal: <code>IC-S-U3H-1</code> es funcional (IC), pequeña (S), sin soporte (U), de 3 brazos, con plato corto (H) y 1 punto de montaje. Antes se llamaba AV-G5.</p>
+<h3 id="cronolife-lo-siguiente">Lo siguiente</h3><p>Construir Obilan-1.1 y medirla limpia (CASE-004), probar el conjunto Tempus + Obilan (CASE-003), desplegar el primer Pulsor-1.0 y completar la capa Orbital Zero. Y arreglar que la Test-Connect-2.0, con su base plana, no se orienta sola al reentrar.</p>
+<p><span class="hueco">Hueco: fotos o blueprints de los vehículos para esta página</span></p>
+<h3 id="cronolife-en-orbita">En órbita</h3><section class="luna" id="pulsor"><h4>Pulsor</h4><p>Los satélites de las primeras capas de OrbiNet, la red de comunicaciones de Cronolife.</p>
+<ul>
+<li>Pulsor-1.0: prototipo para la capa Orbital Zero, a 120 km, con paneles solares y baterías. Todavía sin desplegar.</li>
+<li>Pulsor-2.0: concepto para el Primer Orbital, con más potencia y mejor antena.</li>
+</ul>
+<p>Como la única antena de control está en Canarias, cada Pulsor que se añade reduce el tiempo en que la agencia pierde el contacto.</p>
+</section><section class="luna" id="polaris"><h4>Polaris</h4><p>Polaris-1.0, el satélite del Segundo Orbital de OrbiNet: hará de repetidor entre el Primer Orbital y las capas de arriba. Está en concepto. Antes hay que desplegar el Primer Orbital y hacer una misión de prueba de alcance para fijar su altura.</p>
+</section></div>
+  </details>
+</article>
+
+<article class="proyecto" id="mp3" aria-labelledby="t-mp3">
+  <h2 id="t-mp3">Reproductor MP3</h2>
+  <p class="meta"><span>Hardware</span><span>ESP32 · OLED · impresión 3D</span><span>En marcha · v1</span></p>
+  <div class="prosa"><p>Un reproductor MP3 tipo llavero con forma de mini consola portátil, que estoy fabricando como regalo. Además de música lleva minijuegos.</p>
+<dl class="datos"><dt>Placa</dt><dd>ESP32 WROOM-32</dd><dt>Pantalla</dt><dd>OLED de 1,3&quot; por I2C</dd><dt>Carcasa</dt><dd>impresa en 3D</dd><dt>Audio</dt><dd>salida jack y Bluetooth</dd><dt>Canciones</dt><dd>en una microSD, cargadas por WiFi</dd><dt>Estado</dt><dd>v1 con 7 juegos, falta probarla en el ESP32</dd></dl></div>
+  
+  <details class="entero">
+    <summary>Leer entero (3 secciones)</summary>
+    <div class="prosa"><h3 id="mp3-que-lleva">Qué lleva</h3><p>La parte del MP3 la programo yo. Alrededor hay varios estilos de menú, una mascota que escucha en la pantalla de música y mi logo al arrancar.</p>
+<p>Los juegos: solitario y otros de cartas, un runner, plataformas con unos 10 niveles y hundir la flota.</p>
+<h3 id="mp3-cartas-por-capas">Cartas por capas</h3><p>Las cartas no son 52 imágenes: cada una se monta al dibujarla con tres capas, el fondo, el palo y el número.</p>
+<h3 id="mp3-lo-que-falta">Lo que falta</h3><p>Probar la v1 en el ESP32 de verdad.</p>
+<p><span class="hueco">Hueco: fotos de la carcasa o de la pantalla</span></p>
+</div>
+  </details>
+</article>
+
+<article class="proyecto" id="colony" aria-labelledby="t-colony">
+  <h2 id="t-colony">Colony-Craft</h2>
+  <p class="meta"><span>Juego</span><span>Python → Lua → LÖVE</span><span>En diseño · fase 0</span></p>
+  <div class="prosa"><p>Un simulador 2D de empresa espacial: que se sienta sólido como Spaceflight Simulator, que se planifique como Kerbal Space Program y que, en su versión completa, se convierta en un sandbox de gestión con colonias. Está en fase 0: todo lo que hay es diseño, todavía sin código.</p>
+<dl class="datos"><dt>Fase</dt><dd>0, diseño; sin código todavía</dd><dt>Regla</dt><dd>diseña para el futuro, no implementes el futuro</dd><dt>Siempre</dt><dd>2D, nada de Unity</dd><dt>Documentos</dt><dd>vision.md, checklist.md, futuro.md e inspiracion.md</dd></dl></div>
+  
+  <details class="entero">
+    <summary>Leer entero (4 secciones)</summary>
+    <div class="prosa"><h3 id="colony-la-fisica-decidida-antes-de-programar">La física, decidida antes de programar</h3><ul>
+<li>Coordenadas jerárquicas: cada objeto guarda su posición relativa al cuerpo que orbita. Así se evita el &quot;Kraken&quot; de KSP (los errores de precisión de coma flotante lejos del origen) sin tener que mover el origen del mundo.</li>
+<li>Esferas de influencia calculadas con la fórmula de Laplace y órbitas por cónicas encadenadas (patched conics). Al cruzar una esfera de influencia, la nave cambia de cuerpo padre.</li>
+<li>La nave es una lista de objetos <code>Pieza</code> que se comporta como un único sólido rígido con la masa sumada.</li>
+<li>Velocity Verlet como integrador del primer corte vertical (la primera versión jugable). Más adelante, órbitas keplerianas &quot;sobre raíles&quot; cuando la nave no acelera.</li>
+</ul>
+<h3 id="colony-el-plan-por-fases">El plan por fases</h3><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>diseño</td>
+</tr>
+<tr>
+<td>1</td>
+<td>la física en Python con TDD (pytest y matplotlib para dibujar las órbitas)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>pasarla a Lua con tests en busted</td>
+</tr>
+<tr>
+<td>3</td>
+<td>el juego en LÖVE</td>
+</tr>
+</tbody></table>
+<p>El primer test que quiero escribir: que la energía se conserva al cruzar una esfera de influencia.</p>
+<h3 id="colony-que-quiere-ser">Qué quiere ser</h3><p>Cohetes con su técnica de verdad (TWR, Max Q, Isp, etapas, cofia), cadencia de lanzamientos y ventanas, estaciones montadas módulo a módulo y luego especializadas, una economía tipo SpaceX y una capa de I+D con banco de pruebas que va estrechando la fiabilidad de las piezas. De Cronolife hereda el registro automático de misiones. Y para las colonias, dos caminos abiertos: una gestión desde arriba tipo Rimworld o Prison Architect, o una vista lateral tipo The Blockheads u Oxygen Not Included.</p>
+<h3 id="colony-documentos">Documentos</h3><p><code>vision.md</code>, <code>checklist.md</code> (la lista maestra, con etiquetas de tiempo e impacto), <code>futuro.md</code> e <code>inspiracion.md</code>, con lo que investigué de KSP, Spaceflight Simulator, Orbiter y Principia. Relacionado: Planetcraft, una prueba en Godot 4.6 con sprites de piezas de cohete y un planeta, sin lógica todavía.</p>
+<h3 id="colony-en-orbita">En órbita</h3><section class="luna" id="cc-estaciones"><h4>Estaciones</h4><p>Estaciones montadas módulo a módulo, y más adelante especializadas.</p>
+<p>Todavía es un plano: Colony-Craft está en fase 0, de diseño, y esto llegará por fases.</p>
+</section><section class="luna" id="cc-colonias"><h4>Colonias</h4><p>En su versión completa el juego se convierte en un sandbox de gestión con colonias, al estilo de Rimworld o Prison Architect.</p>
+<p>Todavía es un plano: Colony-Craft está en fase 0, de diseño, y esto llegará por fases.</p>
+</section><section class="luna" id="cc-lateral"><h4>Vista lateral</h4><p>La otra forma de llevar las colonias: una vista lateral tipo The Blockheads u Oxygen Not Included.</p>
+<p>Todavía es un plano: Colony-Craft está en fase 0, de diseño, y esto llegará por fases.</p>
+</section><section class="luna" id="cc-pruebas"><h4>Banco de pruebas</h4><p>Una capa de I+D con banco de pruebas que va estrechando la fiabilidad de las piezas.</p>
+<p>Todavía es un plano: Colony-Craft está en fase 0, de diseño, y esto llegará por fases.</p>
+</section><section class="luna" id="cc-rutas"><h4>Rutas automáticas</h4><p>Automatización de rutas, con cadencia de lanzamientos y ventanas.</p>
+<p>Todavía es un plano: Colony-Craft está en fase 0, de diseño, y esto llegará por fases.</p>
+</section><section class="luna" id="colony-enlace"><h4>Enlace con Cronolife</h4><p>Colony-Craft hereda de Cronolife la idea del registro: el diseño prevé un registro automático de misiones al estilo de la agencia.</p>
+<p>Por eso este satélite apunta siempre a Cronolife y le va mandando datos.</p>
+</section></div>
+  </details>
+</article>
+
+<article class="proyecto" id="argos" aria-labelledby="t-argos">
+  <h2 id="t-argos">ARGOS λ</h2>
+  <p class="meta"><span>Hardware y visión</span><span>Raspberry Pi · cámara NoIR</span><span>En diseño</span></p>
+  <div class="prosa"><p>Una cámara inteligente para mi hormiguero de <em>Camponotus barbaricus</em>. Lo que quiero que haga: grabar, detectar los momentos interesantes, distinguir unas hormigas de otras sin marcarlas y vigilar la salud de la colonia.</p>
+<dl class="datos"><dt>Placa</dt><dd>Raspberry Pi 3B+</dd><dt>Cámara del nido</dt><dd>NoIR (sin filtro de infrarrojos), con film rojo en el nido</dd><dt>Además</dt><dd>una cámara cenital para la zona de forrajeo</dd><dt>Directo</dt><dd>privado, en una web o app propia</dd></dl></div>
+  
+  <details class="entero">
+    <summary>Leer entero (2 secciones)</summary>
+    <div class="prosa"><h3 id="argos-por-que-asi">Por qué así</h3><p>Las hormigas no ven bien la luz roja, así que con un film rojo sobre el nido se las puede grabar sin molestarlas. La cámara NoIR no tiene filtro de infrarrojos y aprovecha mejor esa luz. La segunda cámara, cenital, mira la zona donde salen a buscar comida.</p>
+<h3 id="argos-hacia-donde-va">Hacia dónde va</h3><p>Se está convirtiendo en una guía pública por módulos: varios tipos de hormiguero, especies soportadas y cómo entrenar el reconocimiento para especies nuevas. Lo llevo en una libreta tipo sketchbook con láminas técnicas isométricas, que es de donde salió el estilo de cuaderno de ingeniero, y avanza por hitos cortos.</p>
+<p><span class="hueco">Hueco: el primer hito terminado y fotos del montaje</span></p>
+<h3 id="argos-en-orbita">En órbita</h3><section class="luna" id="argos-cam"><h4>Cámara NoIR</h4><p>Raspberry Pi 3B+ con la cámara NoIR, la que no lleva filtro de infrarrojos.</p>
+<p>El nido lleva film rojo y hay otra cámara cenital para el forrajeo.</p>
+</section></div>
+  </details>
+</article>
+
+<article class="proyecto" id="rubik" aria-labelledby="t-rubik">
+  <h2 id="t-rubik">Cubo de Rubik</h2>
+  <p class="meta"><span>Programa y cubos</span><span>Python, sin librerías externas</span><span>Programa terminado (v1.0) · resolvedor en marcha</span></p>
+  <div class="prosa"><p>Un cubo de Rubik de 1 a 10 capas que se juega en la terminal, hecho en Python sin librerías externas. Y alrededor, todo lo que tiene que ver con cubos: resolverlos a ciegas, a una mano, el 6×6, un resolvedor propio y la idea de un mosaico.</p>
+<dl class="datos"><dt>Código</dt><dd>un archivo, cubo_rubik.py, de ~700 líneas</dd><dt>Tamaños</dt><dd>de 1×1 a 10×10</dd><dt>Algoritmos</dt><dd>las 21 PLL más sune, antisune, sexy y sledge</dd><dt>Registro</dt><dd>cada resolución en resoluciones.jsonl</dd><dt>Descarga</dt><dd>CuboRubik.exe para Windows en Releases, generado por una GitHub Action</dd></dl></div>
+  <p class="enlaces"><a href="https://github.com/LaCroquetona/cubo-rubik" rel="noopener">Repositorio en GitHub</a><a href="codigo/rubik.zip" download>Descargar el código (.zip, 18 KB)</a><a href="index.html#rubik/codigo">Explorar el código</a></p>
+  <details class="entero">
+    <summary>Leer entero (4 secciones)</summary>
+    <div class="prosa"><h3 id="rubik-como-funciona">Cómo funciona</h3><h4 id="rubik-el-modelo-posicion-y-normal">El modelo: posición y normal</h4><p>Guardar el cubo como 6 caras de N×N es fácil; girarlo es lo difícil. Si escribes a mano qué pegatina va a dónde en cada giro, sirve para el 3×3 y poco más. Así que lo hice al revés: cada pegatina se convierte en un punto del espacio y en la dirección hacia donde mira.</p>
+<ul>
+<li><code>coordenadas_celda</code> pasa una pegatina (cara, fila, columna) a una posición 3D <code>(x, y, z)</code> con coordenadas de 0 a N-1, y a una normal: el vector que sale de la cara, por ejemplo <code>(0, 1, 0)</code> para la de arriba.</li>
+<li>Un giro es una rotación de 90° alrededor de un eje. <code>girar_posicion</code> rota el punto dentro del cubo y <code>girar_normal</code> rota el vector.</li>
+<li><code>girar_capas</code> recorre todas las pegatinas, gira solo las que tienen la coordenada del eje dentro de las capas que se mueven y con <code>coordenadas_a_celda</code> las devuelve a su cara, fila y columna.</li>
+</ul>
+<p>Con eso, girar la cara R de un 3×3 o la tercera capa de un 10×10 es el mismo código. No hay ni una tabla de giros escrita a mano.</p>
+<h4 id="rubik-la-notacion">La notación</h4><p>Acepta la notación completa: caras (<code>U D L R F B</code>), primas y dobles (<code>R&#39;</code>, <code>U2</code>), rotaciones del cubo entero (<code>x y z</code>), capas del centro (<code>M E S</code>), giros anchos (<code>r</code>, <code>Rw</code>, <code>3Rw</code>) y capas internas de los cubos grandes (<code>2R</code>). Se pueden escribir varios giros seguidos en un mensaje: <code>R U R&#39; U&#39;</code>. Todo se traduce a la misma llamada: un eje, unas capas y un sentido.</p>
+<h4 id="rubik-analizar-un-algoritmo">Analizar un algoritmo</h4><p>Si escribes el nombre de un algoritmo (por ejemplo <code>Ja</code>), antes de hacerlo te enseña en qué caso se usa y qué hace. Para eso usa un cubo &quot;marcado&quot;, donde cada pegatina lleva su propia etiqueta en vez de un color, le aplica el algoritmo y mira dónde ha acabado cada etiqueta:</p>
+<ul>
+<li>Si la cara de arriba sigue siendo toda de arriba, es una PLL. Prueba a terminar con <code>U</code>, <code>U2</code> o <code>U&#39;</code> para encontrar el ajuste que deja más piezas en su sitio y te dice si el algoritmo acaba con la capa girada.</li>
+<li>Saca los ciclos de esquinas y de aristas (<code>UFR -&gt; UBR -&gt; UBL -&gt; UFR</code>, o <code>UF &lt;-&gt; UB</code> si es un intercambio).</li>
+<li>Aplica el algoritmo al revés sobre un cubo resuelto para dibujar desde arriba cómo está la capa antes de hacerlo.</li>
+</ul>
+<h4 id="rubik-sin-cronometro">Sin cronómetro</h4><p>No tiene cronómetro a propósito: la idea es ir con calma y optimizar. Al resolver un cubo mezclado te dice en cuántos giros y en cuántos mensajes lo has hecho, la media de giros por mensaje y tu récord. Cada resolución se guarda como una línea JSON en <code>resoluciones.jsonl</code>, con la fecha, el tamaño, los giros, los mensajes, la mezcla y todo lo que escribiste. También hay <code>deshacer</code>, <code>reiniciar</code>, <code>mezclar</code> y una ayuda que se pone y se quita con <code>?</code>.</p>
+<h4 id="rubik-la-pantalla">La pantalla</h4><p>El cubo se dibuja desplegado en cruz con colores de 256 tonos de la terminal. El tamaño de cada pegatina (1, 3, 5 o 7 caracteres) se elige solo según lo que quepa en la ventana, así un 10×10 entra en pantalla y un 3×3 se ve grande.</p>
+<h3 id="rubik-el-resolvedor">El resolvedor</h3><p>La segunda parte, en marcha: un resolvedor propio por fases, como resuelvo yo (cruz, F2L, cruz de arriba, OLL reducida y PLL), que detecta qué estructura está ya formada si algo se rompe en vez de empezar de cero.</p>
+<p><span class="hueco">Hueco: estado actual del resolvedor (qué fases funcionan ya)</span></p>
+<h3 id="rubik-fuera-de-la-pantalla">Fuera de la pantalla</h3><ul>
+<li>Resuelvo a ciegas, y tengo un cubo de Lego raspado para resolverlo al tacto.</li>
+<li>También a una mano, el Square-1, el Ghost y el 6×6.</li>
+</ul>
+<h3 id="rubik-el-mosaico">El mosaico</h3><p>Una idea pendiente: un dibujo de más o menos 1 × 1 m hecho con mini cubos de 3×3. Estoy buscando un proveedor barato al por mayor.</p>
+<p><span class="hueco">Hueco: planos o archivos del cubo para descargar, si los hay</span></p>
+</div>
+  </details>
+</article>
+
+<article class="proyecto" id="origenes" aria-labelledby="t-origenes">
+  <h2 id="t-origenes">Orígenes</h2>
+  <p class="meta"><span>Infancia y proyectos perdidos</span><span>Historia</span></p>
+  <div class="prosa"><p>El cinturón de asteroides del sistema: lo que hice de pequeño y lo que se perdió por el camino. Ninguno es un proyecto grande, pero de aquí sale casi todo lo demás.</p>
+</div>
+  
+  <details class="entero">
+    <summary>Leer entero (4 secciones)</summary>
+    <div class="prosa"><h3 id="origenes-perspectiva-py">Perspectiva.py</h3><p>Un programa en Python que, con las esquinas de un objeto, la línea de tierra y el horizonte, dibujaba su perspectiva. Todo a base de cortar rectas, que era lo que acababa de aprender en mates, junto con lo de dibujo técnico. Se perdió, pero fue de lo que más me enseñó.</p>
+<h3 id="origenes-papel-y-engranajes">Papel y engranajes</h3><p>En 1º de la ESO arreglaba los Típex de clase a cambio del engranaje cuando se gastaban, y con los engranajes hacía peonzas de papel. En 2º construí una estructura de churros de papel, sin pegamento, capaz de aguantar a una persona. El proyecto se canceló en clase. Yo lo hice igual.</p>
+<h3 id="origenes-c-y-robotica">C y robótica</h3><p>Un curso de verano de C y robótica con Lego en 2º de la ESO.</p>
+<h3 id="origenes-astronomia">Astronomía</h3><p>Tres telescopios: el de mi comunión, uno que me pagué trabajando un verano y otro de mesa que rescaté de la basura. Quería entender no solo el mundo, sino lo que hay fuera. La foto de Andrómeda me costó varios días y muchas horas de capturas.</p>
+<p><span class="hueco">Hueco: la foto de Andrómeda, si quieres ponerla</span></p>
+</div>
+  </details>
+</article>
+
+<article class="proyecto" id="alfil" aria-labelledby="t-alfil">
+  <h2 id="t-alfil">ALFIL TCG</h2>
+  <p class="meta"><span>Juego de cartas físico</span><span>Diseño</span><span>En diseño · parado</span></p>
+  <div class="prosa"><p>Un juego de cartas coleccionables físico con la gente de Alfil. Yo coordino al equipo.</p>
+</div>
+  
+  <details class="entero">
+    <summary>Leer entero (2 secciones)</summary>
+    <div class="prosa"><h3 id="alfil-hecho">Hecho</h3><p>El dorso de las cartas y el reparto de rarezas.</p>
+<h3 id="alfil-falta">Falta</h3><p>Las reglas, la maqueta de una carta y la lista de cartas. La carta del modelo 3D es provisional.</p>
+<p><span class="hueco">Hueco: el dorso de las cartas y cuántas personas hay en el equipo</span></p>
+</div>
+  </details>
+</article>
+
+<article class="proyecto" id="zhaghirov" aria-labelledby="t-zhaghirov">
+  <h2 id="t-zhaghirov">Zh'aghirov</h2>
+  <p class="meta"><span>Historia · personaje de rol</span><span>Retirado (más o menos)</span></p>
+  <div class="prosa"><p>Zh&#39;aghirov Thun&#39;draxxis Vaal&#39;koreth es mi personaje en una campaña de rol de fantasía: un ent bonsai de más de cinco mil años, ermitaño, ex-aventurero y adicto funcional al xilópalo. Su historia la escribí en dos partes: el trasfondo, que cuenta de dónde viene, y El Tedio de la Madera, la aventura que lo saca de su retiro. Aquí están las dos enteras, por capítulos, junto al mundo donde vive y algunas cosas que han pasado en las partidas.</p>
+<dl class="datos"><dt>Edad</dt><dd>5.135 años</dd><dt>Raza</dt><dd>Ent bonsai</dd><dt>Alineamiento</dt><dd>Bueno / Neutral Caótico</dd><dt>Profesión</dt><dd>Ermitaño, ex-aventurero, adicto funcional al xilópalo</dd><dt>Escrito</dt><dd>el trasfondo, el 29/08/2026 · El Tedio de la Madera, el 25/09/2026</dd></dl></div>
+  
+  <details class="entero">
+    <summary>Leer entero (4 secciones)</summary>
+    <div class="prosa"><h3 id="zhaghirov-primera-parte-el-trasfondo">Primera parte: el trasfondo</h3><h4 id="zhaghirov-i-los-inicios-de-una-leyenda">I. Los inicios de una leyenda</h4><p>Zh’aghirov Thun’draxxis Vaal’koreth nació en el corazón de Sylvannor, donde los árboles no sólo crecían, recordaban.</p>
+<p>El enclave en el que nace, Dûn’Valas, no era un simple bosque sagrado, sino una mente colectiva, gobernada por silencios prolongados y decisiones que tardaban siglos en pronunciarse.</p>
+<p>Pero Zh’aghirov nació distinto, no era más fuerte, ni era más grande, de hecho considerando un ent bonsai, pero si que era más avispado que los demás .</p>
+<p>Mientras otros ents necesitaron siglos para aprender a escuchar el murmullo de las raíces, Zh’aghirov lo hacía con décadas de vida . Mientras los sabios meditaban durante estaciones enteras para comprender un solo ciclo natural, él hacía preguntas movido por su curiosidad.</p>
+<p>Su padre, Zh’akaris Thun’draxxis Gah’antenor, era el Druida del enclave. Una figura venerada, firme como el roble más antiguo del claro central. Para muchos, el equilibrio perfecto entre tradición y autoridad, para Zh’aghirov, simplemente padre.</p>
+<p>Así Zh’aghirov creció entre círculos druídicos, rituales y clases impartidas por Zh’akaris. Los ancianos del consejo (el Círculo de los Anillos), los cuales compartían clases con el novicio de Zh’aghirov, aceptaron su presencia al principio con indulgencia, luego con incomodidad… y finalmente con recelo, porque Zh’aghirov no solo aprendía, cuestionaba demasiado las antiguas costumbres.</p>
+<p>Con los siglos, la admiración que algunos sentían se transformó en envidia, y la envidia en miedo. Zh’aghirov avanzaba demasiado rápido. Tenía ideas propias. Y lo más peligroso para los sabios, los había adelantado en conocimiento y con tan solo 450 años estaba apunto de ser nombrado druida de la aldea por su padre .</p>
+<p>El Círculo de los Anillos comenzó a reunirse sin Zh’aghirov, Zh’akaris, se mantuvo callado ante su hijo.</p>
+<h5 id="zhaghirov-el-pecado-de-saber-demasiado">El pecado de saber demasiado</h5><p>La decisión se tomó sin ceremonias públicas ni juicios formales.</p>
+<p>El Círculo de los Anillos decretó deshacerse de Zh’aghirov Thun’draxxis Vaal’koreth. Este acompañaría a dos exploradores veteranos al extremo sur de Sylvannor, a una montaña costera “para estudiar una anomalía natural”.</p>
+<p>Zh’akaris no se opuso, tampoco lo advirtió.</p>
+<p>La traición no fue violenta, fue administrativa a ojos del consejo, Zh’aghirov debía ser eliminado por el bien del poblado.</p>
+<p>La cueva donde lo dejaron no figuraba en ningún mapa oficial. Los exploradores se escabulleron mientras Zh’aghirov estaba analizando unas paredes de la cueva y de repente… la entrada colapsó con una facilidad sospechosa.</p>
+<p>Zh’aghirov comprendió la verdad con el caer de la última roca, No iban a volver, su destino había sido decidido por el Círculo de los Anillos y su padre.</p>
+<p>Durante días exploró la caverna, no con miedo, sino con la disciplina que le habían inculcado. Fue entonces cuando lo encontró…</p>
+<p>Un ent petrificado, arrodillado con los brazos cruzados sobre el pecho , con la corteza agrietada por siglos de abandono, con una postura de agonía como si le hubiera suplicado el perdón a todos los dioses que conocía y ninguno lo hubiera escuchado.</p>
+<p>A su lado, un libro. Con el nombre del dueño grabado en la cubierta, al leerlo le produjo un escalofríos recorriendo hasta el último de los nudos de su cuerpo:</p>
+<p>“Sh’unaris Thun’draxxis Gah’antenor.”</p>
+<p>El hermano menor de su padre, el desterrado, el nombre que en Sylvannor solo se pronunciaba en advertencias.</p>
+<p>Zh’aghirov conocía la historia oficial, prácticas impuras, conocimientos prohibidos, peligro para el equilibrio del bosque.</p>
+<p>Zh’aghirov resistió la tentación del conocimiento detrás de aquel libro, sabía lo que significaba abrir aquel libro, sabía que hacerlo lo convertiría, a ojos del enclave, en lo mismo que su tío.</p>
+<p>Pero también sabía algo más, el enclave ya lo había condenado al mismo destino que su tío.</p>
+<p>Cuando abrió el libro, no encontró locura, encontró método, hipótesis y conocimiento.</p>
+<p>Observaciones sobre la naturaleza que jamás se enseñaban en Sylvannor.</p>
+<p>Y entonces vio el dibujo de una pipa de madera con dibujos y grabados preciosos en una madera de cedro con un color intenso.</p>
+<p>Al alzar la vista, la vio, en la mano petrificada de Sh’unaris.</p>
+<p>Movido por la curiosidad siguió leyendo:</p>
+<p>El xilópalo.</p>
+<p>Madera fosilizada de árboles muertos. Prohibida no por su peligrosidad real, sino por lo que simbolizaba la profanación de los árboles de que solían poblar está tierra privándolos de un descanso en paz.</p>
+<p>En el escrito se explicaba cómo usando el xilópalo en la pipa se conseguía una celeridad temporal, la cual permitía a los ents conseguir una velocidad similar al resto de las razas de la tierra media, permitiéndo así poder comunicarse con estas.</p>
+<p>Siguió leyendo durante los próximos días y descubrió algo peor que la sustancia:</p>
+<p>descubrió cartas, anotaciones… pruebas de que Sh’unaris no fue desterrado por ser peligroso, sino porque su investigación amenazaba con convertirlo en el próximo Druida del enclave.</p>
+<p>Y el firmante del decreto final no era el Círculo de los Anillos, era Zh’akaris ,no por maldad sino por miedo.</p>
+<h5 id="zhaghirov-la-decision">La decisión</h5><p>Rezando ante el cuerpo de su tío, comprendió que Sylvannor no protegía el equilibrio… Protegía el poder establecido.</p>
+<p>Cuando finalmente encendió la pipa, no lo hizo por ansia ni curiosidad.</p>
+<p>Lo hizo como acto de ruptura.</p>
+<p>El xilópalo aceleró su cuerpo, dándole la habilidad para promulgar los descubrimientos de Sh’unaris y realizando así sus propias incursiones fuera de Sylvannor.</p>
+<p>Antes de marcharse, tomó dos dedos petrificados de Sh’unaris, no como profanación, sino como reliquia.</p>
+<p>Y así, con raíces aún jóvenes pero convicciones firmes,</p>
+<p>Zh’aghirov Thun’draxxis Vaal’koreth abandonó Sylvannor.</p>
+<h4 id="zhaghirov-ii-historias-y-aventuras">II. Historias y aventuras</h4><p>Durante siglos, Zh&#39;aghirov viajó por Ëtenor, reuniendo sabiduría, conocimientos prohibidos, y una cantidad absurda de anécdotas.</p>
+<ul>
+<li><p><strong>Cabalgó un dragón</strong> durante una absurda apuesta en una ciudad costera de Zafiria, donde un grupo de bardos ebrios le retaron a subirse a un joven dragón de cobre que se encontraba en una montaña a menos de dos kilómetros. Impulsado por tres jarras de licor de savia fermentada y su arrogancia legendaria, terminó con Zaghi volando en círculos sobre el mercado central, gritando versos filosóficos mientras el dragón se soltaba. Aterrizó en el tejado de un burdel de media categoría, donde fue ovacionado por cortesanas y músicos que lo confundieron con una aparición divina. Así nació su leyenda en un pequeño pueblo de Zafiria como &quot;el Ent Alado&quot;.</p>
+</li>
+<li><p><strong>Comandó un ejército de duendes en una batalla que ni siquiera era suya</strong>. Esto ocurrió cuando accidentalmente se perdió en unos pantanos cerca de la frontera entre Azura y Etheria . Allí, un clan de duendes lo confundió con el legendario &quot;General Mithrinor&quot;, profetizado en sus canciones de guerra. Sin entender nada pero demasiado orgulloso para corregirlos, Zaghi pasó a liderar ¨la guerra del silencio¨ la cual ya habían pasado 50 años desde que comenzó contra el enclave de duendes del otro lado del pantano (es una guerra por los recursos y el territorio ) unos 4000 duendes fueron comandados por Zaghi durante 5 años hasta que consiguió derrotar al ejército enemigo y así hacerse con el apodo de &quot;General Mithrinor el Retorcido&quot;.</p>
+</li>
+<li><p><strong>Fue venerado como deidad en un pueblo de halflings .</strong> Mientras exploraba unos fértiles valles entre Etheria y Luminthor, Zh&#39;aghirov llegó a un pequeño pueblo halfling llamado Trufila. Cansado, hambriento y cubierto de líquenes tras semanas de meditación, fue confundido con el avatar de &quot;Tholorin&quot;, una deidad de la cosecha descrita en los textos sagrados del lugar. Cada año, el avatar debía aparecer envuelto en musgo, con ojos brillantes . Zaghi, divertido , algo necesitado de comida y con ansias de superioridad ante los halflings , decidió no corregirles. Fue adorado, alimentado y venerado durante tres décadas como el &quot;Tholorin el árbol&quot; y a cambio solo usaba de vez en cuando sus poderes de druida para mejorar sus cosechas, Pero un día al aparecer su amor prohibido ,Celestria, cegado por el amor y sus palabras abandonó el pueblo sin decir nada .</p>
+</li>
+<li><p>Mientras deambulaba por el Bosque Brumoso de Sylvannor , se topó con un árbol maldito que hablaba a gritos. Tras días de discusiones filosóficas y monólogos teatrales, Zaghi consiguió convencer al árbol de transformarse en puente sobre un río encantado, permitiendo el paso a un pueblo de comerciantes de drogas y se drogo y se drogo hasta que no pudo más .</p>
+</li>
+<li><p><strong>Reto al demonio para ver quien era capaz de drogarse más</strong>. se encontraba buscando suministros en una caverna volcánica de Ylmannor cuando activó por accidente una runa de invocación. La cual libero a un demonio el cual quiso comprarle el alma , Zhaghi que no era tonto consiguio hacer que el demonio aceptase lo siguiente : ¨Nos embarcamos en una batalla y el que sea capaz de ingerir más setas alucinógenas sin caer inconsciente recibirá lo que desee de la otra persona¨ . Zaghi ganó con 78 setas en el estómago y con hueco para más y para reírse aún más del demonio pidió una pequeña bolsa de drogas ilimitadas y variadas ganándose así el apodo &quot;El Diablo Drogadicto&quot;.</p>
+</li>
+<li><p>Pero ninguna de esas historias es tan impactante como <strong>los 1500 años que pasó cruzando El desierto de los Susurros</strong>. movido nuevamente por la aventura y el conocimiento se dentro en el vasto desierto de Zafiria este acabó perdido en el desierto y terminó quedándose sin xilopalo lo que provocó que regresara a la celeridad de un ent normal sumado a que estaba perdido esto hizo que su su aventura en el desierto durante 1500 años , Cada grano de arena fue una meditación, cada paso una eternidad. Al final, llegó a un pueblo oculto, donde recuperó su droga favorita y conoció historias antiguas que lo guiaron hasta un elemental del desierto, criatura que estudió con obsesiva devoción. Desde entonces, sueña con transformarse en él si algún día alcanza el poder suficiente.</p>
+</li>
+</ul>
+<h4 id="zhaghirov-iii-vinculos-del-pasado-y-del-presente">III. Vínculos del pasado y del presente</h4><p>Antes del Asedio a la Ciudad de las Estrellas, Zaghi formaba parte de un gremio de aventureros. Entre ellos, su mejor amigo(Flant): un enano de las montañas de Luminthor. Este era un bromista incorregible, fan del hidromiel y de meterse en líos. Cuando el Imperio intentó reclutarlo, Zaghi intentó advertirle. No le escucho . El Cataclismo acabó con él, dejando una herida eterna.</p>
+<h4 id="zhaghirov-iv-filosofia-y-personalidad">IV. Filosofía y personalidad</h4><p>Zh&#39;aghirov es cascarrabias, arrogante, terco y profundamente sabio. Piensa que todos son más estúpidos que él, y normalmente lo expresa. Se ríe de las leyes si vienen del gobierno, pero valora profundamente la palabra dada entre compañeros. Aunque no lo demuestre, se preocupa por ellos todo el rato .</p>
+<p>Busca sabiduría, poder, y algo de oro, sí. Pero más que eso, busca entender el mundo. Le repugnan los nobles arrogantes y las grandes ciudades corruptas, pero ama los pueblos humildes y la gente (aunque se sienta superior intelectualmente a ellos). Siente una conexión casi espiritual con la naturaleza: los bosques, los desiertos, las praderas... todos le hablan con voces que otros han olvidado escuchar. Es un alma vieja con demasiadas cicatrices, un corazón hecho de raíces profundas y una ironía a prueba de fuego.</p>
+<h4 id="zhaghirov-v-actualidad-el-sabio-de-la-montana">V. Actualidad: el Sabio de la Montaña</h4><p>Hoy, Zh&#39;aghirov habita una montaña solitaria. Llegó allí por accidente, tras seguir un mapa que terminó siendo una receta de sopa mal doblada. Se quedó porque encontró paz, lejos del ruido, y porque había buenas hierbas para su pipa. Es conocido por los locales como el &quot;Sabio Ruidoso&quot;, y los niños lo buscan para que les cuente historias absurdas. Dice que está retirado... pero su pipa humea con inquietud.</p>
+<h3 id="zhaghirov-segunda-parte-el-tedio-de-la-madera">Segunda parte: El Tedio de la Madera</h3><h4 id="zhaghirov-i-la-carcoma-del-aburrimiento">I. La carcoma del aburrimiento</h4><p>Hace exactamente 140 años, ocurrió el evento que sacaría a Zh&#39;aghirov Thun&#39;draxxis Vaal&#39;koreth de su letargo. Por aquel entonces, ya habían transcurrido ciento cuarenta largos años desde que el viejo ent bonsai decidió asentarse en su cueva de la montaña y adoptar el patético título del «Sabio Ruidoso». A sus más de cinco milenios de edad, sentía en sus raíces algo mucho peor que el fuego o el hacha de un leñador: el tedio absoluto.</p>
+<p>Las viejas glorias —sus mil quinientos años vagando sin rumbo por el Desierto de los Susurros, los tiempos en que comandó a miles de duendes en la Guerra del Silencio, o las décadas en las que los medianos lo adoraron como a un dios— no eran más que ceniza fría en su memoria. Ni siquiera las caladas profundas a su pipa de cedro cargada con xilópalo, que aceleraban sus pensamientos y le daban un subidón de adrenalina vegetal, lograban quitarle la sensación de que el mundo se había vuelto asquerosamente predecible. La vida de ermitaño, recibiendo a aldeanos lloricas que le pedían que hiciera llover o que encontrara ovejas perdidas, se había convertido en una asfixiante prisión verde.</p>
+<p>Todo cambió una tarde de tormenta en la que irrumpió en su claro un muchacho. Se llamaba Lorian Vantari, de apenas dieciocho años, el único heredero de la pretenciosa Casa Barlovento. Traía la capa manchada de barro, el rostro arañado por las zarzas y una mirada encendida por una ambición casi enfermiza. Zh&#39;aghirov, que sentía un desprecio instintivo hacia los nobles con aires de grandeza, exhaló una nube de humo y se preparó para espantarlo con un par de insultos sobre la fragilidad de la carne humana.</p>
+<p>—Largo de aquí, semilla blanda —gruñó el ent, con una voz que sonaba como el crujir de ramas viejas—. No busco mascotas ni doy bendiciones a niños ricos.</p>
+<p>Pero Lorian no retrocedió. Sin inmutarse, desplegó un mapa raído sobre una roca y habló del Cáliz del Vendaval, un relicario arcano encerrado en la Tumba de las Tormentas, un bastión druídico devorado por la tierra en las fronteras entre Azura y Etheria. Lorian Necesitaba a un maestro de la magia primordial para burlar sus mortales defensas. Zh&#39;aghirov dio una larga calada a su pipa. El humo azulado bailó entre sus ramas secas. Sonrió, revelando una hilera de corteza resquebrajada. Aquel niño no traía lamentos; traía el olor del peligro, de ruinas selladas y de sangre. Traía la cura para su aburrimiento.</p>
+<h4 id="zhaghirov-ii-la-gran-expedicion-hacia-la-tumba-de-las-tormentas">II. La Gran Expedición hacia la Tumba de las Tormentas</h4><p>El viaje duró cinco tortuosos meses, llevando a la extraña pareja a través de territorios que no aparecían en los mapas modernos. Durante las primeras semanas, Zh&#39;aghirov se dedicó a poner a prueba los nervios del chico, obligándolo a dormir a la intemperie y caminar por senderos llenos de espinas. Sin embargo, la frialdad del ent comenzó a ceder ante la resistencia del muchacho.</p>
+<p>La prueba de fuego llegó al cruzar el traicionero Pantano de las Nieblas Ácidas. Mientras vadeaban aguas fangosas, fueron emboscados por una jauría de dracos de ciénaga, bestias escamosas del tamaño de caballos con aliento corrosivo. Lejos de acobardarse, Lorian demostró no ser un noble de salón. Desenvainó su estoque y danzó entre las bestias con una frialdad escalofriante, perforando escamas y tendones.</p>
+<p>Pero cuando un draco alfa, una mole de cicatrices y colmillos, estuvo a punto de decapitar al muchacho por la espalda, Zh&#39;aghirov actuó. Inhaló profundamente de su pipa de xilópalo. La droga hizo efecto al instante: su savia hirvió, y la pesadez de la madera dio paso a la celeridad de un rayo. Irrumpió entre las bestias como un torbellino de raíces petrificadas, desmembrando a los monstruos con una violencia brutal y primitiva. Lorian lo observó jadeando, con los ojos muy abiertos, mostrando un respeto que acarició el colosal ego de Zh&#39;aghirov.</p>
+<p>A partir de ahí, las noches de campamento cambiaron. Alrededor de la hoguera, Zh&#39;aghirov compartía su cinismo, sus crudas filosofías y la vieja herida por la muerte de su amigo enano, Flant. Lorian, bajando sus defensas, le habló de su infierno personal: el asfixiante y tóxico ambiente de la Casa Barlovento. Le confesó el dominio tiránico de su madre, Lady Cassandra Vantari, una matriarca implacable que lo trataba más como a un peón que como a un hijo. Cassandra exigía que Lorian volviera con un trofeo legendario para ganarse el derecho a heredar, o de lo contrario, lo desheredaría en favor de un sobrino.</p>
+<p>Por primera vez en mucho tiempo, Zh&#39;aghirov vio en aquel humano a un espíritu afín. Disfrutaba de su ingenio y astucia. Sentía que, de algún modo retorcido, había adoptado a un aprendiz.</p>
+<h4 id="zhaghirov-iii-la-caida-en-el-santuario">III. La Caída en el Santuario</h4><p>Tras descifrar complejos obeliscos rúnicos y sacrificar su propia savia para abrir puertas selladas, llegaron a la cámara central de la Tumba de las Tormentas. El lugar era sobrecogedor: el aire siseaba melodías antiguas y, en el centro, flotando sobre un altar de obsidiana, el Cáliz del Vendaval emitía un fulgor esmeralda pulsante.</p>
+<p>Zh&#39;aghirov se adelantó para desarmar la última y más mortífera trampa druídica que protegía el altar. Estaba relajado, bajando la guardia como solo se hace ante un camarada de armas con el que has sangrado.</p>
+<p>Fue en ese milisegundo de genuina confianza cuando sintió un dolor antinatural, frío y abrasador al mismo tiempo, atravesando su tronco desde la espalda.</p>
+<p>Lorian le había hundido hasta la empuñadura una daga de cristal oscuro, impregnada en aceite de alquimista y fuego arcano, un veneno diseñado específicamente para calcinar madera viva desde el interior. Zh&#39;aghirov se desplomó pesadamente, con la corteza crujiendo y humeando, abriéndose en brillantes grietas de fuego y dolor. Giró la cabeza, atónito, buscando una explicación en el rostro del chico.</p>
+<p>No encontró rabia ni miedo. Solo la máscara gélida y perfecta de la alta aristocracia.</p>
+<p>—Lo siento de verdad, viejo árbol —murmuró Lorian, subiendo los escalones y tomando el Cáliz con cuidado—. Eres fascinante, Zh&#39;aghirov, quizás el ser más brillante que he conocido. Pero la Casa Barlovento no comparte el escenario con monstruos de leyenda. Si digo que un ent de cinco mil años me hizo el trabajo, mi madre nunca me verá como el salvador de la casa. Solo fuiste mi llave.</p>
+<p>Sin una pizca de remordimiento, Lorian activó el mecanismo de colapso de la cámara. Mientras el techo comenzaba a desplomarse en gigantescos bloques de piedra, Lorian salió corriendo, dejando a Zh&#39;aghirov para ser aplastado en la oscuridad. Una sangrienta e irónica repetición de las traiciones que el ent había sufrido en su juventud.</p>
+<h4 id="zhaghirov-iv-la-venganza-de-la-corteza">IV. La Venganza de la Corteza</h4><p>Lorian cometió un error garrafal: subestimar la resistencia física de la madera milenaria y el combustible inagotable del rencor.</p>
+<p>Alimentado por una furia primigenia y exprimiendo hasta la última gota de su xilópalo para bloquear el dolor del fuego arcano, Zh&#39;aghirov pasó dos agónicas semanas enterrado vivo. Arañó, empujó y trituró piedra con sus propias extremidades astilladas hasta que logró salir a la superficie. Estaba destrozado, quemado y al borde de la muerte, pero su mente bullía con un plan oscuro. Matar a Lorian en un duelo habría sido patético. El muchacho quería gloria y orgullo nobiliario; Zh&#39;aghirov se proponía arrancarle la dignidad y pisotear a la Casa Barlovento donde más dolía. El niño no había querido compartir el botín de la aventura, así que ahora tendría que compartir algo mucho más personal.</p>
+<p>Un mes después, Zh&#39;aghirov llegó a la capital. Usando magia druídica de sombras y camuflaje, se infiltró fácilmente en el opulento palacio de los Vantari. No buscó el cuarto de Lorian. Trepó por los muros hasta los aposentos privados de la mismísima matriarca: Lady Cassandra Vantari.</p>
+<p>Cassandra era una mujer de cincuenta años, de una belleza felina y severa, que en ese momento bebía vino a solas en su balcón, asqueada por la mediocridad de los cortesanos que la adulaban a diario. Cuando Zh&#39;aghirov emergió de las sombras, no lo hizo como un monstruo vengativo, sino que utilizó todo su intelecto milenario. Habló con una voz profunda y seductora, presentándose como un ser antiguo y fascinante.</p>
+<p>Cassandra, en lugar de gritar a la guardia, se sintió cautivada. Zh&#39;aghirov tocó las cuerdas exactas: le habló del poder crudo, del aburrimiento de la vida, de secretos olvidados. El cinismo mordaz del ent y su aura de peligro exótico encajaron a la perfección con la fría oscuridad de la noble. Lo que comenzó como una conversación envuelta en intriga, alimentada por el rencor calculado de Zh&#39;aghirov y la sed de algo &quot;real&quot; de Cassandra, desembocó en una noche de pasión desbordante, salvaje y prohibida. Zh&#39;aghirov consumó su retorcida venganza poseyendo a la implacable matriarca entre las sedas del propio lecho ducal.</p>
+<p>El golpe maestro llegó a la mañana siguiente.</p>
+<p>Era el día del gran banquete de victoria. Lorian, vestido con sus mejores galas de gala, irrumpió sin llamar en los aposentos de su madre para reclamar el sello oficial de la familia y oficializar su triunfo con el Cáliz.</p>
+<p>El joven se quedó paralizado en el umbral. El mundo se le vino abajo.</p>
+<p>Sobre la cama, desperezándose con una sonrisa inusualmente relajada y el cabello alborotado, estaba su temible madre, Lady Cassandra. Y recostado a su lado, apoyado casualmente contra las almohadas, ignorando por completo cualquier tipo de pudor, estaba Zh&#39;aghirov.</p>
+<p>El ent bonsai encendió con parsimonia su pipa de cedro, soltó una densa nube de humo azul hacia el techo y giró la cabeza para clavar sus ojos brillantes en el aterrorizado muchacho. Le sonrió con una burla tan fría y aplastante que heló la sangre del joven.</p>
+<p>El rostro de Lorian pasó de la confusión al horror absoluto, y luego a la náusea de una humillación insoportable. En ese instante comprendió que su «gran victoria» y su orgullo habían sido convertidos en un chiste vulgar. El ser mítico al que había traicionado acababa de adueñarse de su linaje y de la intimidad de su hogar de la forma más degradante posible.</p>
+<p>—Un placer hacer negocios con la Casa Barlovento, muchacho —raspeó Zh&#39;aghirov, guiñándole un ojo.</p>
+<p>Antes de que Lorian pudiera articular palabra o empuñar un arma, el ent bonsai saltó ágilmente por el balcón. Sus ramas se entrelazaron con las de los grandes robles del jardín y desapareció en la espesura como un fantasma sonriente, dejando atrás un grito ahogado de desesperación.</p>
+<p>Mientras corría por los tejados de la ciudad rumbo a los caminos abiertos, Zh&#39;aghirov aspiró profundamente el aire fresco de la mañana. Su corteza ya no dolía. El insufrible aburrimiento que lo había carcomido durante ciento cuarenta años se había evaporado por completo. Con una nueva leyenda inmortal a sus espaldas y el alma de su traidor reducida a escombros, el Sabio Ruidoso sonrió, dispuesto a buscar la siguiente gran historia.</p>
+<h3 id="zhaghirov-el-mundo-etenor">El mundo: Ëtenor</h3><p>Este capítulo no lo escribí yo: es la introducción al mundo de la campaña que escribió nuestro máster. Está aquí como contexto, para que se entiendan los sitios por los que pasa Zh&#39;aghirov (Sylvannor, Zafiria, el Desierto de los Susurros, Luminthor, la Ciudad de las Estrellas).</p>
+<p>&quot;En los días antes de los días, cuando las sombras aún no tenían nombre y la luz era solo un susurro en el vacío, el Primer Aliento forjó Ëtenor. Surgió de la canción de los dioses antiguos, un mundo tallado en estrofas de fuego y hielo, donde cada montaña es un verso olvidado y cada mar, un lamento eterno. Aquí, los ecos de batallas perdidas resuenan en las piedras, los bosques susurran secretos en lenguas que nadie recuerda, y las estrellas no son luces, sino ojos que vigilan.</p>
+<p>Ëtenor no es un lugar, sino una promesa. Una herida abierta entre lo divino y lo profano, donde los mortales —arrastrados por el viento del Destino— escriben sus leyendas con sangre y fulgor. Algunos dicen que el mundo está condenado; otros, que apenas despierta. Pero tú, viajero, que hojeas estas páginas polvorientas, debes saber la verdad: Este mundo ya te esperaba antes de que pisaras sus tierras. Y ahora que has llegado, aguanta el aliento.&quot;</p>
+<p><em>Traducción fragmentaria del erudito velmario Orthan Dain, hallada en las ruinas de Khal-Thorath.</em></p>
+<h4 id="zhaghirov-introduccion">Introducción</h4><p>Ëtenor no es una simple tierra, sino un legado vivo. Sus continentes, surcados por cicatrices de antiguas guerras y bendiciones de dioses caídos, guardan secretos que han dado forma a imperios y reducido civilizaciones a polvo. Desde las Montañas Esmeralda en el norte hasta el Desierto de los Susurros al sur, Aetheris, el gran continente central, se yergue impasible al paso del tiempo.</p>
+<p>Al sur, tras el Mar de las Lágrimas, yace Drakmor, un continente marcado por contrastes que tiempo ha fue hogar de una de las civilizaciones más prósperas jamás vistas en estas tierras. Colindaba con este faro de conocimiento y prosperidad la más salvaje y arcana de las naturalezas. Hace siglos, los dragones fueron los reyes de estos fértiles valles. Ahora, olvidados entre las montañas, aguardan un nuevo amanecer para los de su especie.</p>
+<p>Al este, Sylvannor no se gobierna, florece. Sus bosques, tejidos con pulsos de magia feérica, rechazan la mano del hierro y la pólvora. Pero en sus islas meridionales, cientos de culturas chocan y se entrelazan, escribiendo sus propias guerras en lenguas que el continente ignora.</p>
+<p>Volviendo a Aetheris, podremos encontrar sus tierras divididas en diferentes regiones. Al sur, Zafiria, el reino de las dunas ardientes, independiente y conservador, guarda relaciones diplomáticas con el resto del mundo. Fronterizo a este, Kormus, tierra de comercio, sus costas sembradas de pueblos pesqueros y sus campos llenos de cultivos han servido al país a convertirse en la principal potencia comercial en cuanto a recursos naturales se refiere. Su capital, Indavel, hace ya unos años que pasa por un proceso de reforma que apuesta enormemente por la tecnología autómata.</p>
+<p>Cruzando el macizo central llegamos a Luminthor, tiempo atrás el corazón del Imperio Senictano, ahora une a ocho naciones bajo un solo cetro… y una sola cicatriz. Hogar de múltiples razas, su turbulento y violento pasado ha forjado los pilares del respeto y la cordialidad entre todos ellos, aunque esporádicamente vuelvan a saltar chispas entre sus habitantes. Al norte encontramos Etheria, tierra convulsa y tradicional que cimenta su civilización en profundos y arraigados estratos sociales. Los nobles tienen control sobre sus vasallos y el rey control sobre todos ellos. Contrasta con sus formas y tradiciones Azura, al este, lugar de gran conciencia y sincronía con la naturaleza. Sus tierras, principalmente pobladas por elfos y otras razas antiguas, combinan el respeto por lo natural con grandes urbes y redes de transporte.</p>
+<p>Por último, al norte del continente, se extienden Pyrrhus y Glacium, estados similares cuanto menos que comparten buena parte de su cultura, con la excepción quizás de la tolerancia. Glacium es un país casi exclusivamente habitado por humanos mientras que en Pyrrhus más razas cohabitan entre sí, lo que hace que cuanto más cerca del extremo noreste se viaje, más cerrada será la mentalidad de su habitantes.</p>
+<h4 id="zhaghirov-historia-general">Historia general</h4><h5 id="zhaghirov-la-era-de-los-antiguos-tiempos-inmemoriales-a-311-a-l">La Era de los Antiguos (tiempos inmemoriales a 311 a.L.)</h5><p>&quot;Antes de la Luz, antes de la memoria, los Antiguos caminaban sobre Ëtenor. No eran dioses ni bestias, sino horrores de magia y materia que moldearon montañas con sus suspiros y secaron mares con su indiferencia. De su carne surgieron las primeras leyes de la realidad, y de su caída, los Orbes Elementales: fragmentos de su esencia capaces de alterar el mundo con un mero pensamiento.&quot;</p>
+<ul>
+<li>¿? a.L.: Fundación de Thalamar, la ciudad que iluminó la oscuridad. Entre sus muros de cristal y acero, sabios y hechiceros descifraron los secretos de los Antiguos.</li>
+<li>415–311 a.L.: Las Guerras Estelares desangraron el mundo. Naciones y culturas emergentes lucharon por el control de los Orbes, hasta que el Pacto de los Orbes (311 a.L.) puso fin al conflicto. Thalamar, como árbitro, dispersó a sus custodios por el mundo.</li>
+</ul>
+<h5 id="zhaghirov-la-era-de-la-union-311-a-l-a-0-d-l">La Era de la Unión (311 a.L. a 0 d.L.)</h5><p>&quot;Un milenio de paz relativa. Thalamar y la Ciudad de las Estrellas brillaron como faros del conocimiento, mientras el mundo aprendía a sanar. Pero la ambición es una semilla que nunca muere.&quot;</p>
+<ul>
+<li>Año 0: Arcturus Argenta, un mago errante, descubrió la Luminita en los bosques de Sylvannor. Este mineral, capaz de amplificar la magia como ningún otro jamás lo hizo, marcó el inicio de la Era del Despertar... y el fin de la paz.</li>
+</ul>
+<h5 id="zhaghirov-la-era-del-despertar-0-d-l-a-271-d-l">La Era del Despertar (0 d.L. a 271 d.L.)</h5><p>&quot;La Luminita lo cambió todo. El Imperio Senictano (luego Luminthor) creció como la sombra de un árbol venenoso, y las alianzas se rompieron como cristal bajo el martillo de la codicia.&quot;</p>
+<ul>
+<li>268 d.L.: El Asedio a la Ciudad de las Estrellas. Facciones mágicas y el ejército de Luminthor se abalanzaron sobre la ciudad, deseando arrebatar sus secretos.</li>
+<li>271 d.L.: El Gran Cataclismo. En tres noches de fuego azul, la Ciudad de las Estrellas y todo a su alrededor se redujeron a un Yermo corrupto. Thalamar, horrorizada, se borró del mapa. Algunos dicen que aún existe, oculta tras velos de hechizos.</li>
+</ul>
+<h5 id="zhaghirov-la-era-de-la-expansion-271-d-l-a-hoy-519-d-l">La Era de la Expansión (271 d.L. a hoy, 519 d.L.)</h5><p>&quot;Con Thalamar perdida y el Yermo sellado, Ëtenor se convirtió en un tablero de ajedrez donde los reyes ahora son generales.&quot;</p>
+<ul>
+<li>302 d.L.: Formación de la Alianza Norte, una frágil coalición contra la hegemonía de Luminthor.</li>
+<li>493 d.L.–Actualidad: Comienza la Guerra de las Siete Coronas, un conflicto que aún quema fronteras en el 519 d.L.</li>
+</ul>
+<h4 id="zhaghirov-situacion-actual">Situación actual</h4><h5 id="zhaghirov-la-guerra-de-las-siete-coronas">La Guerra de las Siete Coronas</h5><p>La guerra comienza como un conflicto religioso en Etheria. Las dos religiones que se enfrentan son:</p>
+<ul>
+<li>La Luz de Veyra – La religión ancestral de Etheria, que proclama:<ul>
+<li>&quot;La jerarquía es sagrada: el rey es el puente entre los dioses y los hombres.&quot;</li>
+<li>Su Sínodo de Aelar quema herejes y prohíbe la magia libre.</li>
+</ul>
+</li>
+<li>El Velo – La herejía que incendia corazones:<ul>
+<li>&quot;Dios no está en un trono, sino en el grito de cada hombre que rompe sus cadenas.&quot;</li>
+<li>Predicada en tabernas y bosques, ganó a nobles marginados y campesinos.</li>
+</ul>
+</li>
+</ul>
+<p>Conforme avanza el conflicto surgen levantamientos y proclamaciones que terminan con una lucha entre 7 facciones distintas que quieren verse reconocidas como realezas legítimas. Las Siete Coronas son:</p>
+<ul>
+<li>1. La Corona Legítima de Etheria (Casa Theren)<ul>
+<li>Gobernante tradicional, fiel a la Luz de Veyra.</li>
+<li>Ve las nuevas coronas como herejías y rebeliones.</li>
+<li>Apoyada por Glacium y el Alto Sínodo.</li>
+</ul>
+</li>
+<li>2. La Corona del Norte de Etheria (Casa Virell)<ul>
+<li>Se proclama en 494 d.L. en Lidwen, defendiendo el Velo.</li>
+<li>Busca fundar un “reino renovado” basado en la fe individual.</li>
+<li>Apoyada por sectores reformistas y el campesinado.</li>
+</ul>
+</li>
+<li>3. La Corona Legítima de Glacium (Casa Varnhald)<ul>
+<li>Defensores del dogma tradicional.</li>
+<li>Declaran cruzada contra los herejes del sur.</li>
+<li>Gobernantes conservadores, apoyados por el Alto Clero y parte de los templarios.</li>
+</ul>
+</li>
+<li>4. La Corona del Sur de Glacium (Casa Endrath)<ul>
+<li>Apoya al rey del norte de Etheria y adopta la Llama Interior.</li>
+<li>Declara la monarquía de Glacium corrupta y servil al clero.</li>
+<li>Inicia rebelión y guerra civil dentro de Glacium.</li>
+</ul>
+</li>
+<li>5. La Corona de Azura del Noroeste (Casa Rhaelyn)<ul>
+<li>Antigua casa noble azuriana que reclama las tierras fronterizas con Etheria y Pyrrhus.</li>
+<li>Se proclama independiente y actúa como tercera fuerza.</li>
+<li>No sigue ni la Luz de Veyra ni el Velo, sino que busca restaurar los antiguos pactos con los espíritus del bosque.</li>
+</ul>
+</li>
+<li>6. La Corona de Pyrrhus (Casa Arseval)<ul>
+<li>Aunque Pyrrhus estaba dividido al principio, tras los movimientos de Azura y la nueva corona etheriana, unifican poder y arremeten con brutalidad.</li>
+<li>Cometen masacres en Azura y el norte de Etheria.</li>
+<li>Buscan castigar a los traidores que se aliaron con los reformistas y consolidar su influencia regional.</li>
+</ul>
+</li>
+<li>7. La Corona Pactada de Etheria (Casa Kaelor)<ul>
+<li>Última en surgir.</li>
+<li>Se alía con Azura, ofreciendo tierras a cambio de apoyo militar.</li>
+<li>Pretenden instaurar una nueva monarquía híbrida, aceptando parte de la doctrina del Velo pero con control absoluto desde la nobleza.</li>
+</ul>
+</li>
+</ul>
+<p>Desde el 493 d.L. hasta la actualidad podemos distinguir la guerra en tres fases principales que se detallan a continuación:</p>
+<ul>
+<li>493–495 d.L.— Inicio del conflicto<ul>
+<li>La Llama Interior gana popularidad en Etheria.</li>
+<li>Casa Virell se proclama en el norte.</li>
+<li>Casa Endrath hace lo mismo en Glacium.</li>
+<li>La monarquía y el clero reaccionan con represión brutal.</li>
+</ul>
+</li>
+<li>496–500 d.L. — El Nacimiento de las Coronas<ul>
+<li>Azura se fractura con la proclamación de Casa Rhaelyn.</li>
+<li>Pyrrhus entra en la guerra al sentirse amenazado por los avances reformistas y el surgimiento de la corona pactada.</li>
+<li>La guerra se expande a zonas fronterizas: saqueos, purgas y pogromos religiosos.</li>
+</ul>
+</li>
+<li>501 d.L. – Actualidad — Escalada del conflicto<ul>
+<li>Glacium entra en guerra civil.</li>
+<li>Etheria está dividida en tres gobiernos en guerra.</li>
+<li>Pyrrhus quema templos reformistas y masacra ciudades.</li>
+<li>La Corona Pactada gana poder con apoyo de Pyrrhus.</li>
+<li>Azura resiste desde sus bosques y realiza emboscadas con ayuda druídica.</li>
+</ul>
+</li>
+</ul>
+<h5 id="zhaghirov-el-resto-del-mundo">El resto del mundo</h5><p>A pesar de los vientos de guerra que azotan el continente, la vida en Ëtenor continúa. En regiones alejadas del conflicto directo —como los valles costeros de Kormus, los oasis amurallados de Zafiria o las islas interiores de Sylvannor— el mundo mantiene una calma relativa. La guerra no ha alcanzado aún esos lugares, pero su sombra se deja sentir en la escasez de bienes, en los rostros de los refugiados y en las historias que llegan de tierras más turbulentas.</p>
+<p>Las grandes rutas comerciales, aunque más vigiladas que nunca, siguen en funcionamiento. Kormus, con sus puertos abiertos y su vasta red agrícola, continúa siendo el principal proveedor de materias primas del continente. Zafiria, por su parte, mantiene su neutralidad y exporta magia embotellada, tejidos encantados y saberes arcanos, especialmente hacia el este. Sylvannor, siempre impredecible, mantiene sus fronteras permeables al comercio y a los viajeros, pero cierra sus bosques más antiguos a todo lo que huela a conflicto.</p>
+<p>Las ciudades más grandes han visto una explosión de crecimiento en los últimos años, al convertirse en refugio para eruditos, artesanos, soldados retirados y desplazados. Este movimiento de personas ha dado lugar tanto a avances culturales como a tensiones sociales. Universidades improvisadas, círculos de sabios itinerantes y teatros ambulantes han florecido en lugares antes considerados marginales. La tecnología autómata y el uso civil de la Luminita se expanden más allá de Kormus, aunque no sin oposición por parte de sectores más tradicionales.</p>
+<p>En el campo, sin embargo, la situación es desigual. Muchas aldeas han sido abandonadas o fortificadas por sus propios habitantes. Milicias locales han sustituido a los guardias reales en regiones donde la autoridad se ha retirado, y en no pocos casos, la justicia se aplica de forma caprichosa o brutal. Los impuestos suben. La esperanza baja.</p>
+<h4 id="zhaghirov-los-ents-de-sylvannor">Los ents de Sylvannor</h4><h5 id="zhaghirov-organizacion-social-y-politica">Organización social y política</h5><p>Sylvannor no está unificado bajo un solo reino. Sus bosques están habitados por una miríada de pueblos, clanes y razas que coexisten más que gobernarse mutuamente. Entre ellos, los ents mantienen una red de enclaves sagrados que funcionan de forma independiente pero conectada. Uno de los más antiguos y respetados es el enclave de los Dûn&#39;Valas.</p>
+<p>Los ents no reconocen reyes ni monarcas. Su estructura se basa en el Círculo de los Anillos, un consejo de ancianos elegido no por poder o linaje, sino por antigüedad y sabiduría natural. Las decisiones importantes son tomadas por consenso, tras largas jornadas de reflexión ritual.</p>
+<h5 id="zhaghirov-tradiciones-y-espiritualidad">Tradiciones y espiritualidad</h5><p>La espiritualidad ent se fundamenta en la memoria y el equilibrio natural. La muerte no es un final, sino el retorno al ciclo vital del bosque. Por eso, los restos de los ents son enterrados en zonas de reposo profundo, donde se cree que sus raíces nutrirán generaciones futuras.</p>
+<p>Se celebran festivales lentos, algunos de los cuales duran semanas, dedicados a la germinación, la cosecha de savia o el canto a las estrellas. Las canciones arbóreas se entonan en tonos graves y prolongados, con el fin de resonar a través del bosque y comunicarse con otros enclaves.</p>
+<h5 id="zhaghirov-relaciones-con-otros-pueblos">Relaciones con otros pueblos</h5><p>Aunque los ents se consideran guardianes de los bosques, no son necesariamente hostiles con forasteros. Sin embargo, son extremadamente cautelosos con el hierro trabajado, el fuego abierto y cualquier intento de modificar el entorno sin consentimiento.</p>
+<p>Tienen una relación compleja con los elfos de Sylvannor: si bien comparten el respeto por la naturaleza, los elfos tienden a organizarse políticamente, comerciar y moverse más rápidamente, lo que ha generado roces históricos. Aun así, existen pactos de no agresión y clanes mixtos en las regiones fronterizas.</p>
+<h5 id="zhaghirov-cosmovision">Cosmovisión</h5><p>Los ents creen que el bosque tiene conciencia propia, aunque fragmentada en múltiples voces. Consideran que cada árbol antiguo guarda recuerdos del mundo y que, cuando un bosque muere, una parte del alma de Ëtenor se apaga con él.</p>
+<p>En sus creencias, existen seres llamados Corazones del Bosque, entidades semi sagradas que despiertan cuando una región está en grave peligro. No todos los ents creen en ellos, pero las leyendas están vivas.</p>
+<h3 id="zhaghirov-curiosidades-de-las-partidas">Curiosidades de las partidas</h3><p>Lo que va apuntado en el inventario de Zh&#39;aghirov durante las partidas da para otra historia:</p>
+<ul>
+<li>Una araña llamada Mochita, que desde entonces vive entre sus ramas.</li>
+<li>6 kilos de huevos de cangrejo que, en algún punto del viaje, eclosionaron: salieron 1.613 cangrejos.</li>
+<li>Y cada uno tiene su nombre. La lista entera está aquí debajo.</li>
+</ul>
+<details>
+<summary>La lista de nombres de los cangrejos</summary>
+
+<p class="cangrejos">Alaan · Alaeel · Alaeia · Alaein · Alaeor · Alaera · Alain · Alaon · Alaos · Alara · Alarar · Alardo · Alares · Alaria · Alaris · Alaror · Alaros · Alarus · Alaus · Alean · Aledo · Alees · Alelan · Aleldo · Alelel · Aleoar · Aleoel · Aleois · Aleor · Aleos · Aliaan · Aliado · Aliael · Aliaia · Aliain · Aliar · Alido · Aliia · Aliiel · Alion · Alior · Alira · Aliria · Aliris · Aliros · Alodo · Aloon · Aloor · Aloos · Alorar · Alordo · Alores · Alorin · Aloris · Aloron · Aloues · Aloueth · Alouis · Alouor · Alouos · Aloura · Alous · Alouus · Aluar · Alues · Aluon · Aluor · Aluus · Belaar · Belaean · Belaeia · Belaein · Belaeis · Belaeon · Belaeor · Belaeth · Belaia · Belaon · Belardo · Belarel · Belaris · Belaros · Belean · Belear · Beleel · Belees · Belein · Beleldo · Beleliel · Belelis · Beleoes · Beleoiel · Beleoin · Beleor · Beleora · Beleos · Belera · Beliaan · Beliael · Beliaes · Beliaiel · Beliain · Belido · Beliel · Beliin · Belira · Beliran · Belires · Beliria · Beliris · Beliron · Beliror · Belirra · Belirus · Belius · Beloar · Beloel · Beloes · Beloeth · Beloia · Belois · Beloos · Beloria · Beloriel · Belorin · Belorra · Belorus · Belouan · Belouia · Belouiel · Belouis · Belouon · Belouos · Belous · Beludo · Beluel · Beluor · Beluus · Caraan · Carado · Caraeel · Caraeia · Caraeiel · Carael · Caraiel · Caraon · Caraor · Carara · Cararel · Carareth · Cararon · Cararor · Cararra · Caraus · Carean · Caredo · Careel · Carein · Careis · Carelar · Carelel · Careliel · Carelon · Carelor · Carelos · Carelra · Careoar · Careoia · Careoiel · Careoin · Careois · Careon · Careoon · Careoor · Carera · Careus · Cariaan · Crabby · Cariael · Cariaeth · Cariais · Carian · Cariar · Carido · Cariia · Carior · Carira · Carirdo · Caririn · Cariris · Carirra · Caroeth · Caroia · Caroiel · Caroon · Carora · Caroran · Caroriel · Carouar · Caruan · Carudo · Caruis · Caruor · Caruos · Carura · Daraean · Daraeel · Daraees · Daraeia · Daraein · Daraeis · Daraeus · Dararin · Dararon · Dararos · Dararra · Dararus · Daraus · Darear · Daredo · Dareel · Darees · Dareeth · Darelin · Darelis · Darelor · Darelos · Dareoan · Dareodo · Dareoin · Dareois · Dareon · Dareoos · Dareor · Darera · Dareus · Daririn · Dariror · Darius · Daroan · Darodo · Daroel · Daroia · Daroin · Darois · Daroon · Darouon · Darouos · Daruar · Darueth · Daruia · Elaean · Elaedo · Elaeel · Elaeeth · Elaeis · Elael · Elaeor · Elaera · Elaeus · Elaos · Elaran · Elarar · Elariel · Elarin · Elarus · Elean · Elees · Elein · Elelar · Elelia · Elelos · Elelra · Elelus · Eleoar · Eleoel · Eleoes · Eleoiel · Eleoor · Eleor · Eliaeth · Eliain · Eliaos · Eliaus · Elior · Elirel · Elires · Elireth · Elirin · Eliris · Elius · Eloel · Eloiel · Eloon · Eloos · Eloreth · Eloris · Eloror · Elouan · Eloudo · Eloues · Elouiel · Eloura · Eludo · Eluel · Elueth · Eluia · Eluos · Ferado · Feraear · Feraees · Feraeiel · Feraein · Feraeis · Fereleth · Ferelin · Ferelos · Ferelus · Fereodo · Fereoes · Fereoiel · Fereoin · Fereon · Ferera · Fereus · Feriaes · Feriaiel · Feriain · Feriaor · Feriar · Feriaus · Ferido · Feriel · Feriin · Ferion · Ferior · Ferios · Ferira · Feriran · Ferirdo · Ferires · Feriria · Feririn · Feriris · Feriror · Ferirra · Feroar · Feroes · Feroeth · Feroia · Feroiel · Feroon · Feroor · Feroriel · Ferorin · Feroris · Feruin · Feruis · Feruon · Garaan · Garado · Garaean · Garaear · Garaeel · Garaein · Garael · Garaeon · Garaeor · Garaeth · Garaiel · Garain · Garares · Garareth · Garariel · Gararin · Gararis · Gararus · Garear · Garedo · Gareel · Garees · Gareia · Gareldo · Gareles · Garelia · Garelis · Garelon · Garelra · Garelus · Gareoar · Gareodo · Gareoeth · Gareoon · Gareoor · Gareor · Gareos · Gareus · Gariaan · Gariaiel · Gariain · Gariais · Garian · Gariaos · Gariar · Gariaus · Garion · Gariran · Garirar · Garirdo · Gaririel · Gariris · Garirra · Garirus · Garoan · Garoror · Garouar · Garoudo · Garouos · Garudo · Garueth · Garuia · Garuor · Garuus · Helaar · Helaeel · Helaeiel · Helaeis · Helael · Helaeos · Helaes · Helaeus · Helaiel · Helain · Helais · Helaor · Helaos · Helareth · Helaria · Helariel · Helaros · Helaus · Helear · Helein · Helelan · Helelar · Heleliel · Heleoan · Heleodo · Heleoel · Heleoes · Heleoeth · Heleon · Heleoor · Heleora · Heleus · Heliado · Heliael · Heliaia · Heliain · Heliais · Heliel · Helies · Heliiel · Helion · Helios · Helirar · Helirdo · Helires · Helireth · Heliris · Heliror · Heliros · Helirus · Heloel · Helouar · Helouiel · Helouin · Helouor · Heloura · Helouus · Heluan · Heluin · Ianaar · Ianaean · Ianaear · Ianaeel · Ianaees · Ianaeeth · Ianaeiel · Ianaein · Ianaeis · Ianaeon · Ianaera · Ianaia · Ianais · Ianeeth · Ianeiel · Ianelel · Ianeliel · Ianelis · Ianelor · Ianelra · Ianeoar · Ianeoel · Ianeoeth · Ianeoia · Ianeoiel · Ianeois · Ianeora · Ianera · Ianiaan · Ianiaia · Ianiain · Ianiaon · Ianiaor · Ianiar · Ianiaus · Ianiia · Ianiin · Ianira · Ianirel · Ianires · Ianirin · Ianiris · Ianiros · Ianius · Ianoel · Ianoes · Ianoiel · Ianoin · Ianois · Ianoon · Ianoos · Ianora · Ianordo · Ianoreth · Ianoria · Ianoror · Ianorra · Ianouan · Ianoudo · Ianouel · Ianoues · Ianoueth · Ianouia · Ianuar · Ianuel · Ianueth · Ianuiel · Ianuon · Ianuor · Ianuos · Ianuus · Jaraar · Jaraedo · Jaraees · Jaraeeth · Jaraeia · Jaraeiel · Jaraein · Jaraes · Jaraia · Jarais · Jaraon · Jarara · Jararar · Jarares · Jararia · Jareel · Jareeth · Jareldo · Jarelel · Jareliel · Jarelis · Jarelos · Jarelra · Jarelus · Jareoar · Jareoia · Jareoor · Jareoos · Jareora · Jareos · Jariado · Jariaia · Jariain · Jariara · Jariaus · Jariel · Jaroris · Jaroron · Jarorus · Jarouiel · Jarouin · Jarudo · Jarueth · Jaruia · Jaruin · Jaruis · Jaruos · Jarura · Kelaan · Kelado · Kelaear · Kelael · Kelaeon · Kelaeos · Kelara · Kelarel · Kelares · Kelaria · Kelaris · Kelarus · Kelaus · Kelean · Keledo · Kelees · Kelein · Keleis · Kelelan · Kelelar · Kelelel · Keleleth · Keleliel · Kelelin · Kelelon · Kelelor · Keliaan · Keliaar · Keliaes · Keliaia · Keliais · Kelian · Keliaon · Keliaos · Keliara · Kelieth · Keliin · Keliis · Kelira · Keliran · Kelirdo · Kelirin · Keloan · Keloar · Kelodo · Keloes · Keloia · Kelois · Keloos · Kelordo · Kelorel · Keloreth · Keloron · Keloror · Kelouar · Keloues · Keloueth · Kelouiel · Kelouos · Keloura · Kelous · Keluan · Keludo · Keluel · Kelues · Kelueth · Keluia · Lorardo · Lorareth · Lorarin · Loraris · Loraror · Loraros · Lorear · Lorein · Lorelar · Lorelel · Lorelia · Lorelor · Lorelos · Loreoel · Loreoes · Loreoeth · Loreoia · Loreoiel · Loreoon · Loreoos · Loreor · Lorera · Loreus · Loriaar · Loriado · Loriael · Loriaes · Loriaeth · Loriaia · Loriaiel · Loriais · Lorian · Loriaor · Loriaos · Loriar · Lories · Loriia · Loriiel · Lorios · Lororel · Lororiel · Lororin · Lororra · Lororus · Lorouel · Loroues · Lorouor · Loroura · Lorouus · Loruar · Loruis · Loruor · Maraan · Maraean · Maraees · Maraeia · Maraeis · Maraeon · Maraeor · Maraeth · Maraia · Maraon · Maraos · Marara · Mararel · Marareth · Mararon · Mararor · Mararus · Maredo · Mareel · Mareia · Mareis · Marelan · Mareldo · Marelia · Mareliel · Marelon · Marelos · Marelra · Marelus · Mareoar · Mareoeth · Mareoia · Mareois · Mareon · Mareoon · Mareoos · Mareora · Mareous · Marera · Mariael · Mariaes · Mariaeth · Mariaia · Marian · Maries · Marieth · Mariia · Marion · Marira · Marirar · Marirdo · Marires · Marireth · Mariria · Mariron · Mariros · Marirra · Marius · Maroar · Marodo · Maroel · Maroes · Maroia · Marois · Maroon · Maroran · Marores · Maroreth · Marorin · Maroris · Maruel · Marues · Maruia · Maruis · Maruor · Maruos · Maruus · Nelaan · Nelaeel · Nelaein · Nelaia · Nelaos · Nelaran · Nelardo · Nelares · Nelareth · Nelaria · Nelaris · Nelaron · Nelaror · Nelarra · Nelear · Neledo · Neleel · Nelees · Neleeth · Neleia · Neleiel · Nelein · Neleldo · Neleles · Nelelra · Nelelus · Neleoan · Neliais · Nelian · Neliaon · Neliar · Neliara · Neliaus · Nelies · Nelieth · Neliia · Nelior · Nelirar · Nelires · Neliria · Nelirin · Neliron · Neliros · Nelirus · Neloan · Neloar · Nelodo · Neloel · Nelouus · Neluel · Neluin · Neluor · Neluos · Neluus · Orado · Oraean · Oraear · Oraeia · Oraein · Oraeis · Orael · Oraeon · Oraeor · Oraeos · Orain · Oraos · Orarar · Orareth · Orarin · Oraror · Oraros · Oraus · Oreel · Orein · Oreis · Oriaor · Oriar · Oriaus · Oriel · Oriia · Oriis · Orion · Orior · Orires · Orireth · Oririn · Oriron · Orius · Oroan · Oroar · Oroel · Oroin · Orois · Oroos · Orores · Ororin · Ororis · Oroura · Orouus · Oruar · Oruel · Orues · Orueth · Oruia · Oruiel · Oruin · Peraan · Perado · Peraear · Peraedo · Peraran · Perarar · Perardo · Peraria · Peraris · Peraron · Perarra · Pereel · Pereiel · Perelel · Pereliel · Perelis · Perelor · Perelra · Pereoan · Pereodo · Pereoel · Pereoiel · Pereoin · Pereois · Pereoon · Pereor · Pereora · Periaan · Periaeth · Periaor · Periaos · Periar · Perido · Periiel · Periin · Periis · Perirel · Perires · Peririn · Periror · Perouia · Perouon · Perouor · Perouos · Peroura · Perous · Perues · Perueth · Peruin · Peruis · Quelaan · Quelaear · Quelaeis · Quelaeor · Quelaeos · Quelaeus · Quelais · Quelaon · Quelaos · Quelara · Quelarel · Quelares · Quelareth · Quelariel · Quelarin · Quelaris · Quelaror · Quelaros · Quelarus · Quelaus · Queleel · Quelees · Queleis · Quelelar · Queliron · Queliror · Queliros · Quelirra · Quelius · Queloar · Queloel · Queloes · Queloeth · Quelorar · Queloreth · Queloris · Queloror · Ranaan · Ranaar · Ranaear · Ranaeel · Ranaein · Ranaeor · Ranaera · Ranaes · Ranaeus · Ranais · Ranaor · Ranaos · Ranara · Ranarar · Ranarel · Raneiel · Ranein · Raneldo · Raneles · Ranelis · Ranelor · Ranelra · Raneoan · Raneoeth · Raneoon · Raneora · Raneous · Ranera · Raniaan · Raniael · Raniaes · Raniaeth · Raniaia · Raniais · Raniaon · Raniel · Ranies · Raniia · Ranion · Ranios · Raniran · Ranirdo · Ranires · Raniriel · Raniror · Raniros · Ranirus · Ranodo · Ranoel · Ranoes · Ranoeth · Ranois · Ranoor · Ranouis · Ranouor · Ranouos · Ranuan · Ranudo · Ranues · Ranuiel · Ranuor · Ranura · Saraean · Saraeel · Saraees · Saraeeth · Saraeia · Saraeiel · Saraein · Saraeis · Sarael · Saraeon · Saraeos · Saraeth · Saraia · Saraon · Saraor · Saraos · Sarara · Sararan · Sararar · Sarares · Sarareth · Sararia · Sararis · Sareel · Sareiel · Sarein · Sarelar · Sareldo · Sarelel · Sareliel · Sarelin · Sarelon · Sarelos · Sareora · Sareous · Sariaar · Sariael · Sariaos · Sariar · Sariara · Sariia · Sariis · Sarior · Sarodo · Saroel · Sarora · Sarorar · Sarordo · Sarores · Saroris · Saroron · Saroror · Sarorra · Sarouel · Sarouia · Sarouiel · Sarouis · Saroura · Sarous · Saruel · Sarues · Saruia · Saruis · Toraan · Torado · Toraedo · Toraeel · Toraeia · Toraeiel · Toraes · Toraiel · Torarel · Torares · Toraris · Toraron · Toraror · Torarra · Torarus · Toraus · Torean · Torear · Toreeth · Torein · Torelor · Torelus · Toreoar · Toreoel · Toreoeth · Toreoia · Toreoor · Torera · Toriaan · Toriael · Toriaes · Toriain · Toriais · Torian · Toriaor · Toriaos · Toriar · Toriara · Toriaus · Toriin · Torior · Torirdo · Toriror · Toriros · Toroel · Toroia · Torois · Toroon · Toroor · Toroos · Torora · Tororan · Torordo · Tororin · Tororis · Tororra · Torudo · Toruel · Torueth · Toruiel · Toruin · Toruor · Toruos · Ulaar · Ulaean · Ulaees · Ulaeiel · Ulaein · Ulaeos · Ulaes · Ulais · Ulaon · Ulaos · Ularan · Ularel · Ularia · Ulariel · Uledo · Uleel · Uleia · Ulelan · Uleldo · Uleles · Uleleth · Ulelin · Ulelor · Ulelra · Ulelus · Uleoar · Uleodo · Uleoel · Uleoes · Uliain · Ulian · Uliaor · Uliaos · Uliar · Ulido · Ulies · Ulieth · Uliia · Uliiel · Uliis · Ulior · Ulirel · Ulires · Uliria · Ulirin · Uliror · Uliros · Ulirra · Uloeth · Uloon · Uloos · Uloran · Ulorar · Ulordo · Uloreth · Uloriel · Ulorra · Ulorus · Ulouan · Uloudo · Uloues · Ulouiel · Ulouin · Ulouon · Ulous · Uluan · Ulues · Uluon · Uluor · Ulura · Valaean · Valaear · Valaees · Valaeiel · Valaein · Valaeon · Valaera · Valaeth · Valaeus · Valaiel · Valaor · Valaran · Valarar · Valareth · Valariel · Valaror · Valaros · Valarus · Valear · Valedo · Valeeth · Valeia · Valeiel · Valeis · Valelar · Valeliel · Valelon · Valelus · Valeoan · Valeoel · Valeoes · Valeoeth · Valeoiel · Valeoon · Valeoos · Valeora · Valiaar · Valiaeth · Valiaiel · Valiain · Valiais · Valiaon · Valiaos · Valiara · Valorar · Valordo · Valorel · Valores · Valoria · Valoron · Valoros · Valorus · Valouar · Valoudo · Valouiel · Valouis · Valouor · Valuus · Wilaees · Wilaeeth · Wilaeis · Wilaes · Wilaeus · Wilain · Wilaos · Wilarar · Wilardo · Wilares · Wilareth · Wilariel · Wilarra · Wilean · Wiledo · Wileel · Wilees · Wileeth · Wileia · Wileiel · Wilein · Wileis · Wilelan · Wilelar · Wilelel · Wileles · Wilelis · Wilelor · Wilelos · Wileoar · Wileoes · Wileoin · Wileois · Wileoos · Wileor · Wilera · Wiliaar · Wiliado · Wiliaes · Wiliaeth · Wilian · Wiliara · Wilies · Wilieth · Wiliia · Wiliiel · Wilion · Wilior · Wilios · Wilirar · Wilires · Wiliriel · Wilirin · Wiliris · Wilirra · Wiloar · Wilodo · Wiloeth · Wiloia · Wiloiel · Wiloin · Wiloon · Wilorar · Wilorel · Wiloreth · Wiloriel · Wilorin · Wiloron · Wiloror · Wilouan · Wilouar · Wiloudo · Wiloueth · Wilouiel · Wilouis · Wilouor · Wilouus · Wiludo · Xanaran · Xanardo · Xanarel · Xanares · Xanariel · Xanarra · Xanean · Xaneel · Xanelar · Xanelel · Xaneles · Xaneleth · Xanelin · Xaneoan · Xaneodo · Xaneoeth · Xaneoia · Xaneoiel · Xaneon · Xaneoon · Xaneoor · Xaneoos · Xaneor · Xaneous · Xaniaan · Xaniaia · Xaniais · Xaniaon · Xaniaos · Xaniara · Xaniaus · Xaniel · Xaniiel · Xanoel · Xanoiel · Xanoos · Xanordo · Xanorel · Xanoreth · Xanoriel · Xanorin · Xanoris · Xanoron · Xanorra · Xanorus · Xanouan · Xanouar · Xanoudo · Xanouis · Xanous · Xanouus · Xanuar · Xanudo · Xanueth · Xanuia · Xanuiel · Xanuin · Xanuis · Xanura · Xanuus · Yoraar · Yoraear · Yoraedo · Yoraeel · Yoraeia · Yoraeiel · Yorael · Yoraeon · Yoraeor · Yoraeos · Yoraera · Yoraeth · Yoraiel · Yorais · Yoraon · Yorara · Yoraran · Yorarar · Yorardo · Yoraria · Yorariel · Yoraron · Yoraros · Yorarus · Yoredo · Yorees · Yoreeth · Yoreia · Yoreiel · Yorein · Yorelar · Yoreleth · Yorelia · Yoreliel · Yorelin · Yorelis · Yorelos · Yoreoar · Yoreois · Yoreos · Yoreus · Yoriaar · Yoriado · Yoriael · Yoriaes · Yoriaeth · Yoriaia · Yoriaiel · Yoriais · Yoriaor · Yoriaos · Yoriaus · Yorido · Yorieth · Yoriia · Yorios · Yoriran · Yorirar · Yorirdo · Yoririel · Yoririn · Yoriros · Yoroar · Yorodo · Yoroiel · Yoroin · Yorora · Yororan · Yorordo · Yororel · Yorores · Yororia · Yororiel · Yororin · Yororis · Yororon · Yororos · Yororra · Yorouan · Yorouar · Yorouia · Yorouon · Yorues · Yorueth · Yoruiel · Yoruin · Yoruis · Yoruon · Yorura · Zanado · Zanaear · Zanaees · Zanaeiel · Zanaeor · Zanaes · Zanaeth · Zanaeus · Zanaia · Zanaiel · Zanain · Zanais · Zanaon · Zanaor · Zanardo · Zanares · Zanaria · Zanariel · Zanarin · Zanaris · Zanarus · Zanear · Zaneel · Zaneeth · Zaneia · Zaneiel · Zaneis · Zanelel · Zaneleth · Zanelia · Zaneliel · Zanelor · Zanelus · Zaneoes · Zaneoiel · Zaneoin · Zaneoor · Zaneoos · Zaneor · Zaneous · Zanera · Zaniaan · Zaniado · Zaniael · Zaniaes · Zaniaiel · Zaniais · Zaniar · Zaniara · Zanido · Zaniel · Zanies · Zaniin · Zanion · Zanires · Zaniria · Zaniris · Zanirra · Zanoes · Zanoia · Zanoiel · Zanoon · Zanores · Zanoron · Zanoror · Zanoros · Zanorra · Zanouar · Zanoudo · Zanouel · Zanoueth · Zanouia · Zanouiel · Zanouor · Zanous · Zanuan · Zanuar · Zanuel · Zanuia · Zanuin · Zanuis · Zanuos</p>
+
+</details>
+</div>
+  </details>
+</article>
+
+<article class="proyecto" id="solitario" aria-labelledby="t-solitario">
+  <h2 id="t-solitario">Solitario en terminal</h2>
+  <p class="meta"><span>Juego</span><span>Python</span><span>Terminado · v1.0</span></p>
+  <div class="prosa"><p>Un solitario Klondike que se juega en la consola. Fue mi primer programa grande, en 1º de Bachillerato, cuando solo sabía usar la terminal y las listas de Python. Descubrí que Python podía pintar las cartas de la baraja Unicode (🂡 🂱 🃁 🃑) y con eso me puse a hacer el solitario entero.</p>
+<dl class="datos"><dt>Lenguaje</dt><dd>Python 3, sin librerías externas (solo random y os)</dd><dt>Primera versión</dt><dd>106 líneas, de 1º de Bachillerato</dd><dt>Versión 1.0</dt><dd>164 líneas, publicada en GitHub con un .exe para Windows</dd><dt>Cartas</dt><dd>los caracteres de la baraja de Unicode, con colores ANSI</dd></dl></div>
+  <p class="enlaces"><a href="https://github.com/LaCroquetona/solitario-terminal" rel="noopener">Repositorio en GitHub</a><a href="codigo/solitario.zip" download>Descargar el código (.zip, 5 KB)</a><a href="index.html#solitario/codigo">Explorar el código</a></p>
+  <details class="entero">
+    <summary>Leer entero (4 secciones)</summary>
+    <div class="prosa"><h3 id="solitario-como-esta-hecho">Cómo está hecho</h3><p>Todo son listas, porque era lo que sabía usar:</p>
+<ul>
+<li>Cada carta es una lista <code>[palo, valor, símbolo, boca abajo]</code>, por ejemplo <code>[&#39;H&#39;, 12, &#39;🂽&#39;, 1]</code>. La baraja entera está escrita a mano: 52 listas.</li>
+<li>El tablero (<code>game</code>) son 7 listas, una por columna.</li>
+<li>Las fundaciones (<code>Orden</code>) son 4 listas que empiezan con una carta falsa de valor 0 de cada palo. Así la siguiente que entra siempre es el valor anterior + 1 y el As no necesita un caso aparte.</li>
+<li>El cursor es otra lista de 7 huecos con un <code>☞</code> en uno. Moverlo es rotar la lista: <code>w</code> saca el primer elemento y lo pone al final, <code>s</code> al revés.</li>
+</ul>
+<p><code>PrepareGame</code> reparte en escalera recorriendo las columnas con dos bucles: 1 carta en la primera y 7 en la última. Lo que sobra es el mazo. <code>PrintGame</code> pinta las fundaciones arriba y luego cada columna en una fila, con las cartas boca abajo como 🂠, los corazones y diamantes en rojo con códigos ANSI y la columna elegida en verde. La última carta de cada columna se pone boca arriba al pintarla.</p>
+<p>Para mover, <code>CheckCards</code> busca en la columna de origen una carta boca arriba que encaje en la de destino (valor uno menos y color contrario), y esa carta se mueve con todo lo que tiene encima, cortando la lista con <code>game[origen][corte:]</code>.</p>
+<h3 id="solitario-la-primera-version">La primera versión</h3><p>La de 1º de Bachillerato, de 106 líneas, ya repartía, pintaba el tablero en color, movía el cursor, movía grupos de cartas entre columnas comprobando valor y color y mandaba cartas a las fundaciones. Le faltaba robar del mazo, el descarte, la regla de que en una columna vacía solo entra un Rey y detectar la victoria. También tenía líneas de prueba sueltas, como imprimir la carta que se movía.</p>
+<h3 id="solitario-la-version-1-0">La versión 1.0</h3><p>La que está en GitHub completa lo que faltaba sin cambiar la forma de programarlo:</p>
+<ul>
+<li><code>Robar</code>: saca una carta del mazo al descarte y, si el mazo está vacío, el descarte vuelve al mazo dado la vuelta.</li>
+<li><code>PuedeIr</code> junta en una función la regla de colocar: valor uno menos y color contrario, o un Rey en una columna vacía.</li>
+<li><code>AFundacion</code> y <code>Victoria</code>: se gana cuando las cuatro fundaciones llegan al Rey (14 cartas contando la falsa).</li>
+<li>Se limpia la pantalla en cada turno y los errores salen como mensaje en vez de romper el juego.</li>
+<li>Un <code>.bat</code> para abrirlo con doble clic y una GitHub Action que genera <code>Solitario.exe</code> con PyInstaller cada vez que subo una etiqueta de versión.</li>
+</ul>
+<h3 id="solitario-controles">Controles</h3><table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>w</code> / <code>s</code></td>
+<td>mover el cursor entre columnas</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>elegir columna de origen y luego la de destino (otra vez en la misma la suelta)</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>mandar la carta de arriba a su fundación</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>robar del mazo</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>coger la carta del descarte para moverla con <code>d</code> o <code>a</code></td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>salir</td>
+</tr>
+</tbody></table>
+<p>Cada tecla se escribe y se confirma con Enter. Las cartas se ven mejor en Windows Terminal.</p>
+</div>
+  </details>
+</article>
+</main>
+<footer class="pagina__pie">
+  <p>Javier Meneses Perez · <a href="mailto:javier05menesesperez@gmail.com">javier05menesesperez@gmail.com</a> · <a href="https://github.com/LaCroquetona" rel="noopener">GitHub LaCroquetona</a></p>
+  <p>Esta página se genera con <code>herramientas/generar.mjs</code> a partir de los mismos textos que el sistema en 3D.</p>
+</footer>
+</body>
+</html>
