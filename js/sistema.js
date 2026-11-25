@@ -1,6 +1,9 @@
 // Entrada: monta el sistema y el panel de informacion de cada cuerpo.
+// Rutas: #id enfoca un cuerpo, #id/leer abre su lectura completa.
 import { Sistema } from './sistema/motor.js';
-import { SOL, CUERPOS, PENTOMINOS, TETROMINOS } from './sistema/catalogo.js';
+import { SOL, CUERPOS } from './sistema/catalogo.js';
+import { cargar } from './contenido.js';
+import { abrirLectura, cerrarLectura, lecturaAbierta } from './lectura.js';
 
 const lienzo = document.getElementById('lienzo');
 const capa = document.getElementById('cuerpos');
@@ -12,6 +15,10 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FLECHA_IZQ = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const FLECHA_DER = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+const TODOS = [SOL, ...CUERPOS.flatMap((c) => [c, ...(c.satelites || [])])];
+const PADRE = new Map(CUERPOS.flatMap((c) => (c.satelites || []).map((s) => [s.id, c])));
+const porId = (id) => TODOS.find((d) => d.id === id);
+
 function el(tag, clase, texto) {
   const e = document.createElement(tag);
   if (clase) e.className = clase;
@@ -19,30 +26,9 @@ function el(tag, clase, texto) {
   return e;
 }
 
-// texto o hueco
-function trozo(x) {
-  if (x && typeof x === 'object' && x.hueco) return el('span', 'hueco', 'Hueco: ' + x.hueco);
-  return document.createTextNode(x);
-}
-
-function figura(nombre, filas, color) {
-  const c = 12, w = Math.max(...filas.map((f) => f.length)) * c, h = filas.length * c;
-  const f = el('figure');
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.setAttribute('aria-hidden', 'true');
-  filas.forEach((fila, y) => [...fila].forEach((p, x) => {
-    if (p !== '#') return;
-    const r = document.createElementNS(ns, 'rect');
-    Object.entries({ x: x * c + 0.5, y: y * c + 0.5, width: c - 1, height: c - 1, rx: 2.5, fill: color }).forEach(([k, v]) => r.setAttribute(k, v));
-    svg.append(r);
-  }));
-  f.append(svg, el('figcaption', null, nombre));
-  return f;
-}
-
-function pintarPanel(def, padre) {
+let turno = 0;
+async function pintarPanel(def, padre) {
+  const mio = ++turno;
   panel.replaceChildren();
   const volver = el('button', 'boton volver');
   volver.type = 'button';
@@ -54,38 +40,12 @@ function pintarPanel(def, padre) {
   const h2 = el('h2', null, def.nombre);
   h2.id = 'panel-titulo';
   h2.tabIndex = -1;
-  panel.append(h2);
   const meta = el('p', 'meta');
-  for (const x of [def.tipo, def.tec !== '—' ? def.tec : null, def.estado]) if (x) meta.append(el('span', null, x));
-  if (meta.childNodes.length) panel.append(meta);
+  if (def.estado) meta.append(el('span', null, def.estado));
+  const cuerpo = el('div', 'panel__cuerpo');
+  cuerpo.append(el('p', 'cargando', 'Cargando…'));
+  panel.append(h2, meta, cuerpo);
 
-  const info = def.info || {};
-  if (info.entrada) panel.append(el('p', 'entrada', info.entrada));
-  if (info.datos?.length) {
-    const dl = el('dl', 'datos');
-    for (const [k, v] of info.datos) dl.append(el('dt', null, k), el('dd', null, v));
-    panel.append(dl);
-  }
-  for (const s of info.secciones || []) {
-    const sec = el('section');
-    if (s.t) sec.append(el('h3', null, s.t));
-    for (const p of s.p || []) { const e = el('p'); e.append(trozo(p)); sec.append(e); }
-    if (s.l) { const ul = el('ul'); for (const x of s.l) { const li = el('li'); li.append(trozo(x)); ul.append(li); } sec.append(ul); }
-    if (s.figuras) {
-      const a = el('div', 'figuras');
-      for (const [k, v] of Object.entries(PENTOMINOS)) a.append(figura(k, v, '#d9bd92'));
-      sec.append(a, el('h4', null, 'Tetróminos'));
-      const b = el('div', 'figuras');
-      for (const [k, v] of Object.entries(TETROMINOS)) b.append(figura(k, v, '#8fa876'));
-      sec.append(b);
-    }
-    panel.append(sec);
-  }
-  if (def.enlaces?.length) {
-    const d = el('div', 'enlaces');
-    for (const [t, href] of def.enlaces) { const a = el('a', null, t); a.href = href; a.rel = 'noopener'; d.append(a); }
-    panel.append(d);
-  }
   if (def.satelites?.length) {
     const nav = el('nav', 'orbitan');
     nav.setAttribute('aria-label', 'En órbita de ' + def.nombre);
@@ -102,12 +62,53 @@ function pintarPanel(def, padre) {
     nav.append(ul);
     panel.append(nav);
   }
+
+  let datos;
+  try {
+    datos = await cargar(def.id);
+  } catch (err) {
+    console.error(err);
+    if (mio === turno) cuerpo.replaceChildren(el('p', 'aviso-error', 'No se ha podido cargar este texto. Prueba a recargar la página.'));
+    return;
+  }
+  if (mio !== turno) return;
+
+  const m = datos.meta;
+  meta.replaceChildren();
+  for (const x of [m.tipo, m.tec, m.estado || def.estado]) if (x) meta.append(el('span', null, x));
+  cuerpo.innerHTML = datos.resumen;
+
+  if (datos.secciones.length) {
+    const acc = el('div', 'acciones');
+    const leer = el('button', 'boton boton--leer', 'Leer entero');
+    leer.type = 'button';
+    leer.addEventListener('click', () => leerEntero(def));
+    acc.append(leer);
+    cuerpo.append(acc);
+    const sec = el('nav', 'temas');
+    sec.setAttribute('aria-label', 'Secciones de ' + def.nombre);
+    const ul = el('ul');
+    for (const s of datos.secciones.filter((x) => x.nivel === 2)) {
+      const li = el('li'), a = el('a', null, s.titulo);
+      a.href = `#${def.id}/leer`;
+      a.addEventListener('click', (e) => { e.preventDefault(); leerEntero(def, s.id); });
+      li.append(a); ul.append(li);
+    }
+    sec.append(ul);
+    cuerpo.append(sec);
+  }
+  if (m.enlaces.length) {
+    const d = el('div', 'enlaces');
+    for (const [t, href] of m.enlaces) { const a = el('a', null, t); a.href = href; if (/^https?:/.test(href)) a.rel = 'noopener'; d.append(a); }
+    cuerpo.append(d);
+  }
 }
 
 function alCambiar(rec) {
   if (!rec) {
     panel.hidden = true;
     document.body.classList.remove('con-panel');
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     return;
   }
   pintarPanel(rec.def, rec.padre?.def);
@@ -115,8 +116,31 @@ function alCambiar(rec) {
   panel.hidden = false;
   document.body.classList.add('con-panel');
   panel.querySelector('h2').focus({ preventScroll: true });
+  if (!location.hash.startsWith('#' + rec.def.id)) history.replaceState(null, '', '#' + rec.def.id);
 }
 
+// ---------------------------------------------------------- lectura
+let empujado = false;
+function leerEntero(def, seccion = null) {
+  if (location.hash !== `#${def.id}/leer`) { history.pushState({ leer: def.id }, '', `#${def.id}/leer`); empujado = true; }
+  sistema.dormir?.(true);
+  abrirLectura(def, {
+    seccion,
+    cerrar: () => {
+      sistema.dormir?.(false);
+      if (empujado) { empujado = false; history.back(); }
+      else history.replaceState(null, '', '#' + def.id);
+    },
+  });
+}
+
+addEventListener('popstate', () => {
+  const [id, modo] = decodeURIComponent(location.hash.slice(1)).split('/');
+  if (lecturaAbierta() && modo !== 'leer') { empujado = false; cerrarLectura(); }
+  else if (modo === 'leer' && !lecturaAbierta() && porId(id)) leerEntero(porId(id));
+});
+
+// ---------------------------------------------------------- arranque
 let sistema;
 try {
   sistema = new Sistema({ lienzo, capa, sol: SOL, cuerpos: CUERPOS, movil, quieto, alCambiar });
@@ -132,22 +156,24 @@ function indicePlano() {
   nav.setAttribute('aria-label', 'Proyectos');
   nav.append(el('p', 'aviso', 'Tu navegador no puede dibujar el sistema en 3D. Aquí tienes los proyectos en lista.'));
   const ul = el('ul');
-  const todos = [SOL, ...CUERPOS.flatMap((c) => [c, ...(c.satelites || [])])];
-  const padreDe = new Map(CUERPOS.flatMap((c) => (c.satelites || []).map((s) => [s.id, c])));
-  for (const d of todos) {
+  for (const d of TODOS) {
     const li = el('li'), b = el('button', 'boton', d === SOL ? 'Sobre mí' : d.nombre);
     b.type = 'button';
-    b.addEventListener('click', () => alCambiar({ def: d, padre: padreDe.has(d.id) ? { def: padreDe.get(d.id) } : null }));
+    b.addEventListener('click', () => sistema.enfocar(d.id));
     li.append(b); ul.append(li);
   }
   nav.append(ul);
   document.querySelector('main').append(nav);
-  sistema = { volver: () => alCambiar(null), enfocar: (id) => { const d = todos.find((x) => x.id === id); alCambiar({ def: d, padre: padreDe.has(id) ? { def: padreDe.get(id) } : null }); } };
+  sistema = {
+    volver: () => alCambiar(null),
+    enfocar: (id) => { const d = porId(id); if (d) alCambiar({ def: d, padre: PADRE.has(id) ? { def: PADRE.get(id) } : null }); },
+  };
   pausa.hidden = true;
   document.getElementById('ayuda').hidden = true;
 }
 
 addEventListener('keydown', (e) => {
+  if (lecturaAbierta()) return;
   if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); sistema.volver(); }
   else if (!e.altKey && !e.ctrlKey && !e.metaKey && sistema.teclado?.(e)) e.preventDefault();
 });
@@ -163,9 +189,14 @@ pausa.addEventListener('click', () => {
   sistema.setPausa?.(v);
 });
 
-// enlace directo a un cuerpo: index.html#bitlatro
-const hash = decodeURIComponent(location.hash.slice(1));
-if (hash && sistema?.enfocar) setTimeout(() => sistema.enfocar(hash), 300);
+// enlace directo: index.html#bitlatro o index.html#bitlatro/leer
+const [hId, hModo] = decodeURIComponent(location.hash.slice(1)).split('/');
+if (hId && porId(hId)) {
+  setTimeout(() => {
+    sistema.enfocar(hId);
+    if (hModo === 'leer') leerEntero(porId(hId));
+  }, 300);
+}
 
 // para revisar desde la consola
 window.taller = sistema;

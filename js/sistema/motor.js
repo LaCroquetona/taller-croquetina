@@ -456,6 +456,14 @@ export class Sistema {
 
   setPausa(v) { this.pausado = v; }
 
+  // con la lectura abierta encima no se ve nada: se deja de dibujar
+  dormir(v) {
+    if (v === this.dormido) return;
+    this.dormido = v;
+    this.renderer.setAnimationLoop(v ? null : () => this.paso());
+    if (!v) this.reloj.getDelta();
+  }
+
   // ------------------------------------------------------------ bucle
   paso() {
     const dt = Math.min(this.reloj.getDelta(), 1 / 20);
