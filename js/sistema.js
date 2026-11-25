@@ -1,7 +1,6 @@
 // Entrada: monta el sistema y el panel de informacion de cada cuerpo.
 // Rutas: #id enfoca un cuerpo, #id/leer abre su lectura completa y
 // #id/codigo su explorador de codigo.
-import { Sistema } from './sistema/motor.js';
 import { SOL, CUERPOS } from './sistema/catalogo.js';
 import { cargar } from './contenido.js';
 import { abrirLectura, cerrarLectura, lecturaAbierta } from './lectura.js';
@@ -133,12 +132,12 @@ function alCambiar(rec) {
 let empujado = false;
 function leerEntero(def, seccion = null) {
   if (location.hash !== `#${def.id}/leer`) { history.pushState({ leer: def.id }, '', `#${def.id}/leer`); empujado = true; }
-  sistema.dormir?.(true);
+  sistema?.dormir?.(true);
   abrirLectura(def, {
     seccion,
     codigo: (d) => cargar(d.id).then((x) => x.meta.codigo && verCodigo(d, x.meta.codigo)),
     cerrar: () => {
-      sistema.dormir?.(false);
+      if (!document.body.classList.contains('en-lista')) sistema?.dormir?.(false);
       if (empujado) { empujado = false; history.back(); }
       else history.replaceState(null, '', '#' + def.id);
     },
@@ -151,10 +150,10 @@ function verCodigo(def, id) {
   const antes = location.hash;
   history.pushState({ codigo: def.id }, '', `#${def.id}/codigo`);
   empujadoCodigo = true;
-  sistema.dormir?.(true);
+  sistema?.dormir?.(true);
   abrirCodigo(def, id, {
     cerrar: () => {
-      if (!lecturaAbierta()) sistema.dormir?.(false);
+      if (!lecturaAbierta() && !document.body.classList.contains('en-lista')) sistema?.dormir?.(false);
       if (empujadoCodigo) { empujadoCodigo = false; history.back(); }
       else history.replaceState(null, '', antes || '#' + def.id);
     },
@@ -179,41 +178,114 @@ function abrirRuta(id) {
 }
 
 // ---------------------------------------------------------- arranque
-let sistema;
-try {
-  sistema = new Sistema({ lienzo, capa, sol: SOL, cuerpos: CUERPOS, movil, quieto, alCambiar });
-} catch (err) {
-  console.error(err);
-  indicePlano();
+// El 3D (Three.js, ~670 KB) se descarga y arranca despues de pintar la
+// cabecera: asi el texto sale enseguida y la pagina no espera al 3D.
+let sistema = null;
+const listo = new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))).then(async () => {
+  try {
+    const { Sistema } = await import('./sistema/motor.js');
+    const solInst = await SOL.modelo();
+    sistema = new Sistema({ lienzo, capa, sol: SOL, solInst, cuerpos: CUERPOS, movil, quieto, alCambiar });
+  } catch (err) {
+    console.error(err);
+    sistema = null;
+  }
+});
+
+// ---------------------------------------------------------- vista en lista
+// La misma informacion sin 3D: sirve para el movil, para quien no quiera
+// movimiento y como respaldo si el navegador no tiene WebGL.
+const vista = document.getElementById('vista');
+const lista = document.getElementById('lista');
+let listaPintada = null;
+
+function pintarLista() {
+  listaPintada ??= fetch('contenido/indice.json').then((r) => {
+    if (!r.ok) throw new Error('contenido/indice.json: ' + r.status);
+    return r.json();
+  }).then((indice) => {
+    const dentro = el('div', 'lista__dentro');
+    const h = el('h2', null, 'Proyectos');
+    h.id = 'lista-titulo';
+    h.tabIndex = -1;
+    const otra = el('p');
+    const a = el('a', null, 'Todo en una página, sin 3D');
+    a.href = 'proyectos.html';
+    otra.append(a);
+    const ul = el('ul');
+    const esProyecto = (d) => !d.padre || d.estado;
+    for (const d of indice.filter(esProyecto)) {
+      const def = porId(d.id);
+      if (!def) continue;
+      const li = el('li');
+      const h3 = el('h3', null, d.id === 'sobre-mi' ? 'Sobre mí: ' + d.nombre : d.nombre);
+      const meta = el('p', 'meta');
+      for (const x of [d.tipo, d.tec, d.estado]) if (x) meta.append(el('span', null, x));
+      const res = el('p');
+      res.innerHTML = d.resumen;
+      const acc = el('div', 'acciones');
+      const ficha = el('button', 'boton boton--leer', d.secciones ? 'Leer entero' : 'Ver ficha');
+      ficha.type = 'button';
+      ficha.addEventListener('click', () => (d.secciones ? leerEntero(def) : sistema?.enfocar(d.id)));
+      acc.append(ficha);
+      if (d.codigo) {
+        const c = el('button', 'boton', 'Ver el código');
+        c.type = 'button';
+        c.addEventListener('click', () => verCodigo(def, d.codigo));
+        acc.append(c);
+      }
+      li.append(h3, meta, res, acc);
+      const sats = indice.filter((x) => x.padre === d.id && !esProyecto(x));
+      if (sats.length) {
+        const p = el('p', 'sats', 'En órbita: ');
+        sats.forEach((x, i) => {
+          const b = el('button', null, x.nombre);
+          b.type = 'button';
+          b.addEventListener('click', () => sistema?.enfocar(x.id));
+          p.append(b, i < sats.length - 1 ? ' · ' : '');
+        });
+        li.append(p);
+      }
+      ul.append(li);
+    }
+    dentro.append(h, otra, ul);
+    lista.replaceChildren(dentro);
+  });
+  return listaPintada;
 }
 
-// Sin WebGL: una lista con todo y el mismo panel
-function indicePlano() {
-  lienzo.remove();
-  const nav = el('nav', 'indice-plano');
-  nav.setAttribute('aria-label', 'Proyectos');
-  nav.append(el('p', 'aviso', 'Tu navegador no puede dibujar el sistema en 3D. Aquí tienes los proyectos en lista.'));
-  const ul = el('ul');
-  for (const d of TODOS) {
-    const li = el('li'), b = el('button', 'boton', d === SOL ? 'Sobre mí' : d.nombre);
-    b.type = 'button';
-    b.addEventListener('click', () => sistema.enfocar(d.id));
-    li.append(b); ul.append(li);
+function modoLista(v, guardar = true) {
+  document.body.classList.toggle('en-lista', v);
+  lista.hidden = !v;
+  vista.setAttribute('aria-pressed', String(v));
+  vista.textContent = v ? 'Ver en 3D' : 'Ver en lista';
+  sistema?.dormir?.(v);
+  if (v) {
+    pintarLista().then(() => lista.querySelector('h2')?.focus({ preventScroll: true }))
+      .catch((err) => { console.error(err); lista.replaceChildren(el('p', 'aviso-error', 'No se ha podido cargar la lista. Prueba con la página en lista: proyectos.html')); });
   }
-  nav.append(ul);
-  document.querySelector('main').append(nav);
+  if (guardar) try { localStorage.setItem('taller-vista', v ? 'lista' : '3d'); } catch { /* sin almacenamiento */ }
+}
+vista.addEventListener('click', () => modoLista(vista.getAttribute('aria-pressed') !== 'true'));
+
+// Sin WebGL: la lista, y el panel funciona igual sin moverse por el espacio
+function sinWebGL() {
+  lienzo.remove();
   sistema = {
     volver: () => alCambiar(null),
     enfocar: (id) => { const d = porId(id); if (d) alCambiar({ def: d, padre: PADRE.has(id) ? { def: PADRE.get(id) } : null }); },
   };
   pausa.hidden = true;
+  vista.hidden = true;
   document.getElementById('ayuda').hidden = true;
+  modoLista(true, false);
 }
 
 addEventListener('keydown', (e) => {
   if (lecturaAbierta() || codigoAbierto()) return;
+  if (document.body.classList.contains('en-lista')) { if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); sistema.volver(); } return; }
   if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); sistema.volver(); }
-  else if (!e.altKey && !e.ctrlKey && !e.metaKey && sistema.teclado?.(e)) e.preventDefault();
+  else if (!e.altKey && !e.ctrlKey && !e.metaKey && sistema?.teclado?.(e)) e.preventDefault();
 });
 
 function pintarPausa(v) {
@@ -224,18 +296,25 @@ pintarPausa(quieto);
 pausa.addEventListener('click', () => {
   const v = pausa.getAttribute('aria-pressed') !== 'true';
   pintarPausa(v);
-  sistema.setPausa?.(v);
+  sistema?.setPausa?.(v);
 });
 
-// enlace directo: index.html#bitlatro o index.html#bitlatro/leer
-const [hId, hModo] = decodeURIComponent(location.hash.slice(1)).split('/');
-if (hId && porId(hId)) {
-  setTimeout(() => {
+listo.then(() => {
+  if (!sistema) { sinWebGL(); return; }
+  if (pausa.getAttribute('aria-pressed') === 'true') sistema.setPausa(true);
+  if (document.body.classList.contains('en-lista')) sistema?.dormir?.(true);
+  else {
+    let pref = null;
+    try { pref = localStorage.getItem('taller-vista'); } catch { /* sin almacenamiento */ }
+    if (pref === 'lista') modoLista(true, false);
+  }
+  // enlace directo: index.html#bitlatro, #bitlatro/leer o #bitlatro/codigo
+  const [hId, hModo] = decodeURIComponent(location.hash.slice(1)).split('/');
+  if (hId && porId(hId)) {
     sistema.enfocar(hId);
     if (hModo === 'leer') leerEntero(porId(hId));
     if (hModo === 'codigo') abrirRuta(hId);
-  }, 300);
-}
+  }
+  window.taller = sistema;
+});
 
-// para revisar desde la consola
-window.taller = sistema;

@@ -18,7 +18,8 @@ const DUR_VUELO = 1.7;
 const VISTA = 1.7;             // aumento maximo de los planetas en la vista general (de lejos)
 
 export class Sistema {
-  constructor({ lienzo, capa, sol, cuerpos, movil = false, quieto = false, alCambiar = () => {} }) {
+  constructor({ lienzo, capa, sol, solInst, cuerpos, movil = false, quieto = false, alCambiar = () => {} }) {
+    this.solInst = solInst;
     this.lienzo = lienzo; this.capa = capa; this.movil = movil; this.quieto = quieto;
     this.alCambiar = alCambiar;
     this.lista = []; this.mapa = new Map();
@@ -39,8 +40,6 @@ export class Sistema {
 
     const escena = new THREE.Scene();
     escena.background = new THREE.Color('#020308');
-    const pmrem = new THREE.PMREMGenerator(r);
-    escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     this.escena = escena;
 
     this.camara = new THREE.PerspectiveCamera(movil ? 52 : 40, 1, 0.05, 2000);
@@ -79,7 +78,8 @@ export class Sistema {
     // postproceso: brillo del sol, pantallas y LEDs
     this.composer = new EffectComposer(r);
     this.composer.addPass(new RenderPass(escena, this.camara));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.5, 0.95);
+    // en movil, menos brillo y mas corto: es lo que mas cuesta de la GPU
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), movil ? 0.35 : 0.55, movil ? 0.3 : 0.5, 0.95);
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
 
@@ -96,7 +96,25 @@ export class Sistema {
 
     this.reloj = new THREE.Clock();
     this.ctx = { dt: 0, escena, padreMundo: new THREE.Vector3(), objetivo: null, camara: this.camara.position };
-    r.setAnimationLoop(() => this.paso());
+    this.iniciar();
+  }
+
+  // Los shaders se compilan con compileAsync: el navegador los compila en
+  // paralelo (KHR_parallel_shader_compile) y la pagina no se congela.
+  async iniciar() {
+    // El entorno de reflejos va antes de compilar: si llegara despues, cambiaria
+    // el programa de todos los materiales y se recompilarian de golpe. En movil no hay.
+    if (!this.movil) this.entorno();
+    try { await this.renderer.compileAsync(this.escena, this.camara); } catch (err) { console.error(err); }
+    this.renderer.setAnimationLoop(() => this.paso());
+    // en movil cada planeta se carga al acercarse (en paso()); en escritorio, todos al empezar
+    if (!this.movil) setTimeout(() => this.cargarPlanetas(), 50);
+  }
+
+  entorno() {
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
   }
 
   // ------------------------------------------------------------ cielo
@@ -138,15 +156,18 @@ export class Sistema {
 
   // ------------------------------------------------------------ cuerpos
   crearCuerpo(def, padre, esSol = false) {
-    const inst = def.modelo();
+    // el sol se crea ya; los demas empiezan vacios y su modelo llega con cargarModelo()
+    const inst = esSol ? this.solInst : { grupo: new THREE.Group(), actualizar() {} };
+    // en movil los planetas esperan como una esfera sencilla hasta que te acercas
+    if (!esSol && !padre && this.movil) {
+      this.matEspera ??= new THREE.MeshStandardMaterial({ color: '#77706a', roughness: 0.9, flatShading: true });
+      inst.grupo.add(new THREE.Mesh(new THREE.IcosahedronGeometry((def.radio || 1) * 0.6, 1), this.matEspera));
+    }
     const nodo = new THREE.Group();
     nodo.add(inst.grupo);
     this.escena.add(nodo);
-    inst.grupo.traverse((o) => {
-      if (!o.material) return;
-      for (const m of [].concat(o.material)) if ('envMapIntensity' in m) m.envMapIntensity = RELLENO;
-    });
-    const rec = { def, padre, inst, nodo, pos: new THREE.Vector3(), sats: [], esSol, radio: inst.radio || 1, yaw: null, escala: 1 };
+    this.prepararModelo(inst);
+    const rec = { def, padre, inst, nodo, pos: new THREE.Vector3(), sats: [], esSol, radio: def.radio || inst.radio || 1, yaw: null, escala: 1, cargando: esSol ? Promise.resolve() : null };
     if (!esSol) {
       rec.orb = new Orbita({ ...def.orbita, k: K_PLANETAS });
       const marco = new THREE.Group();
@@ -183,6 +204,41 @@ export class Sistema {
     // hasta donde llega el cuerpo con sus satelites (para encuadrar la sombra)
     rec.alcance = Math.max(rec.radio * 1.5, ...rec.sats.map((s) => s.orb.a * (1 + s.orb.e) + s.radio));
     return rec;
+  }
+
+  prepararModelo(inst) {
+    inst.grupo.traverse((o) => {
+      if (!o.material) return;
+      for (const m of [].concat(o.material)) if ('envMapIntensity' in m) m.envMapIntensity = RELLENO;
+    });
+  }
+
+  // importa el modulo del modelo la primera vez que hace falta y lo cambia por el hueco vacio
+  cargarModelo(rec) {
+    rec.cargando ??= Promise.resolve(rec.def.modelo()).then(async (inst) => {
+      this.prepararModelo(inst);
+      try { await this.renderer.compileAsync(inst.grupo, this.camara, this.escena); } catch { /* se compila al pintar */ }
+      rec.nodo.remove(rec.inst.grupo);
+      rec.nodo.add(inst.grupo);
+      rec.inst = inst;
+      if (this.foco && !this.movil) this.sombrasPara(this.foco);
+      // entra creciendo un poco, para que no aparezca de golpe
+      // (el modelo puede traer su propia escala: se respeta)
+      if (!this.quieto) { rec.escalaModelo = inst.grupo.scale.clone(); inst.grupo.scale.multiplyScalar(0.85); rec.entrada = 0; }
+    }).catch((err) => { console.error(err); rec.cargando = null; });
+    return rec.cargando;
+  }
+
+  // al arrancar: los planetas de uno en uno, del centro hacia fuera, cuando el navegador esta libre
+  cargarPlanetas() {
+    const cola = this.lista.filter((r) => !r.padre && !r.esSol).sort((a, b) => a.orb.a - b.orb.a);
+    const libre = window.requestIdleCallback || ((f) => setTimeout(f, 16));
+    const siguiente = () => {
+      const r = cola.shift();
+      if (!r) return;
+      this.cargarModelo(r).then(() => libre(siguiente, { timeout: 500 }));
+    };
+    libre(siguiente, { timeout: 500 });
   }
 
   crearEnlace(desde, hasta) {
@@ -225,6 +281,7 @@ export class Sistema {
   enfocar(id) {
     const rec = id === this.sol.def.id ? this.sol : this.mapa.get(id);
     if (!rec || rec === this.foco) return;
+    for (const r of [rec, ...rec.sats, ...(rec.padre ? [rec.padre, ...rec.padre.sats] : [])]) this.cargarModelo(r);
     this.foco = rec;
     this.empezarVuelo();
     this.sombrasPara(rec);
@@ -484,6 +541,7 @@ export class Sistema {
         r.pos.copy(r.padre.pos).addScaledVector(tmp, r.escala);
         r.marco.scale.setScalar(r.escala);
       } else {
+        if (this.movil && !r.cargando && this.camara.position.distanceTo(r.pos) < r.alcance * 12) this.cargarModelo(r);
         // vista general: cada planeta mas grande para que se lea; de cerca, su tamaño
         // de cerca todos vuelven a su tamaño real, asi los vecinos no se meten en el encuadre
         // el aumento depende de lo lejos que este la camara: de lejos se leen, al
@@ -499,6 +557,7 @@ export class Sistema {
       if (r.padre) {
         const cerca = this.camara.position.distanceTo(r.padre.pos) < r.padre.alcance * 9;
         r.nodo.visible = cerca;
+        if (cerca && !r.cargando) this.cargarModelo(r);
         r.etiqueta.dataset.lejos = cerca ? '' : '1';
       }
       // los que tienen cara (pantallas, cajas, libros) se giran despacio hacia la camara
@@ -514,6 +573,12 @@ export class Sistema {
     }
     for (const r of this.lista) {
       if (r.esSol) continue;
+      if (r.entrada !== undefined) {
+        // 0,85 -> 1 en ~350 ms con salida suave
+        r.entrada = Math.min(1, r.entrada + dt / 0.35);
+        r.inst.grupo.scale.copy(r.escalaModelo).multiplyScalar(0.85 + 0.15 * (1 - Math.pow(1 - r.entrada, 3)));
+        if (r.entrada === 1) delete r.entrada;
+      }
       ctx.padreMundo.copy(r.padre ? r.padre.pos : this.sol.pos);
       ctx.objetivo = r.enlace ? r.enlace.hasta.pos : null;
       r.inst.actualizar(this.tModelo, ctx);

@@ -344,6 +344,56 @@ body.leyendo .cabecera, body.leyendo .controles, body.leyendo .ayuda, body.leyen
   .codigo__texto pre { font-size: 12px; padding: 10px; }
 }
 
+/* ---------------------------------------------------------- pagina en lista (proyectos.html) */
+body.pagina { overflow: auto; }
+.pagina__cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--linea); }
+.pagina__cab a, .pagina__pie a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--verde); text-underline-offset: 3px; }
+.pagina__cab nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.pagina__cuerpo { max-width: 78ch; margin: 0 auto; padding: 40px 20px 80px; }
+.pagina__intro h1 { margin: 0; font: 600 clamp(34px, 6vw, 56px)/1.02 var(--titulo); letter-spacing: -0.025em; }
+.pagina__intro .prosa { margin-top: 22px; }
+.pagina__indice { margin: 48px 0 8px; padding: 22px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.pagina__indice:focus { outline: none; }
+.pagina__indice h2 { margin: 0 0 12px; font: 600 22px var(--titulo); }
+.pagina__indice ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 32px; }
+.pagina__indice li { margin: 0 0 6px; break-inside: avoid; color: var(--tinta-3); font-size: 14px; }
+.pagina__indice li::marker { color: var(--verde); }
+.pagina__indice a { color: var(--tinta); font-size: 16px; text-underline-offset: 3px; text-decoration-color: var(--linea); }
+.proyecto { padding-top: 48px; scroll-margin-top: 16px; }
+.proyecto h2 { margin: 0; font: 600 clamp(28px, 4vw, 40px)/1.1 var(--titulo); letter-spacing: -0.02em; }
+.proyecto .prosa { margin-top: 18px; }
+.entero { margin-top: 14px; border: 1px solid var(--linea); border-radius: 4px; padding: 0 16px; }
+.entero > summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font: 600 15px var(--titulo); color: var(--tinta); }
+.entero[open] > summary { border-bottom: 1px solid var(--linea); }
+.entero .prosa { padding-bottom: 18px; }
+.luna { margin-top: 20px; }
+.pagina__pie { max-width: 78ch; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--linea); color: var(--tinta-3); font-size: 14px; }
+
+/* ---------------------------------------------------------- portada: quien soy y contacto */
+.cabecera { pointer-events: none; max-width: min(520px, 46vw); }
+.cabecera a { pointer-events: auto; }
+.quien { margin: 10px 0 0 52px; color: var(--tinta-2); font: 400 14px/1.45 var(--texto); }
+.quien b { color: var(--tinta); font-weight: 700; }
+.contacto { margin: 8px 0 0 52px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.contacto a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 32px; color: var(--tinta); font: 500 14px var(--titulo); text-decoration: underline; text-decoration-color: var(--verde); text-underline-offset: 4px; }
+.controles { display: flex; gap: 8px; }
+body.con-panel .quien, body.con-panel .contacto { visibility: hidden; }
+
+/* ---------------------------------------------------------- portada en lista */
+.lista { position: fixed; inset: 0; z-index: 6; overflow-y: auto; background: var(--espacio); padding: 150px 20px 80px; }
+.lista[hidden] { display: none; }
+.lista__dentro { max-width: 78ch; margin: 0 auto; }
+.lista h2 { margin: 0 0 18px; font: 600 26px var(--titulo); }
+.lista ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lista li { padding: 18px 0; border-top: 1px solid var(--linea); }
+.lista h3 { margin: 0; font: 600 21px/1.2 var(--titulo); }
+.lista .meta { margin-top: 4px; font-size: 14px; }
+.lista p { margin: 8px 0 0; color: var(--tinta-2); }
+.lista .acciones { margin-top: 12px; }
+.lista .sats { margin-top: 6px; font-size: 14px; color: var(--tinta-3); }
+.lista .sats button { background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--tinta-2); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--linea); text-underline-offset: 3px; }
+body.en-lista #lienzo, body.en-lista .capa-etiquetas, body.en-lista .ayuda, body.en-lista #pausa { display: none; }
+
 /* ---------------------------------------------------------- sin 3D */
 .indice-plano { position: fixed; left: 24px; top: 96px; bottom: 24px; width: min(360px, 40vw); overflow: auto; z-index: 6; }
 .indice-plano ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -352,7 +402,11 @@ body.leyendo .cabecera, body.leyendo .controles, body.leyendo .ayuda, body.leyen
 
 /* ---------------------------------------------------------- movil */
 @media (max-width: 760px) {
-  .cabecera { left: 16px; top: 14px; }
+  .cabecera { left: 16px; top: 14px; max-width: calc(100vw - 32px); }
+  .quien { margin-left: 0; font-size: 13px; }
+  .contacto { margin-left: 0; }
+  .controles { flex-direction: row-reverse; }
+  .lista { padding-top: 170px; }
   .marca { font-size: 18px; }
   .marca img { width: 32px; }
   .autor { margin-left: 44px; font-size: 13px; }
