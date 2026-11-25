@@ -5,29 +5,37 @@ tipo: Juego
 tec: Python → Lua → LÖVE
 ---
 
-Un simulador 2D de empresa espacial: se siente sólido como SFS, se planifica como KSP y en su versión completa se convierte en un sandbox de gestión.
+Un simulador 2D de empresa espacial: que se sienta sólido como Spaceflight Simulator, que se planifique como Kerbal Space Program y que, en su versión completa, se convierta en un sandbox de gestión con colonias. Está en fase 0: todo lo que hay es diseño, todavía sin código.
 
 ```datos
-Fase: 0: diseño. Sin código aún
-Regla: Diseña para el futuro, no implementes el futuro
-Siempre: 2D. Nada de Unity
+Fase: 0, diseño; sin código todavía
+Regla: diseña para el futuro, no implementes el futuro
+Siempre: 2D, nada de Unity
+Documentos: vision.md, checklist.md, futuro.md e inspiracion.md
 ```
 
-## Arquitectura decidida
+## La física, decidida antes de programar
 
-- Coordenadas jerárquicas relativas al cuerpo padre: evita el "Kraken" de precisión de KSP sin origen flotante.
-- Esferas de influencia por la fórmula de Laplace, patched conics y re-parenting al cruzar una SOI.
-- La nave es una lista de objetos Pieza: un sólido rígido con la masa agregada.
-- Velocity Verlet para el corte vertical; órbitas keplerianas on-rails más adelante.
+- Coordenadas jerárquicas: cada objeto guarda su posición relativa al cuerpo que orbita. Así se evita el "Kraken" de KSP (los errores de precisión de coma flotante lejos del origen) sin tener que mover el origen del mundo.
+- Esferas de influencia calculadas con la fórmula de Laplace y órbitas por cónicas encadenadas (patched conics). Al cruzar una esfera de influencia, la nave cambia de cuerpo padre.
+- La nave es una lista de objetos `Pieza` que se comporta como un único sólido rígido con la masa sumada.
+- Velocity Verlet como integrador del primer corte vertical (la primera versión jugable). Más adelante, órbitas keplerianas "sobre raíles" cuando la nave no acelera.
 
-## Plan
+## El plan por fases
 
-Fase 0 de diseño → fase 1, física en Python con TDD (pytest + matplotlib) → fase 2, a Lua con busted → fase 3, LÖVE2D. El primer test: la energía se conserva al cruzar una SOI.
+| Fase | Qué |
+|---|---|
+| 0 | diseño |
+| 1 | la física en Python con TDD (pytest y matplotlib para dibujar las órbitas) |
+| 2 | pasarla a Lua con tests en busted |
+| 3 | el juego en LÖVE |
 
-## Diseño (noviembre de 2026)
+El primer test que quiero escribir: que la energía se conserva al cruzar una esfera de influencia.
 
-Cohetes técnicos (TWR, Max Q, Isp, staging, cofia), cadencia de lanzamientos y ventanas, estaciones módulo a módulo, economía tipo SpaceX, una capa de I+D con banco de pruebas que estrecha la fiabilidad, registro automático estilo Cronolife, automatización de rutas y especialización de estaciones.
+## Qué quiere ser
 
-## Archivos
+Cohetes con su técnica de verdad (TWR, Max Q, Isp, etapas, cofia), cadencia de lanzamientos y ventanas, estaciones montadas módulo a módulo y luego especializadas, una economía tipo SpaceX y una capa de I+D con banco de pruebas que va estrechando la fiabilidad de las piezas. De Cronolife hereda el registro automático de misiones. Y para las colonias, dos caminos abiertos: una gestión desde arriba tipo Rimworld o Prison Architect, o una vista lateral tipo The Blockheads u Oxygen Not Included.
 
-docs/vision.md, checklist.md (lista maestra con etiquetas de tiempo e impacto), futuro.md e inspiracion.md (investigación de KSP, SFS, Orbiter y Principia). Relacionado: Planetcraft, en Godot 4.6, con sprites de piezas de cohete y un planeta, sin lógica todavía.
+## Documentos
+
+`vision.md`, `checklist.md` (la lista maestra, con etiquetas de tiempo e impacto), `futuro.md` e `inspiracion.md`, con lo que investigué de KSP, Spaceflight Simulator, Orbiter y Principia. Relacionado: Planetcraft, una prueba en Godot 4.6 con sprites de piezas de cohete y un planeta, sin lógica todavía.

@@ -5,22 +5,29 @@ tipo: Hardware
 tec: ESP32 · OLED · impresión 3D
 ---
 
-Un reproductor MP3 tipo llavero con forma de mini consola portátil, que está fabricando como regalo.
+Un reproductor MP3 tipo llavero con forma de mini consola portátil, que estoy fabricando como regalo. Además de música lleva minijuegos.
 
 ```datos
 Placa: ESP32 WROOM-32
 Pantalla: OLED de 1,3" por I2C
-Carcasa: Impresa en 3D
-Audio: Jack y Bluetooth
-Canciones: microSD, cargadas por WiFi
+Carcasa: impresa en 3D
+Audio: salida jack y Bluetooth
+Canciones: en una microSD, cargadas por WiFi
+Estado: v1 con 7 juegos, falta probarla en el ESP32
 ```
 
 ## Qué lleva
 
-- La parte del MP3 la programa él.
-- Minijuegos: solitario y juegos de cartas con los sprites montados por capas (fondo + palo + número en vez de 52 imágenes), un runner, plataformas de unos 10 niveles y hundir la flota.
-- Varios estilos de menú, una mascota escuchando en la pantalla de música y su logo al arrancar.
+La parte del MP3 la programo yo. Alrededor hay varios estilos de menú, una mascota que escucha en la pantalla de música y mi logo al arrancar.
 
-## Estado
+Los juegos: solitario y otros de cartas, un runner, plataformas con unos 10 niveles y hundir la flota.
 
-v1 con 7 juegos. Falta probarlo en el ESP32.
+## Cartas por capas
+
+Las cartas no son 52 imágenes: cada una se monta al dibujarla con tres capas, el fondo, el palo y el número.
+
+## Lo que falta
+
+Probar la v1 en el ESP32 de verdad.
+
+[[hueco: fotos de la carcasa o de la pantalla]]

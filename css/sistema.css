@@ -259,6 +259,10 @@ body.leyendo .cabecera, body.leyendo .controles, body.leyendo .ayuda, body.leyen
 .prosa td { font-variant-numeric: tabular-nums; }
 .prosa img { max-width: 100%; height: auto; border-radius: 4px; }
 .prosa .enlaces { margin: 0 0 24px; }
+.prosa details { margin: 0 0 18px; border: 1px solid var(--linea); border-radius: 4px; padding: 0 16px; }
+.prosa summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 500 15px var(--titulo); color: var(--tinta); }
+.prosa details[open] summary { border-bottom: 1px solid var(--linea); margin-bottom: 14px; }
+.prosa .cangrejos { font-size: 14px; line-height: 1.8; color: var(--tinta-3); }
 
 @media (max-width: 900px) {
   .lectura__cuerpo { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 72px; gap: 0; }

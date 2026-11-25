@@ -18,7 +18,7 @@ import * as sat from '../modelos/satelites.js';
 
 export const SOL = {
   id: 'sobre-mi', nombre: 'Javier Meneses Perez', modelo: () => sol.crear(),
-  estado: 'Sobre mí',
+  estado: 'Estudiante de DAM',
 };
 
 // oculto: true deja el cuerpo fuera de la web sin borrar su modelo
@@ -26,7 +26,7 @@ const TODOS = [
   {
     id: 'olp', mira: true, nombre: 'One Last Pack', modelo: () => olp.crear(),
     orbita: { a: 22.6, e: 0.03, i: 0.02, nodo: 0.4, peri: 0.3 },
-    estado: 'En marcha · v0.11.1',
+    estado: 'En marcha · v0.11.3',
     satelites: [
       { id: 'olp-mercado', mira: true, nombre: 'Mercado', modelo: () => sat.mercado(), orbita: { a: 4.5, e: 0.05, i: 0.3, periodo: 34 } },
       { id: 'olp-bichos', mira: true, nombre: 'Bichos procedurales', modelo: () => sat.bichos(), orbita: { a: 5.75, e: 0.04, i: -0.25, periodo: 46, fase: 2 } },
@@ -47,7 +47,7 @@ const TODOS = [
   {
     id: 'croquetium', mira: true, nombre: 'Croquetium-16', modelo: () => croquetium.crear(),
     orbita: { a: 41.9, e: 0.04, i: 0.04, nodo: 2.3, peri: 1.1 },
-    estado: 'En diseño',
+    estado: 'CPU completa en simulación · siguiente: chips 74HC',
     satelites: [
       { id: 'cq-alu', nombre: 'ALU de 32 operaciones', modelo: () => sat.alu(), orbita: { a: 4.5, e: 0.03, i: 0.4, periodo: 38 } },
       { id: 'croquetos', mira: true, nombre: 'CroquetOS', modelo: () => sat.croquetos(), orbita: { a: 6.12, e: 0.05, i: -0.2, periodo: 52, fase: 2.5 },
@@ -98,7 +98,7 @@ const TODOS = [
   {
     id: 'rubik', nombre: 'Cubo de Rubik', modelo: () => rubik.crear(),
     orbita: { a: 90.3, e: 0.04, i: -0.06, nodo: 0.9, peri: 4.1 },
-    estado: 'En marcha',
+    estado: 'Programa terminado (v1.0) · resolvedor en marcha',
   },
   {
     id: 'pentominos', mira: true, oculto: true, nombre: 'Pentóminos', modelo: () => pentominos.crear(),
@@ -113,7 +113,7 @@ const TODOS = [
   {
     id: 'alfil', nombre: 'ALFIL TCG', modelo: () => alfil.crear(),
     orbita: { a: 124.7, e: 0.06, i: 0.12, nodo: 3.6, peri: 5.0 },
-    estado: 'En diseño · olvidado',
+    estado: 'En diseño · parado',
   },
   {
     id: 'coleccion', mira: true, oculto: true, nombre: 'Colección One Piece', modelo: () => cofre.crear(),
@@ -134,7 +134,7 @@ const TODOS = [
   {
     id: 'solitario', nombre: 'Solitario en terminal', modelo: () => cometas.crearSolitario(), cometa: true,
     orbita: { a: 66.6, e: 0.6, i: 0.22, nodo: 5.4, peri: 1.6, fase: 1.4 },
-    estado: 'Cerrado',
+    estado: 'Terminado · v1.0',
   },
 ];
 
