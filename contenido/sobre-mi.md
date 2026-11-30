@@ -6,6 +6,7 @@ tec: Python · Lua · Java · Kotlin · JavaScript · SQL
 enlace: javier05menesesperez@gmail.com | mailto:javier05menesesperez@gmail.com
 enlace: GitHub · LaCroquetona | https://github.com/LaCroquetona
 enlace: LinkedIn | https://www.linkedin.com/in/javier-meneses-perez
+enlace: Descargar el CV (PDF) | assets/cv/CV_Javier_Meneses_Perez.pdf
 ---
 
 Soy Javier Meneses Perez, estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga y busco empresa para las prácticas. Hago juegos, un ordenador de 16 bits con chips de lógica, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo. Este sistema solar es mi taller: cada planeta es un proyecto y su tamaño es lo grande que es.

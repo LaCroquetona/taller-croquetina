@@ -212,12 +212,13 @@ ${objetos}
 }
 
 // ---------------------------------------------------------- piezas comunes
+const ORBITA_MINI = `<svg class="orbita-mini" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="16" cy="16" r="4.5" fill="#ffd27a"/><g transform="translate(16 16) scale(1 .46)"><g class="orbita-mini__giro"><circle cx="13" cy="0" r="4.6" fill="#ff8a5c"/></g></g></svg>`;
 const cabecera = (actual) => `<header class="barra">
   <a class="marca" href="index.html"><img src="assets/tex/logo.png" alt="" width="40" height="24">Taller Croquetiña</a>
   <nav aria-label="Secciones">
     <a href="index.html#catalogo"${actual === 'catalogo' ? ' aria-current="page"' : ''}>Catálogo</a>
     <a href="${sol.pagina}"${actual === 'sobre-mi' ? ' aria-current="page"' : ''}>Sobre mí</a>
-    <a class="tres-d" href="3d.html">Ver en 3D</a>
+    <a class="tres-d" href="3d.html">${ORBITA_MINI}<span>Ver en 3D</span></a>
   </nav>
 </header>`;
 const pie = `<footer class="pie">
@@ -245,7 +246,7 @@ ${scripts}
 `;
 }
 const primeraFrase = (t) => {
-  const f = t.split('\n\n')[0].split(/(?<=[.:])\s/)[0];
+  const f = t.split('\n\n')[0].split(/(?<=\.)\s/)[0];
   return f.length > 170 ? f.slice(0, 168).replace(/\s\S*$/, '') + '...' : f;
 };
 const estadoHtml = (e) => { const [a, ...b] = trozos(e); return `${esc(a)}${b.length ? `<span>${esc(b.join(', '))}</span>` : ''}`; };
@@ -258,6 +259,14 @@ const fila = (c) => `<tr class="fila" data-id="${c.id}" style="--propio:${c.colo
   <td class="peq">${estadoHtml(c.meta.estado)}</td>
   <td class="peq">${esc(trozos(c.meta.tec).join(', '))}</td>
 </tr>`;
+const filaLuna = (p, l) => `<tr class="fila fila--luna" data-padre="${p.id}" style="--propio:${p.color}">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>${esc(l.desig)}</td>
+  <td class="obj"><a href="${p.pagina}#${l.id}">${esc(l.meta.nombre)}</a><p>${enLinea.parseInline(huecos(primeraFrase(l.resumen)))}</p></td>
+  <td class="peq">${l.meta.tipo ? esc(trozos(l.meta.tipo).join(', ')) : `Luna de ${esc(p.meta.nombre)}`}</td>
+  <td class="peq">${l.meta.estado ? estadoHtml(l.meta.estado) : ''}</td>
+  <td class="peq">${esc(trozos(l.meta.tec).join(', '))}</td>
+</tr>`;
+const conLunas = (c) => fila(c) + c.lunas.map((l) => '\n' + filaLuna(c, l)).join('');
 const fichas = Object.fromEntries([sol, ...principales].map((c) => [c.id, {
   desig: c.desig, nombre: c.meta.nombre, pagina: c.pagina, color: c.color,
   tipo: trozos(c.meta.tipo).join(', '), estado: trozos(c.meta.estado).join(', '),
@@ -266,15 +275,43 @@ const fichas = Object.fromEntries([sol, ...principales].map((c) => [c.id, {
   x: c.x ?? CX, y: c.y ?? CY,
 }]));
 
+function seccion(md, titulo) {
+  const i = md.indexOf(`## ${titulo}\n`);
+  if (i < 0) return '';
+  const resto = md.slice(i + titulo.length + 4);
+  const fin = resto.search(/^## /m);
+  return (fin < 0 ? resto : resto.slice(0, fin)).trim();
+}
+const tecnologias = seccion(sol.resto, 'Tecnologías').split('\n').filter((l) => /^\|/.test(l) && !/^\|\s*-/.test(l)).slice(1)
+  .map((l) => l.split('|').slice(1, -1).map((x) => x.trim()));
+const cv = sol.meta.enlaces.find(([t]) => /CV/.test(t))?.[1];
 const soloSol = sol.resumen.split('\n\n')[0].replace(/ Este sistema solar es mi taller[^.]*\./, '');
 const portada = pagina({
   titulo: 'Taller Croquetiña, el catálogo de Javier Meneses Perez',
   descripcion: 'Portfolio de Javier Meneses Perez, estudiante de DAM: juegos, un ordenador TTL de 16 bits y herramientas propias, cada uno con cómo funciona por dentro y su código.',
   cuerpo: `${cabecera('catalogo')}
 <main id="contenido">
-  <section class="intro">
-    <h1>El catálogo del taller</h1>
-    <p>Soy Javier Meneses Perez, estudiante de DAM en Málaga. Cada objeto marcado en la placa es algo que he construido; su entrada cuenta cómo funciona por dentro y, si tiene, enseña el código.</p>
+  <section class="presentacion" aria-labelledby="t-quien">
+    <div class="presentacion__quien">
+      <h1 id="t-quien">Javier Meneses Perez</h1>
+      <p class="presentacion__rol">Estudiante de DAM en Málaga. Busco empresa para las prácticas.</p>
+      <p>${enLinea.parseInline(soloSol.replace(/^Soy Javier Meneses Perez, estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga y busco empresa para las prácticas\. /, ''))}</p>
+      <p>${enLinea.parseInline(seccion(sol.resto, 'Lo que me interesa'))} ${enLinea.parseInline(seccion(sol.resto, 'Ahora mismo aprendiendo').replace(/^Cómo/, 'Ahora aprendo cómo'))}</p>
+      <p class="acciones">
+        <a class="accion accion--fuerte" href="mailto:javier05menesesperez@gmail.com?subject=Contacto%20desde%20el%20Taller">Escríbeme</a>
+        ${cv ? `<a class="accion" href="${cv}" download>Descargar el CV</a>` : ''}
+        <a class="accion" href="https://www.linkedin.com/in/javier-meneses-perez" rel="noopener">LinkedIn</a>
+        <a class="accion" href="https://github.com/LaCroquetona" rel="noopener">GitHub</a>
+      </p>
+    </div>
+    <dl class="presentacion__tec" aria-label="Tecnologías">
+      ${tecnologias.map(([q, c]) => `<dt>${esc(q)}</dt><dd>${enLinea.parseInline(c)}</dd>`).join('')}
+      <dt>Formación</dt><dd>CFGS DAM en MEDAC Málaga; inglés B2, con 9 meses en Irlanda; <a href="${sol.pagina}#certificados">5 certificados</a></dd>
+    </dl>
+  </section>
+  <section class="intro" aria-labelledby="t-cat-placa">
+    <h2 id="t-cat-placa">El catálogo del taller</h2>
+    <p>Cada objeto marcado en la placa es algo que he construido. Pulsa uno para ampliarlo; su entrada cuenta cómo funciona por dentro y, si tiene, enseña el código.</p>
   </section>
   <figure class="placa" id="placa">
     <div class="placa__marco">
@@ -286,35 +323,22 @@ const portada = pagina({
       </div>
       <aside class="ficha-flotante" id="ficha-flotante" aria-live="polite" hidden></aside>
     </div>
+    <a class="placa__3d" href="3d.html">${ORBITA_MINI}<span>Ver el sistema en 3D</span></a>
     <figcaption><span><b>Placa I.</b> El taller en oblicuo. El tamaño de cada objeto es lo grande que es el proyecto; los cometas son lo personal.</span><span class="placa__ayuda">Pulsa un objeto para ampliarlo. Arrastra para moverte.</span></figcaption>
   </figure>
   <section class="catalogo" id="catalogo" aria-labelledby="t-cat">
     <h2 id="t-cat">Catálogo</h2>
-    <p>Los planetas, del más cercano al sol al más lejano, y después los cometas.</p>
+    <p>Los planetas, del más cercano al sol al más lejano, cada uno con sus lunas debajo: las partes que tienen vida propia. Al final, los cometas.</p>
     <table class="tabla">
       <thead><tr><th scope="col">Nº</th><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Estado</th><th scope="col">Tecnologías</th></tr></thead>
       <tbody>
-${planetas.map(fila).join('\n')}
+${planetas.map(conLunas).join('\n')}
 <tr class="separa"><td colspan="5">Cometas</td></tr>
-${cometas.map(fila).join('\n')}
+${cometas.map(conLunas).join('\n')}
       </tbody>
     </table>
   </section>
-  <section class="sobre" aria-labelledby="t-sobre" style="--propio:${sol.color}">
-    <div>
-      <h2 id="t-sobre">El sol: sobre mí</h2>
-      <p>${enLinea.parseInline(soloSol)}</p>
-      <p>Busco empresa para las prácticas del ciclo, sobre todo de hardware, programación o videojuegos.</p>
-      <p><a href="${sol.pagina}">Leer la entrada completa</a>, con formación, certificados y tecnologías.</p>
-    </div>
-    <dl>
-      <dt>Estudios</dt><dd>CFGS DAM, MEDAC Málaga</dd>
-      <dt>Idiomas</dt><dd>Inglés B2, 9 meses en Irlanda</dd>
-      <dt>Correo</dt><dd><a href="mailto:javier05menesesperez@gmail.com">javier05menesesperez@gmail.com</a></dd>
-      <dt>GitHub</dt><dd><a href="https://github.com/LaCroquetona" rel="noopener">LaCroquetona</a></dd>
-      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/javier-meneses-perez" rel="noopener">javier-meneses-perez</a></dd>
-    </dl>
-  </section>
+  <p class="ver-sobre"><a href="${sol.pagina}">Sobre mí entero</a>: cómo trabajo, formación, certificados y lo que hago fuera de la pantalla.</p>
 </main>
 ${pie}`,
   scripts: `<script type="application/json" id="fichas">${JSON.stringify(fichas).replace(/</g, '\\u003c')}</script>

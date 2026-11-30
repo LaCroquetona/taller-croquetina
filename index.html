@@ -16,13 +16,31 @@
   <nav aria-label="Secciones">
     <a href="index.html#catalogo" aria-current="page">Catálogo</a>
     <a href="catalogo/sobre-mi.html">Sobre mí</a>
-    <a class="tres-d" href="3d.html">Ver en 3D</a>
+    <a class="tres-d" href="3d.html"><svg class="orbita-mini" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="16" cy="16" r="4.5" fill="#ffd27a"/><g transform="translate(16 16) scale(1 .46)"><g class="orbita-mini__giro"><circle cx="13" cy="0" r="4.6" fill="#ff8a5c"/></g></g></svg><span>Ver en 3D</span></a>
   </nav>
 </header>
 <main id="contenido">
-  <section class="intro">
-    <h1>El catálogo del taller</h1>
-    <p>Soy Javier Meneses Perez, estudiante de DAM en Málaga. Cada objeto marcado en la placa es algo que he construido; su entrada cuenta cómo funciona por dentro y, si tiene, enseña el código.</p>
+  <section class="presentacion" aria-labelledby="t-quien">
+    <div class="presentacion__quien">
+      <h1 id="t-quien">Javier Meneses Perez</h1>
+      <p class="presentacion__rol">Estudiante de DAM en Málaga. Busco empresa para las prácticas.</p>
+      <p>Hago juegos, un ordenador de 16 bits con chips de lógica, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo.</p>
+      <p>Empresas donde se invente y se construya: hardware, programación y videojuegos. Ahora aprendo cómo funciona un sistema operativo por dentro, para darle uno al Croquetium-16, y cómo pasar su CPU de la simulación a chips 74HC de verdad.</p>
+      <p class="acciones">
+        <a class="accion accion--fuerte" href="mailto:javier05menesesperez@gmail.com?subject=Contacto%20desde%20el%20Taller">Escríbeme</a>
+        <a class="accion" href="assets/cv/CV_Javier_Meneses_Perez.pdf" download>Descargar el CV</a>
+        <a class="accion" href="https://www.linkedin.com/in/javier-meneses-perez" rel="noopener">LinkedIn</a>
+        <a class="accion" href="https://github.com/LaCroquetona" rel="noopener">GitHub</a>
+      </p>
+    </div>
+    <dl class="presentacion__tec" aria-label="Tecnologías">
+      <dt>Lenguajes</dt><dd>Python, Lua, Java, Kotlin, JavaScript, C y C++ (base)</dd><dt>Frontend y marcas</dt><dd>HTML, CSS, XML, React</dd><dt>Backend</dt><dd>Spring Boot, Node.js</dd><dt>Bases de datos</dt><dd>SQL y PL/SQL con Oracle y MySQL, Firebase (Realtime Database y Firestore), MongoDB</dd><dt>Móvil</dt><dd>Android Studio, con Java y XML</dd><dt>Juegos</dt><dd>LÖVE (One Last Pack, CroquetOS) y TIC-80 PRO (Bitlatro)</dd><dt>Hardware</dt><dd>lógica 74HC, EEPROM y SRAM simuladas en Digital, Logisim y Deeds; ESP32, Arduino, Raspberry Pi, NFC, impresora 3D</dd><dt>Herramientas y gestión</dt><dd>Git y GitHub (con Actions), VS Code, Odoo, Notion, luacheck, Scrum, Jira, Trello, UML</dd>
+      <dt>Formación</dt><dd>CFGS DAM en MEDAC Málaga; inglés B2, con 9 meses en Irlanda; <a href="catalogo/sobre-mi.html#certificados">5 certificados</a></dd>
+    </dl>
+  </section>
+  <section class="intro" aria-labelledby="t-cat-placa">
+    <h2 id="t-cat-placa">El catálogo del taller</h2>
+    <p>Cada objeto marcado en la placa es algo que he construido. Pulsa uno para ampliarlo; su entrada cuenta cómo funciona por dentro y, si tiene, enseña el código.</p>
   </section>
   <figure class="placa" id="placa">
     <div class="placa__marco">
@@ -69,11 +87,12 @@
       </div>
       <aside class="ficha-flotante" id="ficha-flotante" aria-live="polite" hidden></aside>
     </div>
+    <a class="placa__3d" href="3d.html"><svg class="orbita-mini" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="16" cy="16" r="4.5" fill="#ffd27a"/><g transform="translate(16 16) scale(1 .46)"><g class="orbita-mini__giro"><circle cx="13" cy="0" r="4.6" fill="#ff8a5c"/></g></g></svg><span>Ver el sistema en 3D</span></a>
     <figcaption><span><b>Placa I.</b> El taller en oblicuo. El tamaño de cada objeto es lo grande que es el proyecto; los cometas son lo personal.</span><span class="placa__ayuda">Pulsa un objeto para ampliarlo. Arrastra para moverte.</span></figcaption>
   </figure>
   <section class="catalogo" id="catalogo" aria-labelledby="t-cat">
     <h2 id="t-cat">Catálogo</h2>
-    <p>Los planetas, del más cercano al sol al más lejano, y después los cometas.</p>
+    <p>Los planetas, del más cercano al sol al más lejano, cada uno con sus lunas debajo: las partes que tienen vida propia. Al final, los cometas.</p>
     <table class="tabla">
       <thead><tr><th scope="col">Nº</th><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Estado</th><th scope="col">Tecnologías</th></tr></thead>
       <tbody>
@@ -84,12 +103,61 @@
   <td class="peq">En marcha<span>v0.11.3</span></td>
   <td class="peq">Lua, LÖVE 11.5</td>
 </tr>
+<tr class="fila fila--luna" data-padre="olp" style="--propio:#c8423a">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 1a</td>
+  <td class="obj"><a href="catalogo/olp.html#olp-mercado">Mercado</a><p>El mercado tiene memoria: cada carta persigue un precio objetivo y todo se calcula en logaritmos.</p></td>
+  <td class="peq">Luna de One Last Pack</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="olp" style="--propio:#c8423a">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 1b</td>
+  <td class="obj"><a href="catalogo/olp.html#olp-bichos">Bichos procedurales</a><p>Cada carta lleva un bicho simétrico, como los space invaders, sacado de una semilla.</p></td>
+  <td class="peq">Luna de One Last Pack</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="olp" style="--propio:#c8423a">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 1c</td>
+  <td class="obj"><a href="catalogo/olp.html#olp-carta">Shader de carta</a><p>Las cartas se inclinan en 3D con un shader GLSL dentro de carta.lua.</p></td>
+  <td class="peq">Luna de One Last Pack</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="olp" style="--propio:#c8423a">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 1d</td>
+  <td class="obj"><a href="catalogo/olp.html#olp-arnes">Arnés de pruebas</a><p>Un arnés que juega solo en una pantalla virtual.</p></td>
+  <td class="peq">Luna de One Last Pack</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="olp" style="--propio:#c8423a">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 1e</td>
+  <td class="obj"><a href="catalogo/olp.html#olp-bots">Bots de economía</a><p>Bots que juegan 240 días con varias estrategias para medir la economía.</p></td>
+  <td class="peq">Luna de One Last Pack</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
 <tr class="fila" data-id="bitlatro" style="--propio:#3a7bd5">
   <td class="n"><i class="chip" aria-hidden="true"></i>TC 2</td>
   <td class="obj"><a href="catalogo/bitlatro.html">Bitlatro</a><p>Una versión compacta y fiel de Balatro para la consola fantasía TIC-80, escrita en Python.</p></td>
   <td class="peq">Juego (fan)</td>
   <td class="peq">Publicado<span>v0.5.1</span></td>
   <td class="peq">Python, TIC-80 PRO</td>
+</tr>
+<tr class="fila fila--luna" data-padre="bitlatro" style="--propio:#3a7bd5">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 2a</td>
+  <td class="obj"><a href="catalogo/bitlatro.html#bit-puntos">Motor de puntuación</a><p>Al jugar una mano, la puntuación se descompone en una cola de eventos que se reproducen uno a uno a 60 fps.</p></td>
+  <td class="peq">Luna de Bitlatro</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="bitlatro" style="--propio:#3a7bd5">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 2b</td>
+  <td class="obj"><a href="catalogo/bitlatro.html#bit-ojo">Ojo de Dios</a><p>Mi arnés de pruebas para Bitlatro: ejecuta el juego fuera de TIC-80 imitando su API.</p></td>
+  <td class="peq">Luna de Bitlatro</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
 </tr>
 <tr class="fila" data-id="croquetium" style="--propio:#3f9b4c">
   <td class="n"><i class="chip" aria-hidden="true"></i>TC 3</td>
@@ -98,12 +166,40 @@
   <td class="peq">CPU completa en simulación<span>siguiente: chips 74HC</span></td>
   <td class="peq">Lógica 74HC, Digital, Python</td>
 </tr>
+<tr class="fila fila--luna" data-padre="croquetium" style="--propio:#3f9b4c">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 3a</td>
+  <td class="obj"><a href="catalogo/croquetium.html#cq-alu">ALU de 32 operaciones</a><p>La ALU de Croquetium-16: 16 bits y 32 operaciones.</p></td>
+  <td class="peq">Luna de Croquetium-16</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="croquetium" style="--propio:#3f9b4c">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 3b</td>
+  <td class="obj"><a href="catalogo/croquetium.html#croquetos">CroquetOS</a><p>Mi presentación de marca personal para una práctica de DAM, hecha como un sistema operativo de escritorio en vez de con diapositivas: el escritorio que tendría el...</p></td>
+  <td class="peq">Presentación interactiva</td>
+  <td class="peq">Terminado<span>v1.0</span></td>
+  <td class="peq">Lua, LÖVE 11</td>
+</tr>
 <tr class="fila" data-id="cronolife" style="--propio:#c4973f">
   <td class="n"><i class="chip" aria-hidden="true"></i>TC 4</td>
-  <td class="obj"><a href="catalogo/cronolife.html">Cronolife</a><p>Una agencia espacial privada que me he inventado, jugada en Spaceflight Simulator 1.6 y documentada entera en Notion como si fuera real:</p></td>
+  <td class="obj"><a href="catalogo/cronolife.html">Cronolife</a><p>Una agencia espacial privada que me he inventado, jugada en Spaceflight Simulator 1.6 y documentada entera en Notion como si fuera real: vehículos con su ficha...</p></td>
   <td class="peq">Simulación narrativa</td>
   <td class="peq">En marcha<span>era Fundacional</span></td>
   <td class="peq">Spaceflight Simulator 1.6, Notion</td>
+</tr>
+<tr class="fila fila--luna" data-padre="cronolife" style="--propio:#c4973f">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 4a</td>
+  <td class="obj"><a href="catalogo/cronolife.html#pulsor">Pulsor</a><p>Los satélites de las primeras capas de OrbiNet, la red de comunicaciones de Cronolife.</p></td>
+  <td class="peq">Luna de Cronolife</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="cronolife" style="--propio:#c4973f">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 4b</td>
+  <td class="obj"><a href="catalogo/cronolife.html#polaris">Polaris</a><p>Polaris-1.0, el satélite del Segundo Orbital de OrbiNet: hará de repetidor entre el Primer Orbital y las capas de arriba.</p></td>
+  <td class="peq">Luna de Cronolife</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
 </tr>
 <tr class="fila" data-id="mp3" style="--propio:#d6455e">
   <td class="n"><i class="chip" aria-hidden="true"></i>TC 5</td>
@@ -114,10 +210,52 @@
 </tr>
 <tr class="fila" data-id="colony" style="--propio:#3aa6c9">
   <td class="n"><i class="chip" aria-hidden="true"></i>TC 6</td>
-  <td class="obj"><a href="catalogo/colony.html">Colony-Craft</a><p>Un simulador 2D de empresa espacial:</p></td>
+  <td class="obj"><a href="catalogo/colony.html">Colony-Craft</a><p>Un simulador 2D de empresa espacial: que se sienta sólido como Spaceflight Simulator, que se planifique como Kerbal Space Program y que, en su versión completa, se...</p></td>
   <td class="peq">Juego</td>
   <td class="peq">En diseño<span>fase 0</span></td>
   <td class="peq">Python → Lua → LÖVE</td>
+</tr>
+<tr class="fila fila--luna" data-padre="colony" style="--propio:#3aa6c9">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 6a</td>
+  <td class="obj"><a href="catalogo/colony.html#colony-enlace">Enlace con Cronolife</a><p>Colony-Craft hereda de Cronolife la idea del registro: el diseño prevé un registro automático de misiones al estilo de la agencia.</p></td>
+  <td class="peq">Luna de Colony-Craft</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="colony" style="--propio:#3aa6c9">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 6b</td>
+  <td class="obj"><a href="catalogo/colony.html#cc-estaciones">Estaciones</a><p>Estaciones montadas módulo a módulo, y más adelante especializadas.</p></td>
+  <td class="peq">Luna de Colony-Craft</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="colony" style="--propio:#3aa6c9">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 6c</td>
+  <td class="obj"><a href="catalogo/colony.html#cc-colonias">Colonias</a><p>En su versión completa el juego se convierte en un sandbox de gestión con colonias, al estilo de Rimworld o Prison Architect.</p></td>
+  <td class="peq">Luna de Colony-Craft</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="colony" style="--propio:#3aa6c9">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 6d</td>
+  <td class="obj"><a href="catalogo/colony.html#cc-lateral">Vista lateral</a><p>La otra forma de llevar las colonias: una vista lateral tipo The Blockheads u Oxygen Not Included.</p></td>
+  <td class="peq">Luna de Colony-Craft</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="colony" style="--propio:#3aa6c9">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 6e</td>
+  <td class="obj"><a href="catalogo/colony.html#cc-pruebas">Banco de pruebas</a><p>Una capa de I+D con banco de pruebas que va estrechando la fiabilidad de las piezas.</p></td>
+  <td class="peq">Luna de Colony-Craft</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
+</tr>
+<tr class="fila fila--luna" data-padre="colony" style="--propio:#3aa6c9">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 6f</td>
+  <td class="obj"><a href="catalogo/colony.html#cc-rutas">Rutas automáticas</a><p>Automatización de rutas, con cadencia de lanzamientos y ventanas.</p></td>
+  <td class="peq">Luna de Colony-Craft</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
 </tr>
 <tr class="fila" data-id="argos" style="--propio:#9a6235">
   <td class="n"><i class="chip" aria-hidden="true"></i>TC 7</td>
@@ -125,6 +263,13 @@
   <td class="peq">Hardware y visión</td>
   <td class="peq">En diseño</td>
   <td class="peq">Raspberry Pi, cámara NoIR</td>
+</tr>
+<tr class="fila fila--luna" data-padre="argos" style="--propio:#9a6235">
+  <td class="n"><i class="chip chip--luna" aria-hidden="true"></i>TC 7a</td>
+  <td class="obj"><a href="catalogo/argos.html#argos-cam">Cámara NoIR</a><p>Raspberry Pi 3B+ con la cámara NoIR, la que no lleva filtro de infrarrojos.</p></td>
+  <td class="peq">Luna de ARGOS λ</td>
+  <td class="peq"></td>
+  <td class="peq"></td>
 </tr>
 <tr class="fila" data-id="rubik" style="--propio:#f0b400">
   <td class="n"><i class="chip" aria-hidden="true"></i>TC 8</td>
@@ -135,7 +280,7 @@
 </tr>
 <tr class="fila" data-id="origenes" style="--propio:#8c7a5b">
   <td class="n"><i class="chip" aria-hidden="true"></i>TC 9</td>
-  <td class="obj"><a href="catalogo/origenes.html">Orígenes</a><p>El cinturón de asteroides del sistema:</p></td>
+  <td class="obj"><a href="catalogo/origenes.html">Orígenes</a><p>El cinturón de asteroides del sistema: lo que hice de pequeño y lo que se perdió por el camino.</p></td>
   <td class="peq">Infancia y proyectos perdidos</td>
   <td class="peq">Historia</td>
   <td class="peq"></td>
@@ -150,7 +295,7 @@
 <tr class="separa"><td colspan="5">Cometas</td></tr>
 <tr class="fila" data-id="zhaghirov" style="--propio:#7d9b45">
   <td class="n"><i class="chip" aria-hidden="true"></i>C/1</td>
-  <td class="obj"><a href="catalogo/zhaghirov.html">Zh'aghirov</a><p>Zh&#39;aghirov Thun&#39;draxxis Vaal&#39;koreth es mi personaje en una campaña de rol de fantasía:</p></td>
+  <td class="obj"><a href="catalogo/zhaghirov.html">Zh'aghirov</a><p>Zh&#39;aghirov Thun&#39;draxxis Vaal&#39;koreth es mi personaje en una campaña de rol de fantasía: un ent bonsai de más de cinco mil años, ermitaño, ex-aventurero y adicto...</p></td>
   <td class="peq">Historia, personaje de rol</td>
   <td class="peq">Retirado (más o menos)</td>
   <td class="peq"></td>
@@ -165,27 +310,13 @@
       </tbody>
     </table>
   </section>
-  <section class="sobre" aria-labelledby="t-sobre" style="--propio:#e8b341">
-    <div>
-      <h2 id="t-sobre">El sol: sobre mí</h2>
-      <p>Soy Javier Meneses Perez, estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga y busco empresa para las prácticas. Hago juegos, un ordenador de 16 bits con chips de lógica, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo.</p>
-      <p>Busco empresa para las prácticas del ciclo, sobre todo de hardware, programación o videojuegos.</p>
-      <p><a href="catalogo/sobre-mi.html">Leer la entrada completa</a>, con formación, certificados y tecnologías.</p>
-    </div>
-    <dl>
-      <dt>Estudios</dt><dd>CFGS DAM, MEDAC Málaga</dd>
-      <dt>Idiomas</dt><dd>Inglés B2, 9 meses en Irlanda</dd>
-      <dt>Correo</dt><dd><a href="mailto:javier05menesesperez@gmail.com">javier05menesesperez@gmail.com</a></dd>
-      <dt>GitHub</dt><dd><a href="https://github.com/LaCroquetona" rel="noopener">LaCroquetona</a></dd>
-      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/javier-meneses-perez" rel="noopener">javier-meneses-perez</a></dd>
-    </dl>
-  </section>
+  <p class="ver-sobre"><a href="catalogo/sobre-mi.html">Sobre mí entero</a>: cómo trabajo, formación, certificados y lo que hago fuera de la pantalla.</p>
 </main>
 <footer class="pie">
   <span>Javier Meneses Perez, Málaga</span>
   <span class="pie__enlaces"><a href="mailto:javier05menesesperez@gmail.com">javier05menesesperez@gmail.com</a><a href="https://github.com/LaCroquetona" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/javier-meneses-perez" rel="noopener">LinkedIn</a></span>
 </footer>
-<script type="application/json" id="fichas">{"sobre-mi":{"desig":"Sol","nombre":"Javier Meneses Perez","pagina":"catalogo/sobre-mi.html","color":"#e8b341","tipo":"Sobre mí","estado":"Estudiante de DAM, disponible para prácticas","resumen":"Soy Javier Meneses Perez, estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga y busco empresa para las prácticas.","lunas":[],"x":600,"y":330},"olp":{"desig":"TC 1","nombre":"One Last Pack","pagina":"catalogo/olp.html","color":"#c8423a","tipo":"Juego comercial","estado":"En marcha, v0.11.3","resumen":"Un simulador de abrir sobres de un TCG que me he inventado.","lunas":["TC 1a Mercado","TC 1b Bichos procedurales","TC 1c Shader de carta","TC 1d Arnés de pruebas","TC 1e Bots de economía"],"x":604.14878829935,"y":374.6902669252647},"bitlatro":{"desig":"TC 2","nombre":"Bitlatro","pagina":"catalogo/bitlatro.html","color":"#3a7bd5","tipo":"Juego (fan)","estado":"Publicado, v0.5.1","resumen":"Una versión compacta y fiel de Balatro para la consola fantasía TIC-80, escrita en Python.","lunas":["TC 2a Motor de puntuación","TC 2b Ojo de Dios"],"x":732.7168227219305,"y":302.957836285034},"croquetium":{"desig":"TC 3","nombre":"Croquetium-16","pagina":"catalogo/croquetium.html","color":"#3f9b4c","tipo":"Hardware, ordenador de 16 bits","estado":"CPU completa en simulación, siguiente: chips 74HC","resumen":"Un ordenador de 16 bits diseñado desde cero para montarlo con chips de lógica 74HC, sin microprocesador.","lunas":["TC 3a ALU de 32 operaciones","TC 3b CroquetOS"],"x":763.2709914946915,"y":360.9737793516959},"cronolife":{"desig":"TC 4","nombre":"Cronolife","pagina":"catalogo/cronolife.html","color":"#c4973f","tipo":"Simulación narrativa","estado":"En marcha, era Fundacional","resumen":"Una agencia espacial privada que me he inventado, jugada en Spaceflight Simulator 1.6 y documentada entera en Notion como si fuera real:","lunas":["TC 4a Pulsor","TC 4b Polaris"],"x":381.8024304757378,"y":368.98412171710964},"mp3":{"desig":"TC 5","nombre":"Reproductor MP3","pagina":"catalogo/mp3.html","color":"#d6455e","tipo":"Hardware","estado":"En marcha, v1","resumen":"Un reproductor MP3 tipo llavero con forma de mini consola portátil, que estoy fabricando como regalo.","lunas":[],"x":417.5765341008727,"y":413.6681662671632},"colony":{"desig":"TC 6","nombre":"Colony-Craft","pagina":"catalogo/colony.html","color":"#3aa6c9","tipo":"Juego","estado":"En diseño, fase 0","resumen":"Un simulador 2D de empresa espacial:","lunas":["TC 6a Enlace con Cronolife","TC 6b Estaciones","TC 6c Colonias","TC 6d Vista lateral","TC 6e Banco de pruebas","TC 6f Rutas automáticas"],"x":775.9851063404535,"y":211.45982581723564},"argos":{"desig":"TC 7","nombre":"ARGOS λ","pagina":"catalogo/argos.html","color":"#9a6235","tipo":"Hardware y visión","estado":"En diseño","resumen":"Una cámara inteligente para mi hormiguero de \u003cem>Camponotus barbaricus\u003c/em>.","lunas":["TC 7a Cámara NoIR"],"x":630.5996495457216,"y":167.89197342874738},"rubik":{"desig":"TC 8","nombre":"Cubo de Rubik","pagina":"catalogo/rubik.html","color":"#f0b400","tipo":"Programa y cubos","estado":"Programa terminado (v1.0), resolvedor en marcha","resumen":"Un cubo de Rubik de 1 a 10 capas que se juega en la terminal, hecho en Python sin librerías externas.","lunas":[],"x":863.254357476374,"y":473.6567848579949},"origenes":{"desig":"TC 9","nombre":"Orígenes","pagina":"catalogo/origenes.html","color":"#8c7a5b","tipo":"Infancia y proyectos perdidos","estado":"Historia","resumen":"El cinturón de asteroides del sistema:","lunas":[],"x":609.935175950804,"y":545.0344283162083},"alfil":{"desig":"TC 10","nombre":"ALFIL TCG","pagina":"catalogo/alfil.html","color":"#6b7fa3","tipo":"Juego de cartas físico","estado":"En diseño, parado","resumen":"Un juego de cartas coleccionables físico con la gente de Alfil.","lunas":[],"x":993.3397281327335,"y":177.29798973790142},"zhaghirov":{"desig":"C/1","nombre":"Zh'aghirov","pagina":"catalogo/zhaghirov.html","color":"#7d9b45","tipo":"Historia, personaje de rol","estado":"Retirado (más o menos)","resumen":"Zh&#39;aghirov Thun&#39;draxxis Vaal&#39;koreth es mi personaje en una campaña de rol de fantasía:","lunas":[],"x":1074.3689439960863,"y":259.67208961425973},"solitario":{"desig":"C/2","nombre":"Solitario en terminal","pagina":"catalogo/solitario.html","color":"#2f8f6a","tipo":"Juego","estado":"Terminado, v1.0","resumen":"Un solitario Klondike que se juega en la consola.","lunas":[],"x":492.8986179712971,"y":134.323391120606}}</script>
+<script type="application/json" id="fichas">{"sobre-mi":{"desig":"Sol","nombre":"Javier Meneses Perez","pagina":"catalogo/sobre-mi.html","color":"#e8b341","tipo":"Sobre mí","estado":"Estudiante de DAM, disponible para prácticas","resumen":"Soy Javier Meneses Perez, estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga y busco empresa para las prácticas.","lunas":[],"x":600,"y":330},"olp":{"desig":"TC 1","nombre":"One Last Pack","pagina":"catalogo/olp.html","color":"#c8423a","tipo":"Juego comercial","estado":"En marcha, v0.11.3","resumen":"Un simulador de abrir sobres de un TCG que me he inventado.","lunas":["TC 1a Mercado","TC 1b Bichos procedurales","TC 1c Shader de carta","TC 1d Arnés de pruebas","TC 1e Bots de economía"],"x":604.14878829935,"y":374.6902669252647},"bitlatro":{"desig":"TC 2","nombre":"Bitlatro","pagina":"catalogo/bitlatro.html","color":"#3a7bd5","tipo":"Juego (fan)","estado":"Publicado, v0.5.1","resumen":"Una versión compacta y fiel de Balatro para la consola fantasía TIC-80, escrita en Python.","lunas":["TC 2a Motor de puntuación","TC 2b Ojo de Dios"],"x":732.7168227219305,"y":302.957836285034},"croquetium":{"desig":"TC 3","nombre":"Croquetium-16","pagina":"catalogo/croquetium.html","color":"#3f9b4c","tipo":"Hardware, ordenador de 16 bits","estado":"CPU completa en simulación, siguiente: chips 74HC","resumen":"Un ordenador de 16 bits diseñado desde cero para montarlo con chips de lógica 74HC, sin microprocesador.","lunas":["TC 3a ALU de 32 operaciones","TC 3b CroquetOS"],"x":763.2709914946915,"y":360.9737793516959},"cronolife":{"desig":"TC 4","nombre":"Cronolife","pagina":"catalogo/cronolife.html","color":"#c4973f","tipo":"Simulación narrativa","estado":"En marcha, era Fundacional","resumen":"Una agencia espacial privada que me he inventado, jugada en Spaceflight Simulator 1.6 y documentada entera en Notion como si fuera real: vehículos con su ficha...","lunas":["TC 4a Pulsor","TC 4b Polaris"],"x":381.8024304757378,"y":368.98412171710964},"mp3":{"desig":"TC 5","nombre":"Reproductor MP3","pagina":"catalogo/mp3.html","color":"#d6455e","tipo":"Hardware","estado":"En marcha, v1","resumen":"Un reproductor MP3 tipo llavero con forma de mini consola portátil, que estoy fabricando como regalo.","lunas":[],"x":417.5765341008727,"y":413.6681662671632},"colony":{"desig":"TC 6","nombre":"Colony-Craft","pagina":"catalogo/colony.html","color":"#3aa6c9","tipo":"Juego","estado":"En diseño, fase 0","resumen":"Un simulador 2D de empresa espacial: que se sienta sólido como Spaceflight Simulator, que se planifique como Kerbal Space Program y que, en su versión completa, se...","lunas":["TC 6a Enlace con Cronolife","TC 6b Estaciones","TC 6c Colonias","TC 6d Vista lateral","TC 6e Banco de pruebas","TC 6f Rutas automáticas"],"x":775.9851063404535,"y":211.45982581723564},"argos":{"desig":"TC 7","nombre":"ARGOS λ","pagina":"catalogo/argos.html","color":"#9a6235","tipo":"Hardware y visión","estado":"En diseño","resumen":"Una cámara inteligente para mi hormiguero de \u003cem>Camponotus barbaricus\u003c/em>.","lunas":["TC 7a Cámara NoIR"],"x":630.5996495457216,"y":167.89197342874738},"rubik":{"desig":"TC 8","nombre":"Cubo de Rubik","pagina":"catalogo/rubik.html","color":"#f0b400","tipo":"Programa y cubos","estado":"Programa terminado (v1.0), resolvedor en marcha","resumen":"Un cubo de Rubik de 1 a 10 capas que se juega en la terminal, hecho en Python sin librerías externas.","lunas":[],"x":863.254357476374,"y":473.6567848579949},"origenes":{"desig":"TC 9","nombre":"Orígenes","pagina":"catalogo/origenes.html","color":"#8c7a5b","tipo":"Infancia y proyectos perdidos","estado":"Historia","resumen":"El cinturón de asteroides del sistema: lo que hice de pequeño y lo que se perdió por el camino.","lunas":[],"x":609.935175950804,"y":545.0344283162083},"alfil":{"desig":"TC 10","nombre":"ALFIL TCG","pagina":"catalogo/alfil.html","color":"#6b7fa3","tipo":"Juego de cartas físico","estado":"En diseño, parado","resumen":"Un juego de cartas coleccionables físico con la gente de Alfil.","lunas":[],"x":993.3397281327335,"y":177.29798973790142},"zhaghirov":{"desig":"C/1","nombre":"Zh'aghirov","pagina":"catalogo/zhaghirov.html","color":"#7d9b45","tipo":"Historia, personaje de rol","estado":"Retirado (más o menos)","resumen":"Zh&#39;aghirov Thun&#39;draxxis Vaal&#39;koreth es mi personaje en una campaña de rol de fantasía: un ent bonsai de más de cinco mil años, ermitaño, ex-aventurero y adicto...","lunas":[],"x":1074.3689439960863,"y":259.67208961425973},"solitario":{"desig":"C/2","nombre":"Solitario en terminal","pagina":"catalogo/solitario.html","color":"#2f8f6a","tipo":"Juego","estado":"Terminado, v1.0","resumen":"Un solitario Klondike que se juega en la consola.","lunas":[],"x":492.8986179712971,"y":134.323391120606}}</script>
 <script type="module" src="js/placa.js"></script>
 </body>
 </html>
