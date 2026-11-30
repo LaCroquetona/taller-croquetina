@@ -3,12 +3,12 @@
   "id": "sobre-mi",
   "padre": null,
   "nombre": "Javier Meneses Perez",
-  "estado": "Estudiante de DAM",
+  "estado": "Estudiante de DAM · disponible para prácticas",
   "tipo": "Sobre mí",
-  "tec": "Lua · Python · Java · Kotlin · SQL · C/C++ · GLSL",
+  "tec": "Python · Lua · Java · Kotlin · JavaScript · SQL",
   "codigo": null,
-  "secciones": 6,
-  "resumen": "Soy Javier Meneses Perez y estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga. Hago juegos, un ordenador de 16 bits con chips de lógica, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo. Este sistema solar es mi taller: cada planeta es un proyecto y su tamaño es lo grande que es."
+  "secciones": 10,
+  "resumen": "Soy Javier Meneses Perez, estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga y busco empresa para las prácticas. Hago juegos, un ordenador de 16 bits con chips de lógica, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo. Este sistema solar es mi taller: cada planeta es un proyecto y su tamaño es lo grande que es."
  },
  {
   "id": "olp",

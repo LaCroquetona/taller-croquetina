@@ -1,19 +1,23 @@
 ---
 nombre: Javier Meneses Perez
-estado: Estudiante de DAM
+estado: Estudiante de DAM · disponible para prácticas
 tipo: Sobre mí
-tec: Lua · Python · Java · Kotlin · SQL · C/C++ · GLSL
+tec: Python · Lua · Java · Kotlin · JavaScript · SQL
 enlace: javier05menesesperez@gmail.com | mailto:javier05menesesperez@gmail.com
 enlace: GitHub · LaCroquetona | https://github.com/LaCroquetona
+enlace: LinkedIn | https://www.linkedin.com/in/javier-meneses-perez
 ---
 
-Soy Javier Meneses Perez y estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga. Hago juegos, un ordenador de 16 bits con chips de lógica, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo. Este sistema solar es mi taller: cada planeta es un proyecto y su tamaño es lo grande que es.
+Soy Javier Meneses Perez, estudio Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga y busco empresa para las prácticas. Hago juegos, un ordenador de 16 bits con chips de lógica, cacharros con ESP32 y Raspberry Pi y las herramientas para probarlo todo. Este sistema solar es mi taller: cada planeta es un proyecto y su tamaño es lo grande que es.
 
 ```datos
 Estudios: DAM en MEDAC Málaga
 Desde: Marbella / Málaga
 Alias: LaCroquetona (GitHub y Steam) · Croquetiña · firma "croquetinha"
-Contacto: javier05menesesperez@gmail.com
+Contacto: [javier05menesesperez@gmail.com](mailto:javier05menesesperez@gmail.com)
+LinkedIn: [javier-meneses-perez](https://www.linkedin.com/in/javier-meneses-perez)
+Idiomas: español nativo · inglés B2 (9 meses en Irlanda)
+Prácticas: disponible
 Código: github.com/LaCroquetona
 ```
 
@@ -25,17 +29,36 @@ Código: github.com/LaCroquetona
 
 ## Tecnologías
 
-| Qué | Dónde lo uso |
+| Qué | Con qué |
 |---|---|
-| Lua y LÖVE | One Last Pack (~23.000 líneas) y CroquetOS |
-| Python | Bitlatro (TIC-80), el ensamblador, emulador e IDE de Croquetium-16, el cubo de Rubik, el solitario |
-| GLSL | el shader que inclina y hace brillar las cartas de One Last Pack |
-| Java, Kotlin y SQL | DAM |
-| C y C++ | la base |
-| Electrónica digital | Croquetium-16: lógica 74HC, EEPROM y SRAM, simulado en Digital, Logisim y Deeds |
-| Hardware | ESP32, Arduino, Raspberry Pi, impresora 3D |
-| Herramientas | Git y GitHub (con Actions), luacheck, TIC-80 PRO, Android Studio, Notion; Godot, probado |
-| Web | esta web: HTML, CSS y JavaScript sin framework, con Three.js para el 3D |
+| Lenguajes | Python, Lua, Java, Kotlin, JavaScript, C y C++ (base) |
+| Frontend y marcas | HTML, CSS, XML, React |
+| Backend | Spring Boot, Node.js |
+| Bases de datos | SQL y PL/SQL con Oracle y MySQL, Firebase (Realtime Database y Firestore), MongoDB |
+| Móvil | Android Studio, con Java y XML |
+| Juegos | LÖVE (One Last Pack, CroquetOS) y TIC-80 PRO (Bitlatro) |
+| Hardware | lógica 74HC, EEPROM y SRAM simuladas en Digital, Logisim y Deeds; ESP32, Arduino, Raspberry Pi, NFC, impresora 3D |
+| Herramientas y gestión | Git y GitHub (con Actions), VS Code, Odoo, Notion, luacheck, Scrum, Jira, Trello, UML |
+
+Esta web está hecha a mano con HTML, CSS y JavaScript, sin framework, y Three.js para el 3D.
+
+## Formación
+
+- CFGS Desarrollo de Aplicaciones Multiplataforma en MEDAC Málaga, de 2024 hasta hoy.
+- Bachillerato de Ciencias y Tecnología.
+- Un curso de verano de C y robótica con Lego en 2º de la ESO: ahí empecé a programar.
+
+Inglés B2, con 9 meses viviendo en Irlanda.
+
+## Certificados
+
+Cursos de OpenWebinars de 2026. Cada enlace lleva a su página de verificación.
+
+- [Curso de Git](https://openwebinars.net/cert/OlON), 7 horas
+- [Curso de HTML5 y CSS3](https://openwebinars.net/cert/YF0y), 10 horas
+- [Dominando ChatGPT con la API de OpenAI](https://openwebinars.net/cert/IDRP), 5 horas
+- [Documentación del código con Javadoc](https://openwebinars.net/cert/GLMX), 1 hora
+- [Conociendo el hardware y los niveles de ejecución en Linux](https://openwebinars.net/cert/O4jf), 1 hora
 
 ## Cómo trabajo
 
@@ -47,9 +70,17 @@ Me gusta hacer las cosas yo mismo desde cero: así entiendo cómo funcionan mis 
 
 Empresas donde se invente y se construya: hardware, programación y videojuegos.
 
+## Ahora mismo aprendiendo
+
+Cómo funciona un sistema operativo por dentro, para darle uno al Croquetium-16, y cómo pasar su CPU de la simulación a chips 74HC de verdad.
+
+## Contacto
+
+Busco empresa para las prácticas del ciclo, sobre todo de hardware, programación o videojuegos. Escríbeme a [javier05menesesperez@gmail.com](mailto:javier05menesesperez@gmail.com?subject=Contacto%20desde%20el%20Taller) o por [LinkedIn](https://www.linkedin.com/in/javier-meneses-perez). El código está en [GitHub](https://github.com/LaCroquetona).
+
 ## Fuera de la pantalla
 
-Astronomía (tres telescopios y una foto de Andrómeda que me costó varios días de capturas), los cubos de Rubik (a ciegas, a una mano, Square-1, Ghost, 6×6) y la escalada.
+Astronomía (tres telescopios y una foto de Andrómeda que me costó varios días de capturas), los cubos de Rubik (a ciegas, a una mano, Square-1, Ghost, 6×6) y la escalada. También el rol de mesa, la carpintería, el pixel art, la electrónica retro y coleccionar cartas.
 
 ## El sello
 
