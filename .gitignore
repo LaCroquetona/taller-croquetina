@@ -1,6 +1,8 @@
 # Solo se publica la web. Todo lo demas (dossier, notas, web anterior, zips) se queda en local.
 /*
 !/index.html
+!/3d.html
+!/catalogo/
 !/README.md
 !/proyectos.html
 !/css/

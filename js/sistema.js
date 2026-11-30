@@ -209,8 +209,8 @@ function pintarLista() {
     h.id = 'lista-titulo';
     h.tabIndex = -1;
     const otra = el('p');
-    const a = el('a', null, 'Todo en una página, sin 3D');
-    a.href = 'proyectos.html';
+    const a = el('a', null, 'El catálogo, sin 3D');
+    a.href = 'index.html';
     otra.append(a);
     const ul = el('ul');
     const esProyecto = (d) => !d.padre || d.estado;
@@ -262,7 +262,7 @@ function modoLista(v, guardar = true) {
   sistema?.dormir?.(v);
   if (v) {
     pintarLista().then(() => lista.querySelector('h2')?.focus({ preventScroll: true }))
-      .catch((err) => { console.error(err); lista.replaceChildren(el('p', 'aviso-error', 'No se ha podido cargar la lista. Prueba con la página en lista: proyectos.html')); });
+      .catch((err) => { console.error(err); lista.replaceChildren(el('p', 'aviso-error', 'No se ha podido cargar la lista. Prueba con el catálogo: index.html')); });
   }
   if (guardar) try { localStorage.setItem('taller-vista', v ? 'lista' : '3d'); } catch { /* sin almacenamiento */ }
 }
@@ -308,7 +308,7 @@ listo.then(() => {
     try { pref = localStorage.getItem('taller-vista'); } catch { /* sin almacenamiento */ }
     if (pref === 'lista') modoLista(true, false);
   }
-  // enlace directo: index.html#bitlatro, #bitlatro/leer o #bitlatro/codigo
+  // enlace directo: 3d.html#bitlatro, #bitlatro/leer o #bitlatro/codigo
   const [hId, hModo] = decodeURIComponent(location.hash.slice(1)).split('/');
   if (hId && porId(hId)) {
     sistema.enfocar(hId);

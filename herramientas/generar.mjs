@@ -1,8 +1,7 @@
 // Genera, a partir de contenido/*.md y del orden de js/sistema/catalogo.js:
 //   - contenido/indice.json: la lista de cuerpos con su cabecera y su resumen
-//     (la usa la vista en lista de la portada)
-//   - proyectos.html: todos los proyectos en una pagina que funciona sin
-//     JavaScript ni WebGL
+//     (la usa la vista en lista del 3D)
+//   - el catalogo: index.html y catalogo/<id>.html (herramientas/catalogo.mjs)
 // Uso: node herramientas/generar.mjs
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -104,91 +103,7 @@ const indice = datos.map((d) => ({
 }));
 writeFileSync(join(RAIZ, 'contenido/indice.json'), JSON.stringify(indice, null, 1) + '\n');
 
-// ---------------------------------------------------------- proyectos.html
-const zips = {};
-for (const d of datos) if (d.meta.codigo && existsSync(join(RAIZ, 'codigo', d.meta.codigo + '.json'))) {
-  zips[d.id] = JSON.parse(leer(`codigo/${d.meta.codigo}.json`)).zip;
-}
-const peso = (b) => b < 1024 * 1024 ? Math.round(b / 1024) + ' KB' : (b / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
+console.log(`indice.json: ${indice.length} cuerpos`);
 
-function meta(d) {
-  return [d.meta.tipo, d.meta.tec, d.meta.estado].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('');
-}
-function enlaces(d) {
-  const a = d.meta.enlaces.map(([t, h]) => `<a href="${esc(h)}"${/^https?:/.test(h) ? ' rel="noopener"' : ''}>${esc(t)}</a>`);
-  if (zips[d.id]) {
-    a.push(`<a href="codigo/${esc(zips[d.id].ruta)}" download>Descargar el código (.zip, ${peso(zips[d.id].bytes)})</a>`);
-    a.push(`<a href="index.html#${d.id}/codigo">Explorar el código</a>`);
-  }
-  return a.length ? `<p class="enlaces">${a.join('')}</p>` : '';
-}
-function articulo(d, sats) {
-  const md = parser(d.id + '-', 1);
-  const resumen = md.parse(huecos(d.resumen));
-  const resto = d.resto ? md.parse(huecos(d.resto)) : '';
-  const lunas = sats.map((s) => {
-    const ms = parser(s.id + '-', 3);
-    return `<section class="luna" id="${s.id}"><h4>${esc(s.meta.nombre)}</h4>${ms.parse(huecos(s.resumen + '\n\n' + s.resto))}</section>`;
-  }).join('');
-  const total = d.secciones.length;
-  return `
-<article class="proyecto" id="${d.id}" aria-labelledby="t-${d.id}">
-  <h2 id="t-${d.id}">${esc(d.meta.nombre)}</h2>
-  <p class="meta">${meta(d)}</p>
-  <div class="prosa">${resumen}</div>
-  ${enlaces(d)}
-  ${resto || lunas ? `<details class="entero">
-    <summary>Leer entero${total ? ` (${total} secciones)` : ''}</summary>
-    <div class="prosa">${resto}${lunas ? `<h3 id="${d.id}-en-orbita">En órbita</h3>${lunas}` : ''}</div>
-  </details>` : ''}
-</article>`;
-}
-
-const sobre = datos.find((d) => d.id === 'sobre-mi');
-// un satelite con estado propio (CroquetOS) es un proyecto entero: va con los demas
-const esProyecto = (d) => d.id !== 'sobre-mi' && (!d.padre || d.meta.estado);
-const proyectos = datos.filter(esProyecto);
-const satsDe = (id) => datos.filter((d) => d.padre === id && !esProyecto(d));
-const mdSobre = parser('sobre-', 1);
-
-const html = `<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proyectos · Taller Croquetiña · Javier Meneses Perez</title>
-<meta name="description" content="Todos los proyectos de Javier Meneses Perez en una página: One Last Pack, Bitlatro, Croquetium-16 y el resto, con cómo funciona cada uno por dentro.">
-<meta name="theme-color" content="#0b0d12">
-<link rel="icon" href="assets/tex/logo.png">
-<link rel="preload" href="assets/fuentes/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/sistema.css">
-</head>
-<body class="pagina">
-<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
-<header class="pagina__cab">
-  <p class="marca"><img src="assets/tex/logo.png" alt="" width="40" height="24"><span>Taller Croquetiña</span></p>
-  <nav aria-label="Vistas"><a href="index.html">Ver el sistema en 3D</a></nav>
-</header>
-<main class="pagina__cuerpo">
-  <section class="pagina__intro" aria-labelledby="quien">
-    <h1 id="quien">${esc(sobre.meta.nombre)}</h1>
-    <p class="meta">${meta(sobre)}</p>
-    <div class="prosa">${mdSobre.parse(huecos(sobre.resumen))}</div>
-    ${enlaces(sobre)}
-    <details class="entero"><summary>Más sobre mí</summary><div class="prosa">${mdSobre.parse(huecos(sobre.resto))}</div></details>
-  </section>
-  <nav class="pagina__indice" id="proyectos" aria-label="Proyectos" tabindex="-1">
-    <h2>Proyectos</h2>
-    <ol>${proyectos.map((d) => `<li><a href="#${d.id}">${esc(d.meta.nombre)}</a> <span>${esc(d.meta.estado || '')}</span></li>`).join('')}</ol>
-  </nav>
-  ${proyectos.map((d) => articulo(d, satsDe(d.id))).join('\n')}
-</main>
-<footer class="pagina__pie">
-  <p>Javier Meneses Perez · <a href="mailto:javier05menesesperez@gmail.com">javier05menesesperez@gmail.com</a> · <a href="https://github.com/LaCroquetona" rel="noopener">GitHub LaCroquetona</a></p>
-  <p>Esta página se genera con <code>herramientas/generar.mjs</code> a partir de los mismos textos que el sistema en 3D.</p>
-</footer>
-</body>
-</html>
-`;
-writeFileSync(join(RAIZ, 'proyectos.html'), html);
-console.log(`indice.json: ${indice.length} cuerpos · proyectos.html: ${proyectos.length} proyectos, ${Math.round(html.length / 1024)} KB`);
+// el catalogo (portada y una pagina por proyecto) sale de los mismos datos
+await import('./catalogo.mjs');
