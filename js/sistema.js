@@ -192,93 +192,12 @@ const listo = new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))
   }
 });
 
-// ---------------------------------------------------------- vista en lista
-// La misma informacion sin 3D: sirve para el movil, para quien no quiera
-// movimiento y como respaldo si el navegador no tiene WebGL.
-const vista = document.getElementById('vista');
-const lista = document.getElementById('lista');
-let listaPintada = null;
+// la version en texto es el catalogo (index.html): aqui solo esta el 3D
+try { localStorage.removeItem('taller-vista'); } catch { /* sin almacenamiento */ }
 
-function pintarLista() {
-  listaPintada ??= fetch('contenido/indice.json').then((r) => {
-    if (!r.ok) throw new Error('contenido/indice.json: ' + r.status);
-    return r.json();
-  }).then((indice) => {
-    const dentro = el('div', 'lista__dentro');
-    const h = el('h2', null, 'Proyectos');
-    h.id = 'lista-titulo';
-    h.tabIndex = -1;
-    const otra = el('p');
-    const a = el('a', null, 'El catálogo, sin 3D');
-    a.href = 'index.html';
-    otra.append(a);
-    const ul = el('ul');
-    const esProyecto = (d) => !d.padre || d.estado;
-    for (const d of indice.filter(esProyecto)) {
-      const def = porId(d.id);
-      if (!def) continue;
-      const li = el('li');
-      const h3 = el('h3', null, d.id === 'sobre-mi' ? 'Sobre mí: ' + d.nombre : d.nombre);
-      const meta = el('p', 'meta');
-      for (const x of [d.tipo, d.tec, d.estado]) if (x) meta.append(el('span', null, x));
-      const res = el('p');
-      res.innerHTML = d.resumen;
-      const acc = el('div', 'acciones');
-      const ficha = el('button', 'boton boton--leer', d.secciones ? 'Leer entero' : 'Ver ficha');
-      ficha.type = 'button';
-      ficha.addEventListener('click', () => (d.secciones ? leerEntero(def) : sistema?.enfocar(d.id)));
-      acc.append(ficha);
-      if (d.codigo) {
-        const c = el('button', 'boton', 'Ver el código');
-        c.type = 'button';
-        c.addEventListener('click', () => verCodigo(def, d.codigo));
-        acc.append(c);
-      }
-      li.append(h3, meta, res, acc);
-      const sats = indice.filter((x) => x.padre === d.id && !esProyecto(x));
-      if (sats.length) {
-        const p = el('p', 'sats', 'En órbita: ');
-        sats.forEach((x, i) => {
-          const b = el('button', null, x.nombre);
-          b.type = 'button';
-          b.addEventListener('click', () => sistema?.enfocar(x.id));
-          p.append(b, i < sats.length - 1 ? ' · ' : '');
-        });
-        li.append(p);
-      }
-      ul.append(li);
-    }
-    dentro.append(h, otra, ul);
-    lista.replaceChildren(dentro);
-  });
-  return listaPintada;
-}
-
-function modoLista(v, guardar = true) {
-  document.body.classList.toggle('en-lista', v);
-  lista.hidden = !v;
-  vista.setAttribute('aria-pressed', String(v));
-  vista.textContent = v ? 'Ver en 3D' : 'Ver en lista';
-  sistema?.dormir?.(v);
-  if (v) {
-    pintarLista().then(() => lista.querySelector('h2')?.focus({ preventScroll: true }))
-      .catch((err) => { console.error(err); lista.replaceChildren(el('p', 'aviso-error', 'No se ha podido cargar la lista. Prueba con el catálogo: index.html')); });
-  }
-  if (guardar) try { localStorage.setItem('taller-vista', v ? 'lista' : '3d'); } catch { /* sin almacenamiento */ }
-}
-vista.addEventListener('click', () => modoLista(vista.getAttribute('aria-pressed') !== 'true'));
-
-// Sin WebGL: la lista, y el panel funciona igual sin moverse por el espacio
+// sin WebGL no hay 3D que ver: al catalogo
 function sinWebGL() {
-  lienzo.remove();
-  sistema = {
-    volver: () => alCambiar(null),
-    enfocar: (id) => { const d = porId(id); if (d) alCambiar({ def: d, padre: PADRE.has(id) ? { def: PADRE.get(id) } : null }); },
-  };
-  pausa.hidden = true;
-  vista.hidden = true;
-  document.getElementById('ayuda').hidden = true;
-  modoLista(true, false);
+  location.replace('index.html');
 }
 
 addEventListener('keydown', (e) => {
@@ -302,12 +221,6 @@ pausa.addEventListener('click', () => {
 listo.then(() => {
   if (!sistema) { sinWebGL(); return; }
   if (pausa.getAttribute('aria-pressed') === 'true') sistema.setPausa(true);
-  if (document.body.classList.contains('en-lista')) sistema?.dormir?.(true);
-  else {
-    let pref = null;
-    try { pref = localStorage.getItem('taller-vista'); } catch { /* sin almacenamiento */ }
-    if (pref === 'lista') modoLista(true, false);
-  }
   // enlace directo: 3d.html#bitlatro, #bitlatro/leer o #bitlatro/codigo
   const [hId, hModo] = decodeURIComponent(location.hash.slice(1)).split('/');
   if (hId && porId(hId)) {

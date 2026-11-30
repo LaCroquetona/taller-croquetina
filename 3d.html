@@ -14,13 +14,13 @@
 </script>
 </head>
 <body>
-<a class="saltar" href="#cuerpos">Saltar a la lista de proyectos</a>
+<a class="saltar" href="#cuerpos">Saltar a los proyectos</a>
 
 <header class="cabecera">
   <h1 class="marca"><img src="assets/tex/logo.png" alt="" width="55" height="33"><span>Taller Croquetiña</span></h1>
   <p class="quien"><b>Javier Meneses Perez</b>, estudiante de DAM. Juegos, un ordenador de 16 bits y herramientas propias, en Python, Lua y Java.</p>
   <nav class="contacto" aria-label="Contacto">
-    <a href="index.html">Catálogo</a>
+    <a href="index.html">Volver al catálogo</a>
     <a href="mailto:javier05menesesperez@gmail.com">javier05menesesperez@gmail.com</a>
     <a href="https://github.com/LaCroquetona" rel="noopener">GitHub</a>
   </nav>
@@ -29,12 +29,10 @@
 <main>
   <canvas id="lienzo" aria-label="Sistema planetario en 3D: el sol es el logo del taller y cada planeta es un proyecto. Arrastra para girar y elige un cuerpo para acercarte."></canvas>
   <nav id="cuerpos" class="capa-etiquetas" aria-label="Proyectos del sistema" tabindex="-1"></nav>
-  <section id="lista" class="lista" aria-labelledby="lista-titulo" hidden></section>
   <aside id="panel" class="panel" aria-labelledby="panel-titulo" hidden></aside>
 </main>
 
 <div class="controles">
-  <button id="vista" class="boton" type="button" aria-pressed="false">Ver en lista</button>
   <button id="pausa" class="boton" type="button" aria-pressed="false">Pausar movimiento</button>
 </div>
 <p class="ayuda" id="ayuda">Arrastra para girar · rueda o pellizco para acercar · elige un cuerpo · Esc para volver</p>
