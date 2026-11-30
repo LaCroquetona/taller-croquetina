@@ -58,7 +58,7 @@ Si el sistema tiene activado reducir el movimiento, la placa no anima el zoom y 
 
 ## Cómo se genera
 
-- `node herramientas/generar.mjs` lee `contenido/*.md` y genera `contenido/indice.json` (la lista del 3D). Después llama a `herramientas/catalogo.mjs`, que genera `index.html` y las páginas de `catalogo/`. La placa sale de las órbitas de `js/sistema/catalogo.js`, así que coincide con el 3D; el color de cada proyecto está sacado de su modelo 3D.
+- `node herramientas/generar.mjs` lee `contenido/*.md` y genera `contenido/indice.json` (un índice de todos los cuerpos, por si hace falta fuera de la web). Después llama a `herramientas/catalogo.mjs`, que genera `index.html` y las páginas de `catalogo/`. La placa sale de las órbitas de `js/sistema/catalogo.js`, así que coincide con el 3D; el color de cada proyecto está sacado de su modelo 3D.
 - `python herramientas/instantanea.py` copia el código de los proyectos a `codigo/` con su índice y su zip. Copia el último commit de cada repo, así no se cuela nada a medio hacer, y la web no tiene que pedirle nada a GitHub en directo (sin token solo deja 60 peticiones por hora).
 
 ## Publicación
